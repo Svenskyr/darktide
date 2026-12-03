@@ -1,0 +1,11 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "darktide-board",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-03",
+	"workers_dev": false,
+	"durable_objects": {
+		"bindings": [{ "name": "MISSION_BOARD", "class_name": "MissionBoard" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["MissionBoard"] }]
+}

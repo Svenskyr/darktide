@@ -1,0 +1,21 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "darktide",
+	"compatibility_date": "2026-12-03",
+	"compatibility_flags": [
+		"nodejs_als"
+	],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"durable_objects": {
+		"bindings": [
+			// Lives in workers/board; deploy that Worker first.
+			{ "name": "MISSION_BOARD", "class_name": "MissionBoard", "script_name": "darktide-board" }
+		]
+	},
+	"workers_dev": true,
+	"preview_urls": true
+}
