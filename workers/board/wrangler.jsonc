@@ -4,6 +4,8 @@
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-03",
 	"workers_dev": false,
+	// Discord webhook for alerts about the server account (set with `wrangler secret put`).
+	"secrets": { "required": ["DISCORD_WEBHOOK_URL"] },
 	"durable_objects": {
 		"bindings": [{ "name": "MISSION_BOARD", "class_name": "MissionBoard" }]
 	},
