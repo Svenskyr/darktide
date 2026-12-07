@@ -23,9 +23,6 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# References
-/REFERENCES
-
 # Wrangler local secrets (not matched by .env.*)
 .dev.vars
 .dev.vars.*
@@ -36,3 +33,7 @@ vite.config.ts.timestamp-*
 
 # Logs
 *.log
+
+# Misc
+/REFERENCES
+scripts
