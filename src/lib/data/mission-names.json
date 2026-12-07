@@ -1,0 +1,532 @@
+{
+	"maps": {
+		"cm_archives": "Archivum Sycorax",
+		"dm_rise": "Ascension Riser 31",
+		"lm_rails": "Chasm Logistratum",
+		"km_station": "Chasm Station HL-16-11",
+		"core_research": "Clandestium Gloriana",
+		"hm_complex": "Comms-Plex 154/2f",
+		"fm_cargo": "Consignment Yard HL-17-36",
+		"km_heresy": "Dark Communion",
+		"fm_resurgence": "Enclavum Baross",
+		"lm_scavenge": "Excise Vault Spireside-13",
+		"cm_habs": "Hab Dreyko",
+		"km_enforcer": "Magistrati Oubliette TM8-707",
+		"fm_armoury": "Mercantile HL-70-04",
+		"op_no_mans_land": "No Man's Land",
+		"lm_cooling": "Power Matrix HL-17-36",
+		"hm_strain": "Refinery Delta-17",
+		"dm_propaganda": "Relay Station TRS-150",
+		"op_train": "Rolling Steel",
+		"dm_stockpile": "Silo Cluster 18-66/a",
+		"dm_forge": "Smelter Complex HL-17-36",
+		"spillway": "Spillway",
+		"km_enforcer_twins": "The Orthus Offensive",
+		"hm_cartel": "Vigil Station Oblivium",
+		"cm_raid": "Warren 6-19"
+	},
+	"missionTypes": {
+		"cm_archives": "Espionage",
+		"dm_rise": "Raid",
+		"lm_rails": "Raid",
+		"km_station": "Assassination",
+		"core_research": "Repair",
+		"hm_complex": "Espionage",
+		"fm_cargo": "Raid",
+		"km_heresy": "Investigation",
+		"fm_resurgence": "Strike",
+		"lm_scavenge": "Investigation",
+		"cm_habs": "Investigation",
+		"km_enforcer": "Assassination",
+		"fm_armoury": "Raid",
+		"lm_cooling": "Repair",
+		"hm_strain": "Disruption",
+		"dm_propaganda": "Disruption",
+		"op_train": "Operations",
+		"dm_stockpile": "Strike",
+		"dm_forge": "Repair",
+		"spillway": "Assassination",
+		"km_enforcer_twins": "Special",
+		"hm_cartel": "Espionage",
+		"cm_raid": "Disruption"
+	},
+	"circumstances": {
+		"default": [
+			"Default"
+		],
+		"less_resistance_01": [
+			"Low-Intensity"
+		],
+		"more_resistance_01": [
+			"Hi-Intensity"
+		],
+		"waves_of_specials_01": [
+			"Shock Troop"
+		],
+		"waves_of_specials_more_resistance_01": [
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"waves_of_specials_less_resistance_01": [
+			"Low-Intensity",
+			"Shock Troop"
+		],
+		"hunting_grounds_01": [
+			"Hunting Grounds"
+		],
+		"hunting_grounds_less_resistance_01": [
+			"Low-Intensity",
+			"Hunting Grounds"
+		],
+		"hunting_grounds_more_resistance_01": [
+			"Hi-Intensity",
+			"Hunting Grounds"
+		],
+		"ventilation_purge_01": [
+			"Ventilation Purge"
+		],
+		"ventilation_purge_less_resistance_01": [
+			"Low-Intensity",
+			"Ventilation Purge"
+		],
+		"ventilation_purge_more_resistance_01": [
+			"Hi-Intensity",
+			"Ventilation Purge"
+		],
+		"ventilation_purge_with_snipers_01": [
+			"Ventilation Purge",
+			"Sniper"
+		],
+		"ventilation_purge_with_snipers_less_resistance_01": [
+			"Low-Intensity",
+			"Ventilation Purge",
+			"Sniper"
+		],
+		"ventilation_purge_with_snipers_more_resistance_01": [
+			"Hi-Intensity",
+			"Ventilation Purge",
+			"Sniper"
+		],
+		"toxic_gas_01": [
+			"Toxic Gas"
+		],
+		"toxic_gas_less_resistance_01": [
+			"Low-Intensity",
+			"Toxic Gas"
+		],
+		"toxic_gas_more_resistance_01": [
+			"Hi-Intensity",
+			"Toxic Gas"
+		],
+		"toxic_gas_twins_01": [
+			"Twin Toxic Gas"
+		],
+		"darkness_01": [
+			"Power Supply Interruption"
+		],
+		"darkness_more_resistance_01": [
+			"Hi-Intensity",
+			"Power Supply Interruption"
+		],
+		"darkness_less_resistance_01": [
+			"Low-Intensity",
+			"Power Supply Interruption"
+		],
+		"flash_mission_01": [
+			"Monstrous",
+			"Shock Troop"
+		],
+		"flash_mission_02": [
+			"Nurgle-Blessed",
+			"Shock Troop"
+		],
+		"flash_mission_03": [
+			"Shock Troop",
+			"Hunting Grounds"
+		],
+		"flash_mission_04": [
+			"Nurgle-Blessed",
+			"Hunting Grounds",
+			"Cooldowns Reduced"
+		],
+		"flash_mission_05": [
+			"Monstrous",
+			"Shock Troop",
+			"Power Supply Interruption"
+		],
+		"flash_mission_06": [
+			"Shock Troop",
+			"Ventilation Purge",
+			"Sniper"
+		],
+		"flash_mission_07": [
+			"Shock Troop",
+			"Melee",
+			"Scab Enemies Only"
+		],
+		"flash_mission_08": [
+			"Shock Troop",
+			"Mutants",
+			"Hunting Grounds",
+			"Cooldowns Reduced"
+		],
+		"flash_mission_09": [
+			"Ventilation Purge",
+			"Ranged",
+			"Scab Enemies Only",
+			"Cooldowns Reduced"
+		],
+		"flash_mission_10": [
+			"Nurgle-Blessed",
+			"Monstrous",
+			"Shock Troop",
+			"Scab Enemies Only",
+			"Extra Grenades"
+		],
+		"flash_mission_11": [
+			"Shock Troop",
+			"Poxbursters",
+			"Sniper",
+			"Extra Grenades",
+			"Extra Barrels"
+		],
+		"flash_mission_12": [
+			"Mutants",
+			"Poxbursters",
+			"Hunting Grounds",
+			"Extra Grenades",
+			"Extra Barrels"
+		],
+		"flash_mission_13": [
+			"Nurgle-Blessed",
+			"Shock Troop",
+			"Mutants",
+			"Cooldowns Reduced",
+			"Extra Barrels"
+		],
+		"flash_mission_16": [
+			"Shock Troop",
+			"Mutants",
+			"Toxic Gas",
+			"Hunting Grounds"
+		],
+		"flash_mission_18": [
+			"Monstrous",
+			"Shock Troop",
+			"Sniper",
+			"Toxic Gas"
+		],
+		"high_flash_mission_01": [
+			"Hi-Intensity",
+			"Monstrous",
+			"Shock Troop"
+		],
+		"high_flash_mission_02": [
+			"Hi-Intensity",
+			"Nurgle-Blessed",
+			"Shock Troop"
+		],
+		"high_flash_mission_03": [
+			"Hi-Intensity",
+			"Shock Troop",
+			"Hunting Grounds"
+		],
+		"high_flash_mission_04": [
+			"Hi-Intensity",
+			"Nurgle-Blessed",
+			"Hunting Grounds",
+			"Cooldowns Reduced"
+		],
+		"high_flash_mission_05": [
+			"Hi-Intensity",
+			"Monstrous",
+			"Shock Troop",
+			"Power Supply Interruption"
+		],
+		"high_flash_mission_06": [
+			"Hi-Intensity",
+			"Shock Troop",
+			"Sniper",
+			"Ventilation Purge"
+		],
+		"high_flash_mission_07": [
+			"Hi-Intensity",
+			"Shock Troop",
+			"Melee",
+			"Scab Enemies Only"
+		],
+		"high_flash_mission_08": [
+			"Hi-Intensity",
+			"Shock Troop",
+			"Mutants",
+			"Hunting Grounds",
+			"Cooldowns Reduced"
+		],
+		"high_flash_mission_09": [
+			"Hi-Intensity",
+			"Ventilation Purge",
+			"Ranged",
+			"Scab Enemies Only",
+			"Cooldowns Reduced"
+		],
+		"high_flash_mission_10": [
+			"Hi-Intensity",
+			"Nurgle-Blessed",
+			"Monstrous",
+			"Shock Troop",
+			"Scab Enemies Only",
+			"Extra Grenades"
+		],
+		"high_flash_mission_11": [
+			"Hi-Intensity",
+			"Shock Troop",
+			"Poxbursters",
+			"Sniper",
+			"Extra Grenades",
+			"Extra Barrels"
+		],
+		"high_flash_mission_12": [
+			"Hi-Intensity",
+			"Mutants",
+			"Poxbursters",
+			"Hunting Grounds",
+			"Extra Grenades",
+			"Extra Barrels"
+		],
+		"high_flash_mission_13": [
+			"Hi-Intensity",
+			"Nurgle-Blessed",
+			"Shock Troop",
+			"Mutants",
+			"Cooldowns Reduced",
+			"Extra Barrels"
+		],
+		"high_flash_mission_16": [
+			"Hi-Intensity",
+			"Shock Troop",
+			"Mutants",
+			"Toxic Gas",
+			"Hunting Grounds"
+		],
+		"high_flash_mission_18": [
+			"Hi-Intensity",
+			"Monstrous",
+			"Shock Troop",
+			"Sniper",
+			"Toxic Gas"
+		],
+		"moebian_21st_01": [
+			"Infected Moebian 21st"
+		],
+		"moebian_21st_02": [
+			"Infected Moebian 21st",
+			"Hi-Intensity",
+			"Hunting Grounds"
+		],
+		"moebian_21st_03": [
+			"Infected Moebian 21st",
+			"Hi-Intensity"
+		],
+		"moebian_21st_04": [
+			"Infected Moebian 21st",
+			"Hi-Intensity",
+			"Power Supply Interruption"
+		],
+		"moebian_21st_05": [
+			"Infected Moebian 21st",
+			"Hi-Intensity",
+			"Toxic Gas"
+		],
+		"moebian_21st_06": [
+			"Infected Moebian 21st",
+			"Hi-Intensity",
+			"Sniper",
+			"Ventilation Purge"
+		],
+		"moebian_21st_07": [
+			"Infected Moebian 21st",
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"nurgle_explosion_01": [
+			"Mutated Horrors"
+		],
+		"nurgle_explosion_02": [
+			"Mutated Horrors",
+			"Hi-Intensity",
+			"Hunting Grounds"
+		],
+		"nurgle_explosion_03": [
+			"Mutated Horrors",
+			"Hi-Intensity"
+		],
+		"nurgle_explosion_04": [
+			"Mutated Horrors",
+			"Hi-Intensity",
+			"Power Supply Interruption"
+		],
+		"nurgle_explosion_05": [
+			"Mutated Horrors",
+			"Hi-Intensity",
+			"Toxic Gas"
+		],
+		"nurgle_explosion_06": [
+			"Mutated Horrors",
+			"Hi-Intensity",
+			"Ventilation Purge"
+		],
+		"nurgle_explosion_07": [
+			"Mutated Horrors",
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"abhuman_01": [
+			"Brute Conscripts"
+		],
+		"abhuman_02": [
+			"Brute Conscripts",
+			"Hi-Intensity",
+			"Hunting Grounds"
+		],
+		"abhuman_03": [
+			"Brute Conscripts",
+			"Hi-Intensity"
+		],
+		"abhuman_04": [
+			"Brute Conscripts",
+			"Hi-Intensity",
+			"Power Supply Interruption"
+		],
+		"abhuman_05": [
+			"Brute Conscripts",
+			"Hi-Intensity",
+			"Toxic Gas"
+		],
+		"abhuman_06": [
+			"Brute Conscripts",
+			"Hi-Intensity",
+			"Ventilation Purge"
+		],
+		"abhuman_07": [
+			"Brute Conscripts",
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"communication_hack_01": [
+			"Tainted Airwaves"
+		],
+		"communication_hack_02": [
+			"Tainted Airwaves",
+			"Hi-Intensity",
+			"Hunting Grounds"
+		],
+		"communication_hack_03": [
+			"Tainted Airwaves",
+			"Hi-Intensity"
+		],
+		"communication_hack_04": [
+			"Tainted Airwaves",
+			"Hi-Intensity",
+			"Power Supply Interruption"
+		],
+		"communication_hack_05": [
+			"Tainted Airwaves",
+			"Hi-Intensity",
+			"Toxic Gas"
+		],
+		"communication_hack_06": [
+			"Tainted Airwaves",
+			"Hi-Intensity",
+			"Ventilation Purge"
+		],
+		"communication_hack_07": [
+			"Tainted Airwaves",
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"skulls_event_01": [
+			"Dark Rituals"
+		],
+		"skulls_event_01_02": [
+			"Dark Rituals",
+			"Hi-Intensity",
+			"Hunting Grounds"
+		],
+		"skulls_event_01_03": [
+			"Dark Rituals",
+			"Hi-Intensity"
+		],
+		"skulls_event_01_04": [
+			"Dark Rituals",
+			"Hi-Intensity",
+			"Ventilation Purge"
+		],
+		"skulls_event_01_05": [
+			"Dark Rituals",
+			"Hi-Intensity",
+			"Toxic Gas"
+		],
+		"skulls_event_01_06": [
+			"Dark Rituals",
+			"Hi-Intensity",
+			"Sniper"
+		],
+		"skulls_event_01_07": [
+			"Dark Rituals",
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"ember_01": [
+			"Inferno"
+		],
+		"ember_01_waves_spec": [
+			"Inferno",
+			"Shock Troop"
+		],
+		"ember_01_hunt_grou": [
+			"Inferno",
+			"Hunting Grounds"
+		],
+		"barrel_grounds": [
+			"Explosive Uprising"
+		],
+		"barrel_grounds_hunt_grou": [
+			"Explosive Uprising",
+			"Hunting Grounds"
+		],
+		"barrel_grounds_ventilation": [
+			"Explosive Uprising",
+			"Ventilation Purge"
+		],
+		"barrel_grounds_darkness": [
+			"Explosive Uprising",
+			"Power Supply Interruption"
+		],
+		"barrel_grounds_more_res": [
+			"Explosive Uprising",
+			"Hi-Intensity"
+		],
+		"barrel_grounds_waves_spec": [
+			"Explosive Uprising",
+			"Hi-Intensity",
+			"Shock Troop"
+		],
+		"saints_core": [
+			"Atonement"
+		],
+		"saints_core_more_res": [
+			"Atonement",
+			"Hi-Intensity"
+		],
+		"saints_core_waves_spec": [
+			"Atonement",
+			"Hi-Intensity",
+			"Shock Troop"
+		]
+	},
+	"sideMissions": {
+		"no_side_mission": "No Books",
+		"side_mission_tome": "Recover Scriptures",
+		"side_mission_grimoire": "Recover Grimoire"
+	}
+}
