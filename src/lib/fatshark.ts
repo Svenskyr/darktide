@@ -34,15 +34,15 @@ const PORTAL_ORIGIN = 'https://accounts.atoma.cloud';
  *
  * Fatshark's login service only accepts its own portal as a login callback, so
  * users sign in there and the bookmarklet hands the portal's saved session
- * (`localStorage.user`) to our `/import` page. It travels in the URL fragment,
- * which browsers never send to a server.
+ * (`localStorage.user`) to our `path` (by default the `/import` page). It
+ * travels in the URL fragment, which browsers never send to a server.
  */
-export function bookmarkletHref(origin: string): string {
+export function bookmarkletHref(origin: string, path = '/import'): string {
 	const code = `(()=>{
 if(location.origin!==${JSON.stringify(PORTAL_ORIGIN)}){if(confirm('Open the Fatshark account portal? Sign in there, then use this bookmark again.'))location.href=${JSON.stringify(PORTAL_ORIGIN)};return}
 const u=localStorage.getItem('user');
 if(!u){alert('Sign in to the Fatshark account portal first, then use this bookmark again.');return}
-location.href=${JSON.stringify(`${origin}/import#`)}+encodeURIComponent(u)
+location.href=${JSON.stringify(`${origin}${path}#`)}+encodeURIComponent(u)
 })()`;
 	return `javascript:${encodeURIComponent(code.replace(/\n/g, ''))}`;
 }

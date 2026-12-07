@@ -16,6 +16,9 @@
 			{ "name": "MISSION_BOARD", "class_name": "MissionBoard", "script_name": "darktide-board" }
 		]
 	},
+	// Guards /api/admin/board-account. Set with `wrangler secret put BOARD_ADMIN_SECRET`,
+	// and in .dev.vars for local dev.
+	"secrets": { "required": ["BOARD_ADMIN_SECRET"] },
 	"workers_dev": true,
 	"preview_urls": true
 }
