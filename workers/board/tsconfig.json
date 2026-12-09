@@ -9,5 +9,7 @@
 		"skipLibCheck": true,
 		"types": ["./worker-configuration.d.ts"]
 	},
-	"include": ["src"]
+	"include": ["src"],
+	// Tests run under `bun test`, not workerd.
+	"exclude": ["src/**/*.test.ts"]
 }

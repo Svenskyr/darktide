@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { MMT_WINDOW_MS } from './mmt-window.js';
+import { nextSchedule, type BoardSchedule } from './board-schedule.js';
 
 const MISSION_BOARD_URL = 'https://bsp-td-prod.atoma.cloud/mission-board';
 const TOKEN_REFRESH_URL = 'https://login.shr-prod-identity.fatshark.services/queue/refresh';
@@ -64,6 +65,7 @@ export type RefreshResult =
 const STATE_KEY = 'board';
 const LAST_ATTEMPT_KEY = 'lastAttempt';
 const ACCOUNT_KEY = 'serverAccount';
+const SCHEDULE_KEY = 'boardSchedule';
 
 /**
  * The Fatshark account the board uses to fetch missions on its own, so the
@@ -76,6 +78,8 @@ interface ServerAccount {
 	accessToken: string;
 	/** Epoch ms after which `accessToken` should be renewed. */
 	renewAt: number;
+	/** Epoch ms before which a failed renewal isn't retried. */
+	retryAt?: number;
 	accountName: string;
 	/** `dead` once Fatshark rejected the refresh token: it needs seeding again. */
 	state: 'ok' | 'dead';
@@ -120,9 +124,11 @@ type RenewResult =
  * (`seed()`), a visit that finds the board older than `STALE_AFTER_MS` fetches
  * it from Fatshark with that account first. An alarm renews the account's
  * tokens shortly before the access token expires, so the refresh-token chain
- * stays alive even when nobody visits. Logged-in visitors can also call
- * `refresh(token)`; when the board is stale, their token is used for one fetch
- * from Fatshark and then forgotten. Only the server account's tokens are
+ * stays alive even when nobody visits. The same alarm also fetches the board
+ * shortly after each maelstrom leaves it, when the next one should be up (see
+ * `board-schedule.ts`). Logged-in visitors can also call `refresh(token)`;
+ * when the board is stale, their token is used for one fetch from Fatshark and
+ * then forgotten. Only the server account's tokens are
  * stored, and no token is ever logged. The board is only ever written from data
  * this object fetched itself, never from data a client sent.
  */
@@ -150,12 +156,16 @@ export class MissionBoard extends DurableObject<Env> {
 		return { ...board, missions: pruneExpired(board.missions, Date.now()) };
 	}
 
-	/** Returns the newer board, or null if it wasn't fetched. Never renews tokens: only the alarm does. */
-	async #fetchWithServerAccount(board: BoardSnapshot): Promise<BoardSnapshot | null> {
+	/**
+	 * Returns the newer board, or null if it wasn't fetched because it's younger
+	 * than `staleAfter` ms (or the server account can't fetch). Never renews
+	 * tokens: only the alarm does.
+	 */
+	async #fetchWithServerAccount(board: BoardSnapshot, staleAfter = STALE_AFTER_MS): Promise<BoardSnapshot | null> {
 		if (this.#inflight) return (await this.#inflight).board;
 
 		const now = Date.now();
-		if (now - board.fetchedAt < STALE_AFTER_MS) return null;
+		if (now - board.fetchedAt < staleAfter) return null;
 		const lastAttempt = (await this.ctx.storage.get<number>(LAST_ATTEMPT_KEY)) ?? 0;
 		if (now - lastAttempt < FAILURE_BACKOFF_MS) return null;
 
@@ -168,8 +178,13 @@ export class MissionBoard extends DurableObject<Env> {
 		const result = await this.#fetchShared(account.accessToken, board);
 		if (result.status === 'rejected' && (result.httpStatus === 401 || result.httpStatus === 403)) {
 			// The access token may have been revoked early: have the alarm renew it now.
-			await this.#updateAccount(account.refreshToken, { lastError: `Mission board returned HTTP ${result.httpStatus}` });
-			await this.ctx.storage.setAlarm(now);
+			// Never move `renewAt` later, or repeated rejections would keep postponing the stalled alert.
+			const changes = {
+				lastError: `Mission board returned HTTP ${result.httpStatus}`,
+				renewAt: Math.min(account.renewAt, now),
+				retryAt: 0
+			};
+			if (await this.#updateAccount(account.refreshToken, changes)) await this.#scheduleAlarm();
 		}
 		return result.board;
 	}
@@ -217,7 +232,9 @@ export class MissionBoard extends DurableObject<Env> {
 			renewedAt: now
 		};
 		await this.ctx.storage.put(ACCOUNT_KEY, account);
-		await this.ctx.storage.setAlarm(account.renewAt);
+		// Fetch the board right away, which also starts following the maelstrom cycle.
+		await this.ctx.storage.delete(SCHEDULE_KEY);
+		await this.#scheduleAlarm();
 		return { status: 'seeded', account: await this.#status(account) };
 	}
 
@@ -230,7 +247,7 @@ export class MissionBoard extends DurableObject<Env> {
 	/** Forget the server account and stop renewing its tokens. */
 	async forgetAccount(): Promise<void> {
 		await this.ctx.storage.deleteAlarm();
-		await this.ctx.storage.delete(ACCOUNT_KEY);
+		await this.ctx.storage.delete([ACCOUNT_KEY, SCHEDULE_KEY]);
 	}
 
 	async #status(account: ServerAccount): Promise<ServerAccountStatus> {
@@ -239,7 +256,7 @@ export class MissionBoard extends DurableObject<Env> {
 			state: account.state,
 			lastError: account.lastError,
 			renewedAt: account.renewedAt,
-			nextRenewalAt: await this.ctx.storage.getAlarm()
+			nextRenewalAt: account.state === 'ok' ? renewalDueAt(account) : null
 		};
 	}
 
@@ -255,16 +272,54 @@ export class MissionBoard extends DurableObject<Env> {
 		return true;
 	}
 
-	/** Renews the server account's tokens. Never throws: it schedules its own retries. */
+	/**
+	 * Renews the server account's tokens and fetches the board, whichever is
+	 * due. Never throws: it schedules its own retries.
+	 */
 	async alarm(): Promise<void> {
+		await this.#renewTokensIfDue();
+		try {
+			await this.#refreshBoardIfDue();
+		} catch (e) {
+			console.error('Scheduled board fetch failed:', e instanceof Error ? e.message : String(e));
+		}
+		await this.#scheduleAlarm();
+	}
+
+	/**
+	 * Sets the alarm for the next token renewal or scheduled board fetch,
+	 * whichever comes first. Both stop while there's no working server account.
+	 */
+	async #scheduleAlarm(): Promise<void> {
+		const account = await this.ctx.storage.get<ServerAccount>(ACCOUNT_KEY);
+		if (!account || account.state === 'dead') {
+			await this.ctx.storage.deleteAlarm();
+			return;
+		}
+		const schedule = await this.ctx.storage.get<BoardSchedule>(SCHEDULE_KEY);
+		await this.ctx.storage.setAlarm(Math.min(renewalDueAt(account), schedule?.at ?? 0));
+	}
+
+	/** Fetches the board with the server account if a scheduled fetch is due, then schedules the next one. */
+	async #refreshBoardIfDue(): Promise<void> {
+		const schedule = await this.ctx.storage.get<BoardSchedule>(SCHEDULE_KEY);
+		const now = Date.now();
+		if (schedule && now < schedule.at) return;
+
+		let board = await this.#read();
+		// Skip the fetch if a visit already fetched the board since it was due.
+		const staleAfter = schedule ? Math.min(STALE_AFTER_MS, now - schedule.at) : STALE_AFTER_MS;
+		board = (await this.#fetchWithServerAccount(board, staleAfter)) ?? board;
+		// Plain fetch failures land here too: no new maelstrom is on the board, so they back off.
+		await this.ctx.storage.put(SCHEDULE_KEY, nextSchedule(board.missions, schedule, Date.now()));
+	}
+
+	async #renewTokensIfDue(): Promise<void> {
 		const account = await this.ctx.storage.get<ServerAccount>(ACCOUNT_KEY);
 		if (!account || account.state === 'dead') return;
 
 		const now = Date.now();
-		if (now < account.renewAt) {
-			await this.ctx.storage.setAlarm(account.renewAt);
-			return;
-		}
+		if (now < renewalDueAt(account)) return;
 
 		const renewed = await renewTokens(account.refreshToken).catch(
 			(e: unknown): RenewResult => ({ ok: false, httpStatus: 502, message: String(e) })
@@ -273,12 +328,12 @@ export class MissionBoard extends DurableObject<Env> {
 			// Store the rotated refresh token before anything else can fail.
 			const changes = {
 				...accountTokens(renewed.tokens, now),
+				retryAt: 0,
 				accountName: renewed.tokens.AccountName ?? account.accountName,
 				lastError: null,
 				renewedAt: now
 			};
 			if (await this.#updateAccount(account.refreshToken, { ...changes, alerted: false })) {
-				await this.ctx.storage.setAlarm(changes.renewAt);
 				if (account.alerted) {
 					await this.#notify(`✅ Board account **${changes.accountName}** is renewing its tokens again.`);
 				}
@@ -291,6 +346,7 @@ export class MissionBoard extends DurableObject<Env> {
 		const written = await this.#updateAccount(account.refreshToken, {
 			state: dead ? 'dead' : 'ok',
 			lastError: renewed.message,
+			retryAt: now + RETRY_DELAY_MS,
 			alerted: account.alerted || dead || stalled
 		});
 		if (!written) return;
@@ -308,7 +364,6 @@ export class MissionBoard extends DurableObject<Env> {
 					`${STALLED_ALERT_AFTER_MS / 60_000} minutes (last error: ${renewed.message}). Still retrying every minute.`
 			);
 		}
-		await this.ctx.storage.setAlarm(now + RETRY_DELAY_MS);
 	}
 
 	/** Posts `content` to the Discord webhook, if one is set. Never throws, and never logs the webhook URL. */
@@ -364,6 +419,11 @@ export class MissionBoard extends DurableObject<Env> {
 		await this.ctx.storage.put(STATE_KEY, next);
 		return { status: 'refreshed', board: next };
 	}
+}
+
+/** When the account's tokens should next be renewed, or a failed renewal retried (epoch ms). */
+function renewalDueAt(account: ServerAccount): number {
+	return Math.max(account.renewAt, account.retryAt ?? 0);
 }
 
 async function renewTokens(refreshToken: string): Promise<RenewResult> {
