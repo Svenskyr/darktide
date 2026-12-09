@@ -9,7 +9,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc --check && vite build",
+		"build": "vite build && wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc --check",
 		"preview": "wrangler dev .svelte-kit/cloudflare/_worker.js --port 4173",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc --check && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
