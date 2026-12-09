@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { clearArmouryCache } from '#lib/armoury.js';
-	import { signOut, type Session } from '#lib/fatshark.js';
+	import { auth, signOutUser } from '#lib/session.svelte.js';
 	import SignInDialog from '#lib/components/sign-in-dialog.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
@@ -10,34 +9,14 @@
 	import LogOutIcon from '@lucide/svelte/icons/log-out';
 	import UserIcon from '@lucide/svelte/icons/user';
 
-	/** `undefined` until the browser has read localStorage. */
-	let {
-		session = $bindable(),
-		onsignout,
-		wide = false
-	}: {
-		session: Session | null | undefined;
-		onsignout?: () => void;
-		/** Match a page laid out wider than the usual 64rem. */
-		wide?: boolean;
-	} = $props();
-
 	const links = [
 		{ href: '/', label: 'Missions' },
 		{ href: '/armoury', label: 'Armoury' }
 	];
-
-	function handleSignOut() {
-		signOut();
-		// Another account may sign in on this browser next; their offers aren't ours to keep.
-		clearArmouryCache().catch(() => {});
-		session = null;
-		onsignout?.();
-	}
 </script>
 
 <header class="site-header">
-	<div class={["container", "header-inner", { wide }]}>
+	<div class="header-inner">
 		<nav class="nav">
 			<a class="brand" href="/">Darktide</a>
 			{#each links as { href, label } (href)}
@@ -45,15 +24,15 @@
 			{/each}
 		</nav>
 		<div class="account">
-			{#if session === undefined}
+			{#if auth.session === undefined}
 				<Skeleton style="width: 7rem; height: 2.25rem" />
-			{:else if session}
+			{:else if auth.session}
 				<DropdownMenu.Root>
 					<DropdownMenu.Trigger>
 						{#snippet child({ props })}
 							<Button variant="ghost" {...props}>
 								<UserIcon data-icon="inline-start" />
-								<span class="account-name">{session?.accountName}</span>
+								<span class="account-name">{auth.session?.accountName}</span>
 								<ChevronDownIcon data-icon="inline-end" />
 							</Button>
 						{/snippet}
@@ -64,7 +43,7 @@
 						</DropdownMenu.Group>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Group>
-							<DropdownMenu.Item variant="destructive" onSelect={handleSignOut}>
+							<DropdownMenu.Item variant="destructive" onSelect={signOutUser}>
 								<LogOutIcon />
 								Sign out
 							</DropdownMenu.Item>
@@ -79,15 +58,6 @@
 </header>
 
 <style>
-	.container {
-		width: 100%;
-		max-width: 64rem;
-		margin-inline: auto;
-		padding-inline: 1rem;
-	}
-	.container.wide {
-		max-width: 96rem;
-	}
 	.site-header {
 		position: sticky;
 		top: 0;
@@ -96,7 +66,11 @@
 		background: color-mix(in oklab, var(--background) 90%, transparent);
 		backdrop-filter: blur(8px);
 	}
+	/* Its own width, not the page's, so the links stay put between pages. */
 	.header-inner {
+		max-width: 96rem;
+		margin-inline: auto;
+		padding-inline: 1rem;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;

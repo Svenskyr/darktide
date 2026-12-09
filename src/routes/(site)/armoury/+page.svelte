@@ -10,14 +10,13 @@
 	} from '#lib/armoury.js';
 	import { loadFilters, offerMatches, preferredSplit, saveFilters } from '#lib/armoury-filters.js';
 	import { curioBlessingEffect, curioPowerLevel } from '#lib/curios.js';
-	import { loadSession, type Session } from '#lib/fatshark.js';
 	import { itemName } from '#lib/item-names.js';
 	import { formatAgo, formatDuration } from '#lib/missions.js';
 	import { DUMP_MAX, STAT_CAP, statSpread, weaponFamily } from '#lib/weapon-stats.js';
 	import ArmouryFilters from '#lib/components/armoury-filters.svelte';
 	import CharacterTabs from '#lib/components/character-tabs.svelte';
 	import SignInDialog from '#lib/components/sign-in-dialog.svelte';
-	import SiteHeader from '#lib/components/site-header.svelte';
+	import { auth, loadAuth, onSignOut } from '#lib/session.svelte.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -33,7 +32,6 @@
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 	import StoreIcon from '@lucide/svelte/icons/store';
 
-	let session = $state<Session | null | undefined>(loadSession());
 	let armoury = $state<CachedArmoury | null>(null);
 	let loading = $state(false);
 	let error = $state<string | null>(null);
@@ -62,6 +60,7 @@
 	}
 
 	onMount(() => {
+		const session = loadAuth();
 		if (session) {
 			// Show the cached offers straight away, even stale ones, then sync if they've rotated.
 			loadCachedArmoury(session.sub)
@@ -75,9 +74,16 @@
 			now = Date.now();
 			// Fetch the new rotation when it starts while the page is open. Stop after
 			// an error so a failing API isn't retried every tick; the button still works.
-			if (session && armoury && now >= armoury.expiresAt && !loading && !error) sync();
+			if (auth.session && armoury && now >= armoury.expiresAt && !loading && !error) sync();
 		}, 15_000);
-		return () => clearInterval(timer);
+		const stopSignOut = onSignOut(() => {
+			armoury = null;
+			error = null;
+		});
+		return () => {
+			clearInterval(timer);
+			stopSignOut();
+		};
 	});
 
 	async function sync({ force = false } = {}) {
@@ -86,7 +92,7 @@
 		try {
 			const result = await getArmoury({ force });
 			if (!result) {
-				session = null;
+				auth.session = null;
 				armoury = null;
 				error = 'Your Fatshark session has ended. Sign in again to see the armoury.';
 				return;
@@ -232,14 +238,6 @@
 	</ul>
 {/snippet}
 
-<SiteHeader
-	bind:session
-	onsignout={() => {
-		armoury = null;
-		error = null;
-	}}
-/>
-
 <main class={['container', 'main', { 'with-sidebar': armoury?.characters.length }]}>
 	{#if armoury?.characters.length}
 		<aside class="sidebar">
@@ -273,7 +271,7 @@
 					Your characters' hourly offers.
 				{/if}
 			</Card.Description>
-			{#if session}
+			{#if auth.session}
 				<Card.Action>
 					<Button variant="outline" size="sm" onclick={() => sync({ force: true })} disabled={loading}>
 						{#if loading}
@@ -288,7 +286,7 @@
 		</Card.Header>
 
 		<Card.Content>
-			{#if session === null}
+			{#if auth.session === null}
 				<Empty.Root>
 					<Empty.Header>
 						<Empty.Media><StoreIcon /></Empty.Media>
@@ -383,7 +381,7 @@
 		</Card.Content>
 	</Card.Root>
 
-	{#if session}
+	{#if auth.session}
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>

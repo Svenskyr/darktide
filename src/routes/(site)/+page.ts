@@ -1,4 +1,4 @@
-import type { BoardSnapshot } from '../../workers/board/src/index.js';
+import type { BoardSnapshot } from '../../../workers/board/src/index.js';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ fetch }) => {

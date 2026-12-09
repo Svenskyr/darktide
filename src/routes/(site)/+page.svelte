@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { loadSession, validSession, type Session } from '#lib/fatshark.js';
+	import { validSession, type Session } from '#lib/fatshark.js';
 	import {
 		bonuses,
 		circumstanceTags,
@@ -23,7 +23,7 @@
 	import { emptyFilters, isEmpty, loadFilters, matches, saveFilters, type MissionFilters } from '#lib/mission-filters.js';
 	import MissionFiltersPanel from '#lib/components/mission-filters.svelte';
 	import SignInDialog from '#lib/components/sign-in-dialog.svelte';
-	import SiteHeader from '#lib/components/site-header.svelte';
+	import { auth, loadAuth, onSignOut } from '#lib/session.svelte.js';
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -35,13 +35,11 @@
 	import AlertCircleIcon from '@lucide/svelte/icons/circle-alert';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 	import ScrollTextIcon from '@lucide/svelte/icons/scroll-text';
-	import type { BoardSnapshot, RefreshResult } from '../../workers/board/src/index.js';
+	import type { BoardSnapshot, RefreshResult } from '../../../workers/board/src/index.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	/** `undefined` until the browser has read localStorage. */
-	let session = $state<Session | null | undefined>(undefined);
 	// Server-rendered board, replaced after each refresh.
 	let board = $derived<BoardSnapshot | null>(data.board);
 	let refreshing = $state(false);
@@ -56,7 +54,8 @@
 
 	// Browser-only setup: the session and filters live in localStorage.
 	onMount(() => {
-		session = loadSession();
+		loadAuth();
+		const stopSignOut = onSignOut(() => (notice = null));
 		filters = loadFilters();
 		now = Date.now();
 		const timer = setInterval(() => (now = Date.now()), 15_000);
@@ -67,6 +66,7 @@
 		return () => {
 			clearInterval(timer);
 			clearInterval(poll);
+			stopSignOut();
 		};
 	});
 
@@ -118,7 +118,7 @@
 				s = await validSession({ force: true });
 				res = s && (await postRefresh(s));
 			}
-			session = s;
+			auth.session = s;
 			if (!res) {
 				notice = { kind: 'error', text: 'Your Fatshark session has ended. Sign in again to refresh the board.' };
 				return;
@@ -166,8 +166,6 @@
 	{/each}
 {/snippet}
 
-<SiteHeader bind:session onsignout={() => (notice = null)} wide />
-
 <main class="container main">
 	{#if notice}
 		<Alert.Root variant={notice.kind === 'error' ? 'destructive' : 'default'}>
@@ -195,7 +193,7 @@
 						{board.fetchedAt ? `updated ${formatAgo(now - board.fetchedAt)}` : 'never updated'}
 					{/if}
 				</Card.Description>
-				{#if session}
+				{#if auth.session}
 					<Card.Action>
 						<Button variant="outline" size="sm" onclick={refreshBoard} disabled={refreshing}>
 							{#if refreshing}
@@ -216,7 +214,7 @@
 							<Empty.Media><ScrollTextIcon /></Empty.Media>
 							<Empty.Title>No missions on the board</Empty.Title>
 							<Empty.Description>
-								{#if session}
+								{#if auth.session}
 									Refresh to fetch the current missions from Fatshark.
 								{:else}
 									The board updates every few minutes. Anyone signed in with a Fatshark account can
@@ -224,7 +222,7 @@
 								{/if}
 							</Empty.Description>
 						</Empty.Header>
-						{#if session === null}
+						{#if auth.session === null}
 							<Empty.Content><SignInDialog label="Sign in to refresh" variant="outline" /></Empty.Content>
 						{/if}
 					</Empty.Root>

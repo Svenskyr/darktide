@@ -74,6 +74,11 @@
 	border-color: var(--border);
 }
 
+/* Always reserve the scrollbar's space, so short and long pages lay out at the same width. */
+html {
+	scrollbar-gutter: stable;
+}
+
 body {
 	margin: 0;
 	background: var(--background);
