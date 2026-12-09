@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { parsePortalSession, saveSession, type Session } from '#lib/fatshark.js';
+	import { parsePortalSession, saveSession, takeSignInStarted, type Session } from '#lib/fatshark.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 
@@ -8,10 +9,17 @@
 	const session: Session | null = parsePortalSession(location.hash);
 	history.replaceState(history.state, '', '/import');
 
+	// Skip the prompt if this browser started the sign-in from our site.
+	const startedHere = session !== null && takeSignInStarted();
+
 	function accept(s: Session) {
 		saveSession(s);
 		goto('/', { replaceState: true });
 	}
+
+	onMount(() => {
+		if (session && startedHere) accept(session);
+	});
 </script>
 
 <svelte:head>
@@ -20,7 +28,12 @@
 
 <main class="center">
 	<Card.Root>
-		{#if session}
+		{#if session && startedHere}
+			<Card.Header>
+				<Card.Title>Signing in…</Card.Title>
+				<Card.Description>Signing in as <strong>{session.accountName}</strong>.</Card.Description>
+			</Card.Header>
+		{:else if session}
 			<Card.Header>
 				<Card.Title>Sign in</Card.Title>
 				<Card.Description>

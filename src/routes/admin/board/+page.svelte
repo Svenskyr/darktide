@@ -105,7 +105,7 @@
 		<Card.Content class="admin-content">
 			{#if !session}
 				<div class="admin-row">
-					<Button variant="outline" size="sm" href={bookmarkletHref(page.url.origin, '/admin/board')} draggable="true">
+					<Button variant="outline" size="sm" href={bookmarkletHref(page.url.origin, { path: '/admin/board' })} draggable="true">
 						Darktide board admin
 					</Button>
 					<Button variant="outline" size="sm" href="https://accounts.atoma.cloud/" target="_blank" rel="noreferrer">

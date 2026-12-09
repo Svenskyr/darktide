@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { bookmarkletHref } from '#lib/fatshark.js';
+	import { bookmarkletHref, markSignInStarted } from '#lib/fatshark.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
 	import BookmarkIcon from '@lucide/svelte/icons/bookmark';
@@ -31,11 +31,26 @@
 
 		<ol class="steps">
 			<li>
-				<span>Drag this button to your bookmarks bar:</span>
-				<Button variant="outline" size="sm" href={bookmarkletHref(page.url.origin)} draggable="true">
-					<BookmarkIcon data-icon="inline-start" />
-					Darktide sign-in
-				</Button>
+				<span>Drag one of these buttons to your bookmarks bar:</span>
+				<div class="bookmarks">
+					<Button variant="outline" size="sm" href={bookmarkletHref(page.url.origin)} draggable="true">
+						<BookmarkIcon data-icon="inline-start" />
+						Darktide sign-in
+					</Button>
+					<Button
+						variant="outline"
+						size="sm"
+						href={bookmarkletHref(page.url.origin, { quiet: true })}
+						draggable="true"
+					>
+						<BookmarkIcon data-icon="inline-start" />
+						Darktide sign-in (quick)
+					</Button>
+				</div>
+				<span class="hint">
+					The quick one skips the pop-ups: it opens the portal if you're elsewhere, and does nothing on the
+					portal until you've signed in.
+				</span>
 			</li>
 			<li>
 				<span>Sign in on the Fatshark account portal.</span>
@@ -43,6 +58,7 @@
 					variant="outline"
 					size="sm"
 					href="https://accounts.atoma.cloud/"
+					onclick={markSignInStarted}
 					target="_blank"
 					rel="noreferrer"
 				>
@@ -69,6 +85,15 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.5rem;
+	}
+	.bookmarks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.hint {
+		color: var(--muted-foreground);
+		font-size: 0.875rem;
 	}
 	.steps li::marker {
 		color: var(--muted-foreground);

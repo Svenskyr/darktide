@@ -28,6 +28,35 @@ interface TokenResponse {
 }
 
 const PORTAL_ORIGIN = 'https://accounts.atoma.cloud';
+/** When this browser last started signing in from our site, in epoch ms. */
+const SIGN_IN_STARTED_KEY = 'fatshark-sign-in-started';
+/** `/import` signs in without asking if a sign-in was started this recently. */
+const SIGN_IN_WINDOW_MS = 10 * 60_000;
+
+/**
+ * Note that the user is heading to the portal to sign in from our site, so
+ * `/import` can skip its prompt when they come back. A link someone else
+ * crafted can't set this, so it still gets the prompt.
+ */
+export function markSignInStarted(): void {
+	try {
+		localStorage.setItem(SIGN_IN_STARTED_KEY, String(Date.now()));
+	} catch {
+		// Storage blocked: `/import` asks instead.
+	}
+}
+
+/** Whether a sign-in was started recently. Clears the mark, so it's used once. */
+export function takeSignInStarted(): boolean {
+	try {
+		const started = Number(localStorage.getItem(SIGN_IN_STARTED_KEY));
+		localStorage.removeItem(SIGN_IN_STARTED_KEY);
+		const age = Date.now() - started;
+		return started > 0 && age >= 0 && age < SIGN_IN_WINDOW_MS;
+	} catch {
+		return false;
+	}
+}
 
 /**
  * A `javascript:` bookmark for the user to run on accounts.atoma.cloud.
@@ -36,12 +65,30 @@ const PORTAL_ORIGIN = 'https://accounts.atoma.cloud';
  * users sign in there and the bookmarklet hands the portal's saved session
  * (`localStorage.user`) to our `path` (by default the `/import` page). It
  * travels in the URL fragment, which browsers never send to a server.
+ *
+ * Run on our site, it marks the sign-in as started (`markSignInStarted`) before
+ * going to the portal, so `/import` won't ask again. Only the `/import` flow
+ * uses the mark.
+ *
+ * By default it explains itself in a dialog when run off the portal or before
+ * signing in. With `quiet`, it skips those dialogs: off the portal it goes
+ * straight there, and on the portal before signing in it does nothing.
  */
-export function bookmarkletHref(origin: string, path = '/import'): string {
+export function bookmarkletHref(origin: string, { path = '/import', quiet = false } = {}): string {
+	const portal = JSON.stringify(PORTAL_ORIGIN);
+	const mark =
+		path === '/import'
+			? `if(location.origin===${JSON.stringify(origin)})try{localStorage.setItem(${JSON.stringify(SIGN_IN_STARTED_KEY)},Date.now())}catch(e){}`
+			: '';
+	const goToPortal = `{${mark};location.href=${portal}}`;
+	const offPortal = quiet
+		? goToPortal
+		: `if(confirm('Open the Fatshark account portal? Sign in there, then use this bookmark again.'))${goToPortal}`;
+	const signedOut = quiet ? '' : `alert('Sign in to the Fatshark account portal first, then use this bookmark again.');`;
 	const code = `(()=>{
-if(location.origin!==${JSON.stringify(PORTAL_ORIGIN)}){if(confirm('Open the Fatshark account portal? Sign in there, then use this bookmark again.'))location.href=${JSON.stringify(PORTAL_ORIGIN)};return}
+if(location.origin!==${portal}){${offPortal};return}
 const u=localStorage.getItem('user');
-if(!u){alert('Sign in to the Fatshark account portal first, then use this bookmark again.');return}
+if(!u){${signedOut}return}
 location.href=${JSON.stringify(`${origin}${path}#`)}+encodeURIComponent(u)
 })()`;
 	return `javascript:${encodeURIComponent(code.replace(/\n/g, ''))}`;
