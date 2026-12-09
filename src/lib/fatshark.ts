@@ -126,36 +126,109 @@ export function signOut(): void {
 	localStorage.removeItem(STORAGE_KEY);
 }
 
-let refreshing: Promise<Session> | null = null;
+const REFRESH_LOCK = 'fatshark-session-refresh';
+
+/**
+ * Run `fn` while holding a lock shared by every tab of this origin. Refresh
+ * tokens rotate, so two tabs refreshing with the same token would get one of
+ * them rejected and sign the user out.
+ */
+function withRefreshLock<T>(fn: () => Promise<T>): Promise<T> {
+	const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined;
+	return locks ? locks.request(REFRESH_LOCK, fn) : fn();
+}
+
+let refreshing: Promise<Session | null> | null = null;
 
 /**
  * A session with a usable access token, refreshing it first if it's due.
  * Returns null, and signs out, if there's no session or the refresh token was
- * rejected. Refresh tokens rotate, so concurrent callers share one refresh.
+ * rejected. Callers in this tab share one refresh, and tabs take turns, so a
+ * rotated refresh token is never used twice.
  */
 export async function validSession({ force = false } = {}): Promise<Session | null> {
-	const session = loadSession();
-	if (!session) return null;
-	if (!force && Date.now() < session.refreshAt) return session;
+	const before = loadSession();
+	if (!before) return null;
+	if (!force && Date.now() < before.refreshAt) return before;
 
-	refreshing ??= loginGet<TokenResponse>('queue/refresh', `Bearer ${session.refreshToken}`)
-		.then((t) =>
-			saveSession({
+	refreshing ??= withRefreshLock(async () => {
+		// Another tab may have refreshed, or signed out, while we waited for the lock.
+		const session = loadSession();
+		if (!session) return null;
+		if (session.refreshToken !== before.refreshToken) return session;
+		if (!force && Date.now() < session.refreshAt) return session;
+
+		try {
+			const t = await loginGet<TokenResponse>('queue/refresh', `Bearer ${session.refreshToken}`);
+			return saveSession({
 				...toSession(t),
 				sub: t.Sub ?? session.sub,
 				accountName: t.AccountName ?? session.accountName
-			})
-		)
-		.finally(() => {
-			refreshing = null;
-		});
-	try {
-		return await refreshing;
-	} catch (e) {
-		if (e instanceof LoginError && (e.status === 401 || e.status === 403)) {
-			signOut();
-			return null;
+			});
+		} catch (e) {
+			if (e instanceof LoginError && (e.status === 401 || e.status === 403)) {
+				// Don't sign out a session saved meanwhile, such as a new sign-in from another tab.
+				if (loadSession()?.refreshToken === session.refreshToken) signOut();
+				return null;
+			}
+			throw e;
 		}
-		throw e;
+	}).finally(() => {
+		refreshing = null;
+	});
+	return refreshing;
+}
+
+/**
+ * Keep the stored session's access token fresh while this page is open, so it
+ * doesn't lapse between uses. Refreshes when it's due, and again when the tab
+ * becomes visible or the network comes back, since background tabs may have
+ * their timers throttled or suspended. Returns a function that stops it.
+ */
+export function keepSessionFresh(): () => void {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	let stopped = false;
+
+	function schedule() {
+		clearTimeout(timer);
+		if (stopped) return;
+		const session = loadSession();
+		if (!session) return;
+		// Spread tabs out a little so they don't all queue on the lock at once.
+		const delay = Math.max(0, session.refreshAt - Date.now()) + Math.random() * 5_000;
+		timer = setTimeout(check, delay);
 	}
+
+	async function check() {
+		try {
+			await validSession();
+		} catch {
+			// Temporary failure (network, 5xx): try again in a minute.
+			clearTimeout(timer);
+			if (!stopped) timer = setTimeout(check, 60_000);
+			return;
+		}
+		schedule();
+	}
+
+	function onVisible() {
+		if (document.visibilityState === 'visible') check();
+	}
+	// Another tab saved a new session or signed out.
+	function onStorage(e: StorageEvent) {
+		if (e.key === STORAGE_KEY || e.key === null) schedule();
+	}
+
+	document.addEventListener('visibilitychange', onVisible);
+	window.addEventListener('online', check);
+	window.addEventListener('storage', onStorage);
+	check();
+
+	return () => {
+		stopped = true;
+		clearTimeout(timer);
+		document.removeEventListener('visibilitychange', onVisible);
+		window.removeEventListener('online', check);
+		window.removeEventListener('storage', onStorage);
+	};
 }
