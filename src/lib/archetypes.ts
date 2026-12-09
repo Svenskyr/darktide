@@ -2,6 +2,7 @@ import { humanize } from './missions.js';
 import adamant from './assets/archetypes/adamant.avif';
 import broker from './assets/archetypes/broker.avif';
 import cryptic from './assets/archetypes/cryptic.avif';
+import dauntless from './assets/archetypes/dauntless.avif';
 import ogryn from './assets/archetypes/ogryn.avif';
 import psyker from './assets/archetypes/psyker.avif';
 import veteran from './assets/archetypes/veteran.avif';
@@ -28,7 +29,7 @@ const ARCHETYPES: Record<
 	adamant: { name: 'Arbitrator', hue: 250, icon: adamant },
 	broker: { name: 'Hive Scum', hue: 190, icon: broker },
 	cryptic: { name: 'Skitarii', hue: 350, icon: cryptic },
-	dauntless: { name: 'Sister Novitiate', hue: 250, finish: 'silver', icon: null }
+	dauntless: { name: 'Sister Novitiate', hue: 250, finish: 'silver', icon: dauntless }
 };
 
 export const archetypeName = (id: string) => ARCHETYPES[id]?.name ?? humanize(id);

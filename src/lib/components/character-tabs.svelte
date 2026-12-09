@@ -146,18 +146,22 @@
 			var(--metal-mid) 90%,
 			var(--metal-dark) 100%
 		);
-		/* The left bar is the border-box background showing through a clear border. */
+		/*
+		 * The left bar is a 4px strip of metal behind a clear left border. It
+		 * stays a strip, not the whole border box, because dark mode's
+		 * translucent border would let metal show all round and look selected.
+		 */
 		border-left-color: transparent;
 		background:
 			linear-gradient(var(--tab-bg), var(--tab-bg)) padding-box,
 			linear-gradient(
 					180deg,
-					var(--metal-bright),
-					var(--metal-dark) 45%,
-					var(--metal-mid) 70%,
-					var(--metal-dark)
+					var(--metal-mid),
+					var(--metal-light) 20%,
+					var(--metal-dark) 55%,
+					var(--metal-mid)
 				)
-				border-box;
+				left / 4px 100% no-repeat border-box;
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(.character-tab[data-finish='silver']) {
