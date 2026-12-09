@@ -156,6 +156,26 @@
 		"combatsword_p3_m3_dps_stat": "Damage",
 		"combatsword_p3_m3_finesse_stat": "Finesse",
 		"combatsword_p3_m3_mobility_stat": "Mobility",
+		"combatsword_p4_m1_cleave_damage_and_targets_stat": "Cleave Efficiency",
+		"combatsword_p4_m1_dps_stat": "Damage",
+		"combatsword_p4_m1_finesse_stat": "Finesse",
+		"combatsword_p4_m1_first_target_stat": "First Target",
+		"combatsword_p4_m1_mobility_stat": "Mobility",
+		"combatsword_shield_p1_m1_armor_pierce_stat": "Penetration",
+		"combatsword_shield_p1_m1_control_stat": "Crowd Control",
+		"combatsword_shield_p1_m1_defence_stat": "Defences",
+		"combatsword_shield_p1_m1_dps_stat": "Damage",
+		"combatsword_shield_p1_m1_first_target_stat": "First Target",
+		"combatsword_shield_p1_m2_cleave_damage_and_targets_stat": "Cleave Efficiency",
+		"combatsword_shield_p1_m2_control_stat": "Crowd Control",
+		"combatsword_shield_p1_m2_defence_stat": "Defences",
+		"combatsword_shield_p1_m2_dps_stat": "Damage",
+		"combatsword_shield_p1_m2_first_target_stat": "First Target",
+		"crossbow_p1_m1_control_stat": "Collateral",
+		"crossbow_p1_m1_dps_stat": "Damage",
+		"crossbow_p1_m1_mobility_stat": "Mobility",
+		"crossbow_p1_m1_reload_speed_stat": "Reload Speed",
+		"crossbow_p1_m1_stability_stat": "Stability",
 		"crowbar_p1_m1_armor_pierce_stat": "Penetration",
 		"crowbar_p1_m1_defence_stat": "Defences",
 		"crowbar_p1_m1_dps_stat": "Damage",
@@ -181,6 +201,11 @@
 		"flamer_p1_m1_damage_stat": "Damage",
 		"flamer_p1_m1_mobility_stat": "Mobility",
 		"flamer_p1_m1_size_of_flame_stat": "Cloud Radius",
+		"flamer_pistol_p1_m1_ammo_stat": "Ammo",
+		"flamer_pistol_p1_m1_burninating_stat": "Burn",
+		"flamer_pistol_p1_m1_damage_stat": "Damage",
+		"flamer_pistol_p1_m1_mobility_stat": "Mobility",
+		"flamer_pistol_p1_m1_size_of_flame_stat": "Cloud Radius",
 		"forcestaff_p1_m1_charge_speed_stat": "Charge Rate",
 		"forcestaff_p1_m1_dps_stat": "Damage",
 		"forcestaff_p1_m1_explosion_size_stat": "Blast Radius",
@@ -270,6 +295,16 @@
 		"laspistol_mobility_stat": "Mobility",
 		"laspistol_power_stat": "Stopping Power",
 		"laspistol_stability_stat": "Stability",
+		"maul_2h_p1_m1_armor_pierce_stat": "Penetration",
+		"maul_2h_p1_m1_capacity_stat": "Capacity",
+		"maul_2h_p1_m1_control_stat": "Crowd Control",
+		"maul_2h_p1_m1_defence_stat": "Defences",
+		"maul_2h_p1_m1_dps_stat": "Damage",
+		"meltagun_p1_m1_control_stat": "Collateral",
+		"meltagun_p1_m1_dps_stat": "Damage",
+		"meltagun_p1_m1_mobility_stat": "Mobility",
+		"meltagun_p1_m1_reload_speed_stat": "Reload Speed",
+		"meltagun_p1_m1_stability_stat": "Stability",
 		"needlepistol_p1_ammo_stat": "Ammo",
 		"needlepistol_p1_dps_stat": "Damage",
 		"needlepistol_p1_mobility_stat": "Mobility",
@@ -652,6 +687,13 @@
 			"chainsword_2h_sawing_stat",
 			"chainsword_2h_mobility_stat"
 		],
+		"chainsword_2h_p2_m1": [
+			"chainsword_2h_dps_stat",
+			"chainsword_2h_armor_pierce_stat",
+			"chainsword_2h_cleave_targets_stat",
+			"chainsword_2h_sawing_stat",
+			"chainsword_2h_mobility_stat"
+		],
 		"chainsword_p1_m1": [
 			"chainsword_p1_m1_dps_stat",
 			"chainsword_p1_m1_armor_pierce_stat",
@@ -806,6 +848,41 @@
 			"combatsword_p3_m3_defence_stat",
 			"combatsword_p3_m3_mobility_stat"
 		],
+		"combatsword_p4_m1": [
+			"combatsword_p4_m1_dps_stat",
+			"combatsword_p4_m1_cleave_damage_and_targets_stat",
+			"combatsword_p4_m1_finesse_stat",
+			"combatsword_p4_m1_first_target_stat",
+			"combatsword_p4_m1_mobility_stat"
+		],
+		"combatsword_p4_m2": [
+			"combatsword_p1_m1_dps_stat",
+			"combatsword_p1_m1_cleave_damage_stat",
+			"combatsword_p1_m1_finesse_stat",
+			"combatsword_p1_m1_cleave_targets_stat",
+			"combatsword_p1_m1_mobility_stat"
+		],
+		"combatsword_shield_p1_m1": [
+			"combatsword_shield_p1_m1_dps_stat",
+			"combatsword_shield_p1_m1_armor_pierce_stat",
+			"combatsword_shield_p1_m1_control_stat",
+			"combatsword_shield_p1_m1_defence_stat",
+			"combatsword_shield_p1_m1_first_target_stat"
+		],
+		"combatsword_shield_p1_m2": [
+			"combatsword_shield_p1_m2_dps_stat",
+			"combatsword_shield_p1_m2_cleave_damage_and_targets_stat",
+			"combatsword_shield_p1_m2_control_stat",
+			"combatsword_shield_p1_m2_defence_stat",
+			"combatsword_shield_p1_m2_first_target_stat"
+		],
+		"crossbow_p1_m1": [
+			"crossbow_p1_m1_dps_stat",
+			"crossbow_p1_m1_stability_stat",
+			"crossbow_p1_m1_mobility_stat",
+			"crossbow_p1_m1_reload_speed_stat",
+			"crossbow_p1_m1_control_stat"
+		],
 		"crowbar_p1_m1": [
 			"crowbar_p1_m1_dps_stat",
 			"crowbar_p1_m1_defence_stat",
@@ -854,6 +931,13 @@
 			"flamer_p1_m1_burninating_stat",
 			"flamer_p1_m1_damage_stat",
 			"flamer_p1_m1_size_of_flame_stat"
+		],
+		"flamer_pistol_p1_m1": [
+			"flamer_pistol_p1_m1_ammo_stat",
+			"flamer_pistol_p1_m1_mobility_stat",
+			"flamer_pistol_p1_m1_burninating_stat",
+			"flamer_pistol_p1_m1_damage_stat",
+			"flamer_pistol_p1_m1_size_of_flame_stat"
 		],
 		"forcestaff_p1_m1": [
 			"forcestaff_p1_m1_dps_stat",
@@ -1015,6 +1099,20 @@
 			"laspistol_stability_stat",
 			"laspistol_power_stat",
 			"laspistol_ammo_stat"
+		],
+		"maul_2h_p1_m1": [
+			"maul_2h_p1_m1_dps_stat",
+			"maul_2h_p1_m1_control_stat",
+			"maul_2h_p1_m1_armor_pierce_stat",
+			"maul_2h_p1_m1_capacity_stat",
+			"maul_2h_p1_m1_defence_stat"
+		],
+		"meltagun_p1_m1": [
+			"meltagun_p1_m1_dps_stat",
+			"meltagun_p1_m1_stability_stat",
+			"meltagun_p1_m1_mobility_stat",
+			"meltagun_p1_m1_reload_speed_stat",
+			"meltagun_p1_m1_control_stat"
 		],
 		"missile_launcher": [
 			"ogryn_thumper_p1_m2_ammo_stat",
@@ -1526,6 +1624,7 @@
 		"chainaxe_p1_m2": "Assault Chainaxe",
 		"chainsword_2h_p1_m1": "Heavy Eviscerator",
 		"chainsword_2h_p1_m2": "Heavy Eviscerator",
+		"chainsword_2h_p2_m1": "Penitent Eviscerator",
 		"chainsword_p1_m1": "Assault Chainsword",
 		"chainsword_p1_m2": "Assault Chainsword",
 		"combataxe_p1_m1": "Combat Axe",
@@ -1548,12 +1647,18 @@
 		"combatsword_p3_m1": "Duelling Sword",
 		"combatsword_p3_m2": "Duelling Sword",
 		"combatsword_p3_m3": "Duelling Sword",
+		"combatsword_p4_m1": "Novitiate Blade",
+		"combatsword_p4_m2": "Novitiate Blade",
+		"combatsword_shield_p1_m1": "Novitiate Blade and Shield",
+		"combatsword_shield_p1_m2": "Novitiate Blade and Shield",
+		"crossbow_p1_m1": "Condemnor Stakethrower",
 		"crowbar_p1_m1": "Crowbar",
 		"dual_autopistols_p1_m1": "Dual Autopistols",
 		"dual_shivs_p1_m1": "Shivs",
 		"dual_shivs_p1_m2": "Shivs",
 		"dual_stubpistols_p1_m1": "Dual Stub Pistols",
 		"flamer_p1_m1": "Purgation Flamer",
+		"flamer_pistol_p1_m1": "Hand Flamer",
 		"forcestaff_p1_m1": "Trauma Force Staff",
 		"forcestaff_p2_m1": "Purgatus Force Staff",
 		"forcestaff_p3_m1": "Surge Force Staff",
@@ -1576,6 +1681,8 @@
 		"lasgun_p3_m3": "Recon Lasgun",
 		"laspistol_p1_m1": "Heavy Laspistol",
 		"laspistol_p1_m3": "Heavy Laspistol",
+		"maul_2h_p1_m1": "Mace of the Righteous",
+		"meltagun_p1_m1": "Meltagun",
 		"needlepistol_p1_m1": "Needle Pistol",
 		"needlepistol_p1_m2": "Needle Pistol",
 		"needlepistol_p1_m3": "Needle Pistol",

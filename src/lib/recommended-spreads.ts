@@ -8,7 +8,8 @@
 // From the Steam guide "Hammer of the Emperor" (REFERENCES/), which gives
 // "60% X, 80% everything else" per weapon or per mark. Where it offers two
 // ("mobility or cleave targets"), the first is used. Some of its mark names
-// are newer than ours; they were matched by weapon and mark order.
+// are newer than ours; they were matched by weapon and mark order. It
+// predates patch 1.14.0, so the Sisters Novitiate weapons have none yet.
 //
 // Only stats that differ from the cap are listed; the rest are at 80. Stats
 // are in-game names and must be the mark's own, and every spread must total
@@ -101,6 +102,9 @@ const SOURCE: Record<string, Partial<Record<string, number>> | null> = {
 	shotgun_p1_m2: dump('Mobility'), // Agripinaa Mk VII Combat Shotgun
 	shotgun_p1_m3: dump('Mobility'), // Kantrael Mk IX Combat Shotgun
 
+	// Condemnor Stakethrower
+	crossbow_p1_m1: null,
+
 	// Crowbar
 	crowbar_p1_m1: null, // Enginseer's Mk VI Crowbar
 
@@ -131,6 +135,9 @@ const SOURCE: Record<string, Partial<Record<string, number>> | null> = {
 
 	// Grenadier Gauntlet
 	ogryn_gauntlet_p1_m1: dump('Melee Damage'), // Blastoom Mk III Grenadier Gauntlet
+
+	// Hand Flamer
+	flamer_pistol_p1_m1: null,
 
 	// Headhunter Autogun
 	autogun_p3_m1: null, // Vraks Mk III Headhunter Autogun
@@ -179,8 +186,14 @@ const SOURCE: Record<string, Partial<Record<string, number>> | null> = {
 	ogryn_club_p1_m2: null, // Brute-Brainer Mk XIX Latrine Shovel
 	ogryn_club_p1_m3: null, // Brute-Brainer Mk V Latrine Shovel
 
+	// Mace of the Righteous
+	maul_2h_p1_m1: null,
+
 	// Mechanicus Power Sword
 	powersword_p3_m1: dump('Power Output'),
+
+	// Meltagun
+	meltagun_p1_m1: null,
 
 	// Missile Launcher
 	missile_launcher: null,
@@ -190,11 +203,22 @@ const SOURCE: Record<string, Partial<Record<string, number>> | null> = {
 	needlepistol_p1_m2: null, // Branx MKIV Needle Pistol
 	needlepistol_p1_m3: null,
 
+	// Novitiate Blade
+	combatsword_p4_m1: null,
+	combatsword_p4_m2: null,
+
+	// Novitiate Blade and Shield
+	combatsword_shield_p1_m1: null,
+	combatsword_shield_p1_m2: null,
+
 	// Ogryn Hammer 2h
 	ogryn_hammer_2h_p1_m1: null,
 
 	// Paired Transonic Blades
 	transonic_sword_transonic_knife_p1_m1: dump('Cleave Efficiency'),
+
+	// Penitent Eviscerator
+	chainsword_2h_p2_m1: null,
 
 	// Phosphor Blast Pistol
 	phosphor_pistol_p1_m1: dump('Mobility'),
