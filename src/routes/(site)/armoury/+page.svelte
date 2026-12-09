@@ -9,7 +9,7 @@
 		type Slot
 	} from '#lib/armoury.js';
 	import { loadFilters, offerMatches, preferredSplit, saveFilters } from '#lib/armoury-filters.js';
-	import { curioBlessingEffect, curioPowerLevel } from '#lib/curios.js';
+	import { HIGH_POWER, curioBlessingEffect, curioPowerLevel, isTopCurio } from '#lib/curios.js';
 	import { itemName } from '#lib/item-names.js';
 	import { formatAgo, formatDuration } from '#lib/missions.js';
 	import { DUMP_MAX, STAT_CAP, statSpread, weaponFamily } from '#lib/weapon-stats.js';
@@ -38,8 +38,6 @@
 	let now = $state(Date.now());
 	let characterId = $state<string | undefined>();
 	let filters = $state(loadFilters());
-	/** Curios at this power or more are highlighted. */
-	const HIGH_POWER = 410;
 	let showHidden = $state(false);
 
 	$effect(() => saveFilters($state.snapshot(filters)));
@@ -110,15 +108,14 @@
 		armoury?.characters.find((c) => c.id === characterId) ?? armoury?.characters[0]
 	);
 	let offers = $derived(character ? parseOffers(character.storefront) : []);
-	/** Characters with a curio of power HIGH_POWER or more still to buy. */
+	/** Characters with a top curio (see isTopCurio) still to buy. */
 	let highPowerCurios = $derived(
 		new Set(
 			(armoury?.characters ?? [])
 				.filter((c) =>
-					parseOffers(c.storefront).some((o) => {
-						const power = o.slot === 'curio' && !o.purchased ? curioPowerLevel(o.baseItemLevel) : null;
-						return power !== null && power >= HIGH_POWER;
-					})
+					parseOffers(c.storefront).some(
+						(o) => o.slot === 'curio' && !o.purchased && isTopCurio(curioPowerLevel(o.baseItemLevel), o.traits)
+					)
 				)
 				.map((c) => c.id)
 		)
@@ -185,7 +182,7 @@
 				{@const power = slot === 'curio' ? curioPowerLevel(o.baseItemLevel) : null}
 				{@const preferred = weapon
 					? preferredSplit(o, statSpread(o.stats), filters.weapons)
-					: power !== null && power >= HIGH_POWER}
+					: isTopCurio(power, o.traits)}
 				<tr
 					class={{
 						purchased: o.purchased,
@@ -196,7 +193,7 @@
 						? undefined
 						: weapon
 							? 'Tops out at the recommended or a custom stat split'
-							: `Power ${HIGH_POWER} or more`}
+							: `Power ${HIGH_POWER} or more with a top blessing`}
 				>
 					{#if weapon}
 						<td>
@@ -245,7 +242,7 @@
 			<CharacterTabs
 				characters={armoury.characters}
 				flagged={highPowerCurios}
-				flagLabel="Has a curio of power {HIGH_POWER} or more"
+				flagLabel="Has a curio of power {HIGH_POWER} or more with +21% Health, +17% Toughness or +3 Stamina"
 				bind:value={() => character?.id ?? '', (v) => (characterId = v)}
 			/>
 		</aside>

@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { ToggleGroup } from 'bits-ui';
-	import { archetypeHue, archetypeIcon, archetypeName } from '#lib/archetypes.js';
+	import {
+		archetypeFinish,
+		archetypeHue,
+		archetypeIcon,
+		archetypeName
+	} from '#lib/archetypes.js';
 	import GemIcon from '@lucide/svelte/icons/gem';
 
 	interface Character {
@@ -35,10 +40,12 @@
 	{#each characters as c (c.id)}
 		{@const hue = archetypeHue(c.archetype)}
 		{@const icon = archetypeIcon(c.archetype)}
+		{@const finish = archetypeFinish(c.archetype)}
 		<ToggleGroup.Item
 			value={c.id}
 			class="character-tab"
-			style={hue === null ? undefined : `--hue: ${hue}; --chroma: 0.14`}
+			data-finish={finish}
+			style={hue === null ? undefined : `--hue: ${hue}; --chroma: ${finish ? 0.02 : 0.14}`}
 		>
 			<!-- Decorative: the class is named in text below. Classes without an emblem leave the slot empty. -->
 			<span class="icon" class:empty={!icon} style:--icon={icon && `url(${icon})`} aria-hidden="true"
@@ -83,7 +90,8 @@
 		border: 1px solid var(--border);
 		border-left: 4px solid var(--class);
 		border-radius: var(--radius);
-		background: var(--background);
+		--tab-bg: var(--background);
+		background: var(--tab-bg);
 		color: var(--foreground);
 		text-align: start;
 		cursor: pointer;
@@ -92,7 +100,8 @@
 			border-color 150ms;
 	}
 	:global(.character-tab:hover) {
-		background: color-mix(in oklab, var(--class) 6%, var(--background));
+		--tab-bg: color-mix(in oklab, var(--class) 6%, var(--background));
+		background: var(--tab-bg);
 	}
 	:global(.character-tab:focus-visible) {
 		outline: 2px solid var(--class);
@@ -100,11 +109,94 @@
 	}
 	:global(.character-tab[data-state='on']) {
 		border-color: var(--class);
-		background: color-mix(in oklab, var(--class) 14%, var(--background));
+		--tab-bg: color-mix(in oklab, var(--class) 14%, var(--background));
+		background: var(--tab-bg);
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(.character-tab) {
 			--class: oklch(0.72 var(--chroma) var(--hue));
+		}
+	}
+
+	/*
+	 * Silver: brushed metal with a bright band that sweeps across over and over
+	 * while the tab is hovered or selected. The gradient is three times the
+	 * element's width: its outer thirds are identical resting metal, and the band sits in
+	 * the middle third, so it is hidden at rest and the sweep (last third to
+	 * first) ends exactly where it started, which lets it loop without a jump.
+	 * Light mode keeps the metal dark
+	 * enough to read on white.
+	 */
+	:global(.character-tab[data-finish='silver']) {
+		--metal-dark: oklch(0.38 0.012 var(--hue));
+		--metal-mid: oklch(0.52 0.016 var(--hue));
+		--metal-light: oklch(0.66 0.02 var(--hue));
+		--metal-bright: oklch(0.84 0.02 var(--hue));
+		--metal: linear-gradient(
+			105deg,
+			var(--metal-dark) 0%,
+			var(--metal-light) 13.3%,
+			var(--metal-mid) 23.3%,
+			var(--metal-dark) 33.3%,
+			var(--metal-mid) 45%,
+			var(--metal-bright) 50%,
+			var(--metal-mid) 55%,
+			var(--metal-dark) 66.7%,
+			var(--metal-light) 80%,
+			var(--metal-mid) 90%,
+			var(--metal-dark) 100%
+		);
+		/* The left bar is the border-box background showing through a clear border. */
+		border-left-color: transparent;
+		background:
+			linear-gradient(var(--tab-bg), var(--tab-bg)) padding-box,
+			linear-gradient(
+					180deg,
+					var(--metal-bright),
+					var(--metal-dark) 45%,
+					var(--metal-mid) 70%,
+					var(--metal-dark)
+				)
+				border-box;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(.character-tab[data-finish='silver']) {
+			--metal-dark: oklch(0.6 0.012 var(--hue));
+			--metal-mid: oklch(0.75 0.016 var(--hue));
+			--metal-light: oklch(0.9 0.016 var(--hue));
+			--metal-bright: oklch(1 0 0);
+		}
+	}
+	:global(.character-tab[data-finish='silver']) .icon,
+	:global(.character-tab[data-finish='silver']) .class-name {
+		background-image: var(--metal);
+		background-size: 300% 100%;
+		background-position: 100% 0;
+	}
+	:global(.character-tab[data-finish='silver']) .class-name {
+		background-clip: text;
+		color: transparent;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.character-tab[data-finish='silver']:hover) .icon,
+		:global(.character-tab[data-finish='silver']:hover) .class-name,
+		:global(.character-tab[data-finish='silver'][data-state='on']) .icon,
+		:global(.character-tab[data-finish='silver'][data-state='on']) .class-name {
+			animation: sheen 1.6s linear infinite;
+		}
+	}
+	@keyframes sheen {
+		from {
+			background-position: 100% 0;
+		}
+		to {
+			background-position: 0 0;
+		}
+	}
+	/* High-contrast modes drop backgrounds, which would hide clipped text. */
+	@media (forced-colors: active) {
+		:global(.character-tab[data-finish='silver']) .class-name {
+			color: CanvasText;
 		}
 	}
 

@@ -110,7 +110,11 @@
 		</header>
 		<div class="dumps">
 			<div class="checks">
-				<label title={hasRecommendations ? undefined : 'No weapon has a recommended spread yet'}>
+				<label
+					title={hasRecommendations
+						? `Each weapon's recommended spread, or any full split with Mobility at ${DUMP_MAX}`
+						: 'No weapon has a recommended spread yet'}
+				>
 					<input type="checkbox" bind:checked={filters.weapons.recommended} />
 					Recommended
 				</label>

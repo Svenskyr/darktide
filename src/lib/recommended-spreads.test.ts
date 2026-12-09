@@ -59,3 +59,17 @@ test('matching a weapon against its recommended spread', () => {
 	expect(matchesRecommendedSpread(template, weapon(80, 80, 60, 80, 80))).toBe(false);
 	expect(matchesRecommendedSpread('combatsword_p3_m1', weapon(80, 80, 60, 80, 80))).toBe(false);
 });
+
+test('a Mobility dump is always recommended', () => {
+	const weapon = (template: string, ...values: number[]) =>
+		statSpread(weaponStatIds(template)!.map((id, i) => ({ id, value: values[i] / 100 })));
+	// No recommendation of its own; Mobility is its last stat.
+	expect(matchesRecommendedSpread('combatsword_p3_m1', weapon('combatsword_p3_m1', 80, 80, 80, 80, 60))).toBe(true);
+	// Recommends dumping Cleave Targets, but Mobility will do too.
+	const axe = 'combataxe_p1_m2';
+	const names = weaponStatIds(axe)!.map(statName);
+	const dumping = (stat: string) => weapon(axe, ...names.map((n) => (n === stat ? 60 : 80)));
+	expect(matchesRecommendedSpread(axe, dumping('Mobility'))).toBe(true);
+	expect(matchesRecommendedSpread(axe, dumping('Cleave Targets'))).toBe(true);
+	expect(matchesRecommendedSpread(axe, dumping(names.find((n) => n !== 'Mobility' && n !== 'Cleave Targets')!))).toBe(false);
+});

@@ -88,3 +88,18 @@ export function curioPowerLevel(baseItemLevel: number | null): number | null {
 	// floor(base / 92 * 300 / 6) * 10 in the game; 300 / 6 * 10 is 500.
 	return Math.floor((baseItemLevel / MAX_CURIO_BASE_LEVEL) * (MAX_POWER_LEVEL / 10)) * 10;
 }
+
+/** Curios at this power or more, with a top blessing, are highlighted. */
+export const HIGH_POWER = 410;
+
+/** Blessings worth highlighting at their top amount; Wounds is always +1, so it isn't one. */
+const TOP_BLESSINGS = new Set(['health', 'toughness', 'stamina'].map((s) => INNATE + s));
+
+/**
+ * Whether a curio is one to grab: power HIGH_POWER or more with Health,
+ * Toughness or Stamina at its top amount (+21%, +17%, +3).
+ */
+export function isTopCurio(power: number | null, blessings: Blessing[]): boolean {
+	if (power === null || power < HIGH_POWER) return false;
+	return blessings.some((b) => TOP_BLESSINGS.has(b.id) && curioBlessingAmount(b) === BY_ID.get(b.id)!.range[1]);
+}

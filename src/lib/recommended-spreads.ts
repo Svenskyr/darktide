@@ -14,7 +14,13 @@
 // are in-game names and must be the mark's own, and every spread must total
 // what a fully upgraded weapon does (380); the tests check this.
 
-import { DUMP_MAX, STAT_CAP, statName, weaponStatIds, type StatSpread } from './weapon-stats.js';
+import { DUMP_MAX, STAT_CAP, dumpStat, statName, weaponStatIds, type StatSpread } from './weapon-stats.js';
+
+/**
+ * Most weapons want Mobility dumped, so a full split with Mobility at 60 always
+ * counts as recommended, whatever the mark's own recommendation is (or if it has none).
+ */
+export const ALWAYS_RECOMMENDED_DUMP = 'Mobility';
 
 /** A full split with this stat at 60. */
 const dump = (stat: string) => ({ [stat]: DUMP_MAX });
@@ -333,8 +339,12 @@ export function recommendedDump(template: string): string | undefined {
 	return low.length === 1 && low[0].max === DUMP_MAX ? low[0].name : undefined;
 }
 
-/** Whether a weapon tops out at exactly its mark's recommended spread. */
+/**
+ * Whether a weapon tops out at exactly its mark's recommended spread, or at a
+ * full split with Mobility dumped.
+ */
 export function matchesRecommendedSpread(template: string, spread: StatSpread[]): boolean {
+	if (dumpStat(spread)?.name === ALWAYS_RECOMMENDED_DUMP) return true;
 	const recommended = recommendedSpread(template);
 	if (!recommended || spread.length !== recommended.length) return false;
 	return recommended.every((r) => spread.find((s) => s.id === r.id)?.max === r.max);
