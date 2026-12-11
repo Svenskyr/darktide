@@ -297,7 +297,8 @@ export class MissionBoard extends DurableObject<Env> {
 			return;
 		}
 		const schedule = await this.ctx.storage.get<BoardSchedule>(SCHEDULE_KEY);
-		await this.ctx.storage.setAlarm(Math.min(renewalDueAt(account), schedule?.at ?? 0));
+		// No schedule yet (just seeded): fetch the board now. setAlarm() rejects 0, but takes past times.
+		await this.ctx.storage.setAlarm(Math.min(renewalDueAt(account), schedule?.at ?? Date.now()));
 	}
 
 	/** Fetches the board with the server account if a scheduled fetch is due, then schedules the next one. */
