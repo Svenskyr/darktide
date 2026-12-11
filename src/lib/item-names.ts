@@ -11,11 +11,3 @@ const table: Record<string, string> = names;
 export function itemName(id: string): string {
 	return table[id] ?? humanize(id.slice(id.lastIndexOf('/') + 1));
 }
-
-/** The in-game name of a weapon template, such as `lasgun_p1_m1`. */
-export function weaponName(template: string): string {
-	const id = ['melee', 'ranged']
-		.map((slot) => `content/items/weapons/player/${slot}/${template}`)
-		.find((id) => id in table);
-	return itemName(id ?? template);
-}

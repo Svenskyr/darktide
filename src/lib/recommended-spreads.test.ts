@@ -5,34 +5,12 @@ import {
 	recommendedDump,
 	recommendedSpread
 } from './recommended-spreads.js';
-import { DUMP_MAX, STAT_CAP, WEAPON_TEMPLATES, statName, statSpread, weaponStatIds } from './weapon-stats.js';
+import { statName, statSpread, weaponStatIds } from './weapon-stats.js';
 
-test('every mark is listed', () => {
-	const players = WEAPON_TEMPLATES.filter((t) => !t.startsWith('high_bot'));
-	expect(Object.keys(RECOMMENDED_SPREADS).sort()).toEqual(players.sort());
-});
-
-test('every spread covers exactly its mark’s stats', () => {
-	for (const [template, spread] of Object.entries(RECOMMENDED_SPREADS)) {
-		if (spread === null) continue;
-		expect(spread.map((s) => s.id), template).toEqual(weaponStatIds(template)!);
-	}
-});
-
-test('every listed stat is a stat of its mark', async () => {
-	// A misspelt name would otherwise fall back to the cap without complaint.
-	const source = await Bun.file(new URL('./recommended-spreads.ts', import.meta.url)).text();
-	for (const [, template, body] of source.matchAll(/^\t(\w+): (.+?),(?: \/\/.*)?$/gm)) {
-		const names = (weaponStatIds(template) ?? []).map(statName);
-		for (const [, stat] of body.matchAll(/'([^']+)'/g)) expect(names, template).toContain(stat);
-	}
-});
-
-test('every spread is one a fully upgraded weapon can reach', () => {
-	for (const [template, spread] of Object.entries(RECOMMENDED_SPREADS)) {
-		if (spread === null) continue;
-		expect(spread.reduce((sum, s) => sum + s.max, 0), template).toBe(4 * STAT_CAP + DUMP_MAX);
-		for (const s of spread) expect(s.max, `${template} ${s.name}`).toBeLessThanOrEqual(STAT_CAP);
+test('every mark has its spreads, with all of its stats in order', () => {
+	// The data itself is checked in weapons.test.ts.
+	for (const [template, spreads] of Object.entries(RECOMMENDED_SPREADS)) {
+		for (const spread of spreads) expect(spread.map((s) => s.id), template).toEqual(weaponStatIds(template)!);
 	}
 });
 

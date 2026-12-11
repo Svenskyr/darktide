@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { openMaxRange, ruleId, type CurioRule, type Filters, type SpreadRule } from '#lib/armoury-filters.js';
 	import { CURIO_BLESSINGS, curioBlessing, formatCurioAmount } from '#lib/curios.js';
-	import { weaponName } from '#lib/item-names.js';
 	import { RECOMMENDED_SPREADS } from '#lib/recommended-spreads.js';
 	import {
 		DUMP_MAX,
@@ -10,6 +9,7 @@
 		WEAPON_TEMPLATES,
 		statName,
 		weaponFamily,
+		weaponMark,
 		weaponStatIds
 	} from '#lib/weapon-stats.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -19,11 +19,12 @@
 
 	let { filters = $bindable() }: { filters: Filters } = $props();
 
-	// Grouped by name without the mark, as the armoury lists them.
-	const WEAPONS = WEAPON_TEMPLATES.map((t) => ({ template: t, family: weaponFamily(t), name: weaponName(t) })).sort(
-		(a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name)
-	);
-	const hasRecommendations = Object.values(RECOMMENDED_SPREADS).some((s) => s !== null);
+	// Grouped by name without the mark, as the armoury lists them, then marks in
+	// template order. Bots' weapons are left out: the armoury never sells them.
+	const WEAPONS = WEAPON_TEMPLATES.filter((t) => !t.startsWith('high_bot'))
+		.map((t) => ({ template: t, family: weaponFamily(t), mark: weaponMark(t) }))
+		.sort((a, b) => a.family.localeCompare(b.family) || a.template.localeCompare(b.template));
+	const hasRecommendations = Object.values(RECOMMENDED_SPREADS).some((s) => s.length > 0);
 
 	function addCurioRule() {
 		const b = CURIO_BLESSINGS[0];
@@ -158,7 +159,7 @@
 							onchange={(e) => (filters.weapons.spreads[i] = spreadRule(e.currentTarget.value))}
 						>
 							{#each WEAPONS as w (w.template)}
-								<option value={w.template}>{w.family} ({w.name})</option>
+								<option value={w.template}>{w.family}{w.mark ? ` (${w.mark})` : ''}</option>
 							{/each}
 						</select>
 						<Button

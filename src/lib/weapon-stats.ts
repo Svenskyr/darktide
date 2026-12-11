@@ -11,6 +11,7 @@
 // Regenerate the stat table with `bun scripts/weapon-stats.ts`.
 
 import data from './data/weapon-stats.json';
+import { WEAPONS, type Weapon } from './data/weapons.js';
 
 const STAT_NAMES: Record<string, string> = data.stats;
 const WEAPON_STATS: Record<string, string[]> = data.weapons;
@@ -95,14 +96,17 @@ export function dumpStat(spread: StatSpread[]): StatSpread | null {
 }
 
 const FAMILIES: Record<string, string> = data.families;
+const PLAYER_WEAPONS: Record<string, Weapon> = WEAPONS;
 
 /**
- * A weapon's name without its mark, such as "Assault Chainsword" for
- * `chainsword_p1_m1`. Weapons too new for our name table get a readable form
- * of the template instead ("Arc Rifle").
+ * A weapon's name without its manufacturer and mark, which is what the game
+ * shows, such as "Assault Chainsword" for `chainsword_p1_m1`. From
+ * data/weapons.ts, then the game data (for bots' weapons), then a readable form
+ * of the template for weapons in neither ("Arc Rifle").
  */
 export function weaponFamily(template: string): string {
 	return (
+		PLAYER_WEAPONS[template]?.family ??
 		FAMILIES[template] ??
 		template
 			.replace(/_p\d+(_m\d+)?$/, '')
@@ -110,4 +114,14 @@ export function weaponFamily(template: string): string {
 			.map((w) => w.charAt(0).toUpperCase() + w.slice(1))
 			.join(' ')
 	);
+}
+
+/**
+ * What tells a weapon's marks apart: its manufacturer and mark, such as
+ * "Kantrael Mk VII" for `lasgun_p1_m1`. Undefined for marks known by their
+ * family alone.
+ */
+export function weaponMark(template: string): string | undefined {
+	const w = PLAYER_WEAPONS[template];
+	return [w?.manufacturer, w?.mark].filter(Boolean).join(' ') || undefined;
 }
