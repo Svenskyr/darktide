@@ -1,0 +1,1345 @@
+{
+	"source": "Added Version 1.14.0 (Scripts) 12-07-26",
+	"statTypes": {
+		"armored_damage": "additive_multiplier",
+		"berserker_damage": "additive_multiplier",
+		"block_cost_multiplier": "multiplicative_multiplier",
+		"critical_strike_chance": "value",
+		"critical_strike_damage": "additive_multiplier",
+		"damage": "additive_multiplier",
+		"damage_vs_elites": "additive_multiplier",
+		"damage_vs_horde": "additive_multiplier",
+		"damage_vs_specials": "additive_multiplier",
+		"disgustingly_resilient_damage": "additive_multiplier",
+		"finesse_modifier_bonus": "additive_multiplier",
+		"impact_modifier": "additive_multiplier",
+		"power_level_modifier": "additive_multiplier",
+		"reload_speed": "additive_multiplier",
+		"resistant_damage": "additive_multiplier",
+		"sprinting_cost_multiplier": "multiplicative_multiplier",
+		"stamina_modifier": "value",
+		"super_armor_damage": "additive_multiplier",
+		"unarmored_damage": "additive_multiplier",
+		"weakspot_damage": "additive_multiplier"
+	},
+	"statCategories": {
+		"armored_damage": "damage",
+		"berserker_damage": "damage",
+		"block_cost_multiplier": null,
+		"critical_strike_chance": "damage",
+		"critical_strike_damage": "damage",
+		"damage": "damage",
+		"damage_vs_elites": "damage",
+		"damage_vs_horde": "damage",
+		"damage_vs_specials": "damage",
+		"disgustingly_resilient_damage": "damage",
+		"finesse_modifier_bonus": "damage",
+		"impact_modifier": null,
+		"power_level_modifier": "damage",
+		"reload_speed": null,
+		"resistant_damage": "damage",
+		"sprinting_cost_multiplier": null,
+		"stamina_modifier": null,
+		"super_armor_damage": "damage",
+		"unarmored_damage": "damage",
+		"weakspot_damage": "damage"
+	},
+	"perks": {
+		"weapon_trait_increase_crit_chance": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Melee Critical Hit Chance",
+			"itemId": "content/items/perks/melee_common/wield_increase_crit_chance",
+			"buff": "weapon_trait_increase_crit_chance",
+			"stats": [
+				"critical_strike_chance"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"critical_strike_chance": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"critical_strike_chance": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"critical_strike_chance": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"value": "+5%"
+				}
+			]
+		},
+		"weapon_trait_increase_crit_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Melee Critical Hit Damage",
+			"itemId": "content/items/perks/melee_common/wield_increase_critical_strike_damage",
+			"buff": "weapon_trait_increase_crit_damage",
+			"stats": [
+				"critical_strike_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"critical_strike_damage": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"critical_strike_damage": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"critical_strike_damage": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"critical_strike_damage": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_increase_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Melee Damage",
+			"itemId": "content/items/perks/melee_common/wield_increase_damage",
+			"buff": "weapon_trait_increase_damage",
+			"stats": [
+				"damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage": 0.01
+					},
+					"value": "+1%"
+				},
+				{
+					"stats": {
+						"damage": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"damage": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"damage": 0.04
+					},
+					"value": "+4%"
+				}
+			]
+		},
+		"weapon_trait_increase_damage_elites": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Melee Damage (Elites)",
+			"itemId": "content/items/perks/melee_common/wield_increase_elite_enemy_damage",
+			"buff": "weapon_trait_increase_damage_elites",
+			"stats": [
+				"damage_vs_elites"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage_vs_elites": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"damage_vs_elites": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"damage_vs_elites": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"damage_vs_elites": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_increase_damage_hordes": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Melee Damage (Groaners, Poxwalkers)",
+			"itemId": "content/items/perks/melee_common/wield_increase_horde_enemy_damage",
+			"buff": "weapon_trait_increase_damage_hordes",
+			"stats": [
+				"damage_vs_horde"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage_vs_horde": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"damage_vs_horde": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"damage_vs_horde": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"damage_vs_horde": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_increase_damage_specials": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Increased Melee Damage (Specialists)",
+			"itemId": "content/items/perks/melee_common/wield_increase_special_enemy_damage",
+			"buff": "weapon_trait_increase_damage_specials",
+			"stats": [
+				"damage_vs_specials"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage_vs_specials": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"damage_vs_specials": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"damage_vs_specials": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"damage_vs_specials": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_increase_finesse": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Finesse",
+			"itemId": "content/items/perks/melee_common/wield_increase_finesse_modifier",
+			"buff": "weapon_trait_increase_finesse",
+			"stats": [
+				"finesse_modifier_bonus"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.01
+					},
+					"value": "+1%"
+				},
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.04
+					},
+					"value": "+4%"
+				}
+			]
+		},
+		"weapon_trait_increase_impact": {
+			"slot": "melee",
+			"affectsDamage": false,
+			"name": "Impact (Melee)",
+			"itemId": "content/items/perks/melee_common/wield_increase_impact",
+			"buff": "weapon_trait_increase_impact",
+			"stats": [
+				"impact_modifier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"impact_modifier": 0.05
+					},
+					"value": "+5%"
+				},
+				{
+					"stats": {
+						"impact_modifier": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"impact_modifier": 0.07
+					},
+					"value": "+7%"
+				},
+				{
+					"stats": {
+						"impact_modifier": 0.08
+					},
+					"value": "+8%"
+				}
+			]
+		},
+		"weapon_trait_increase_power": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Strength",
+			"itemId": "content/items/perks/melee_common/wield_increase_power_modifier",
+			"buff": "weapon_trait_increase_power",
+			"stats": [
+				"power_level_modifier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"power_level_modifier": 0.01
+					},
+					"value": "+1%"
+				},
+				{
+					"stats": {
+						"power_level_modifier": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"power_level_modifier": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"power_level_modifier": 0.04
+					},
+					"value": "+4%"
+				}
+			]
+		},
+		"weapon_trait_increase_stamina": {
+			"slot": "melee",
+			"affectsDamage": false,
+			"name": "Stamina",
+			"itemId": "content/items/perks/melee_common/wield_increase_stamina",
+			"buff": "weapon_trait_increase_stamina",
+			"stats": [
+				"stamina_modifier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"stamina_modifier": 1
+					},
+					"value": "+1"
+				},
+				{
+					"stats": {
+						"stamina_modifier": 1.25
+					},
+					"value": "+1.25"
+				},
+				{
+					"stats": {
+						"stamina_modifier": 1.5
+					},
+					"value": "+1.5"
+				},
+				{
+					"stats": {
+						"stamina_modifier": 2
+					},
+					"value": "+2"
+				}
+			]
+		},
+		"weapon_trait_increase_weakspot_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Melee Weak Spot Damage",
+			"itemId": "content/items/perks/melee_common/wield_increase_weakspot_damage",
+			"buff": "weapon_trait_increase_weakspot_damage",
+			"stats": [
+				"weakspot_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"weakspot_damage": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"weakspot_damage": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"weakspot_damage": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"weakspot_damage": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_melee_common_wield_increased_armored_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Damage (Flak Armoured Enemies)",
+			"itemId": "content/items/perks/melee_common/wield_increase_armored_damage",
+			"buff": "weapon_trait_melee_common_wield_increased_armored_damage_buff",
+			"stats": [
+				"armored_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"armored_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"armored_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"armored_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"armored_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_melee_common_wield_increased_berserker_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Damage (Maniacs)",
+			"itemId": "content/items/perks/melee_common/wield_increase_berserker_damage",
+			"buff": "weapon_trait_melee_common_wield_increased_berserker_damage_buff",
+			"stats": [
+				"berserker_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"berserker_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"berserker_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"berserker_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"berserker_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_melee_common_wield_increased_disgustingly_resilient_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Damage (Infested Enemies)",
+			"itemId": "content/items/perks/melee_common/wield_increase_disgustingly_resilient_damage",
+			"buff": "weapon_trait_melee_common_wield_increased_disgustingly_resilient_damage_buff",
+			"stats": [
+				"disgustingly_resilient_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_melee_common_wield_increased_resistant_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Damage (Unyielding Enemies)",
+			"itemId": "content/items/perks/melee_common/wield_increase_resistant_damage",
+			"buff": "weapon_trait_melee_common_wield_increased_resistant_damage_buff",
+			"stats": [
+				"resistant_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"resistant_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"resistant_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"resistant_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"resistant_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_melee_common_wield_increased_super_armor_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Damage (Carapace Armoured Enemies)",
+			"itemId": "content/items/perks/melee_common/wield_increase_super_armor_damage",
+			"buff": "weapon_trait_melee_common_wield_increased_super_armor_damage_buff",
+			"stats": [
+				"super_armor_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"super_armor_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"super_armor_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"super_armor_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"super_armor_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_melee_common_wield_increased_unarmored_damage": {
+			"slot": "melee",
+			"affectsDamage": true,
+			"name": "Damage (Unarmoured Enemies)",
+			"itemId": "content/items/perks/melee_common/wield_increase_unarmored_damage",
+			"buff": "weapon_trait_melee_common_wield_increased_unarmored_damage_buff",
+			"stats": [
+				"unarmored_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"unarmored_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"unarmored_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"unarmored_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"unarmored_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_common_wield_increased_armored_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Damage (Flak Armoured Enemies)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_armored_damage",
+			"buff": "weapon_trait_ranged_common_wield_increased_armored_damage_buff",
+			"stats": [
+				"armored_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"armored_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"armored_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"armored_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"armored_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_common_wield_increased_berserker_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Damage (Maniacs)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_berserker_damage",
+			"buff": "weapon_trait_ranged_common_wield_increased_berserker_damage_buff",
+			"stats": [
+				"berserker_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"berserker_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"berserker_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"berserker_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"berserker_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Damage (Infested Enemies)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_disgustingly_resilient_damage",
+			"buff": "weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage_buff",
+			"stats": [
+				"disgustingly_resilient_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"disgustingly_resilient_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_common_wield_increased_resistant_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Damage (Unyielding Enemies)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_resistant_damage",
+			"buff": "weapon_trait_ranged_common_wield_increased_resistant_damage_buff",
+			"stats": [
+				"resistant_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"resistant_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"resistant_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"resistant_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"resistant_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_common_wield_increased_super_armor_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Damage (Carapace Armoured Enemies)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_super_armor_damage",
+			"buff": "weapon_trait_ranged_common_wield_increased_super_armor_damage_buff",
+			"stats": [
+				"super_armor_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"super_armor_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"super_armor_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"super_armor_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"super_armor_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_common_wield_increased_unarmored_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Damage (Unarmoured Enemies)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_unarmored_damage",
+			"buff": "weapon_trait_ranged_common_wield_increased_unarmored_damage_buff",
+			"stats": [
+				"unarmored_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"unarmored_damage": 0.1
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"unarmored_damage": 0.15
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"unarmored_damage": 0.2
+					},
+					"value": "+20%"
+				},
+				{
+					"stats": {
+						"unarmored_damage": 0.25
+					},
+					"value": "+25%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_crit_chance": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Increase Ranged Critical Strike Chance",
+			"itemId": "content/items/perks/ranged_common/wield_increase_crit_chance",
+			"buff": "weapon_trait_ranged_increase_crit_chance",
+			"stats": [
+				"critical_strike_chance"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"critical_strike_chance": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"critical_strike_chance": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"critical_strike_chance": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"value": "+5%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_crit_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Ranged Critical Hit Damage",
+			"itemId": "content/items/perks/ranged_common/wield_increase_critical_strike_damage",
+			"buff": "weapon_trait_ranged_increase_crit_damage",
+			"stats": [
+				"critical_strike_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"critical_strike_damage": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"critical_strike_damage": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"critical_strike_damage": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"critical_strike_damage": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Ranged Damage",
+			"itemId": "content/items/perks/ranged_common/wield_increase_damage",
+			"buff": "weapon_trait_ranged_increase_damage",
+			"stats": [
+				"damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage": 0.01
+					},
+					"value": "+1%"
+				},
+				{
+					"stats": {
+						"damage": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"damage": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"damage": 0.04
+					},
+					"value": "+4%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_damage_elites": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Ranged Damage (Elites)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_elite_enemy_damage",
+			"buff": "weapon_trait_ranged_increase_damage_elites",
+			"stats": [
+				"damage_vs_elites"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage_vs_elites": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"damage_vs_elites": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"damage_vs_elites": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"damage_vs_elites": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_damage_hordes": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Ranged Damage (Groaners, Poxwalkers)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_horde_enemy_damage",
+			"buff": "weapon_trait_ranged_increase_damage_hordes",
+			"stats": [
+				"damage_vs_horde"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage_vs_horde": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"damage_vs_horde": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"damage_vs_horde": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"damage_vs_horde": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_damage_specials": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Ranged Damage (Specialists)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_special_enemy_damage",
+			"buff": "weapon_trait_ranged_increase_damage_specials",
+			"stats": [
+				"damage_vs_specials"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"damage_vs_specials": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"damage_vs_specials": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"damage_vs_specials": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"damage_vs_specials": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_finesse": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Finesse",
+			"itemId": "content/items/perks/ranged_common/wield_increase_finesse_modifier",
+			"buff": "weapon_trait_ranged_increase_finesse",
+			"stats": [
+				"finesse_modifier_bonus"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.01
+					},
+					"value": "+1%"
+				},
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"finesse_modifier_bonus": 0.04
+					},
+					"value": "+4%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_power": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Strength",
+			"itemId": "content/items/perks/ranged_common/wield_increase_power_modifier",
+			"buff": "weapon_trait_ranged_increase_power",
+			"stats": [
+				"power_level_modifier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"power_level_modifier": 0.01
+					},
+					"value": "+1%"
+				},
+				{
+					"stats": {
+						"power_level_modifier": 0.02
+					},
+					"value": "+2%"
+				},
+				{
+					"stats": {
+						"power_level_modifier": 0.03
+					},
+					"value": "+3%"
+				},
+				{
+					"stats": {
+						"power_level_modifier": 0.04
+					},
+					"value": "+4%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_stamina": {
+			"slot": "ranged",
+			"affectsDamage": false,
+			"name": "Stamina (Weapon is Active)",
+			"itemId": "content/items/perks/ranged_common/wield_increase_stamina",
+			"buff": "weapon_trait_ranged_increase_stamina",
+			"stats": [
+				"stamina_modifier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"stamina_modifier": 1
+					},
+					"value": "+1"
+				},
+				{
+					"stats": {
+						"stamina_modifier": 1.25
+					},
+					"value": "+1.25"
+				},
+				{
+					"stats": {
+						"stamina_modifier": 1.5
+					},
+					"value": "+1.5"
+				},
+				{
+					"stats": {
+						"stamina_modifier": 2
+					},
+					"value": "+2"
+				}
+			]
+		},
+		"weapon_trait_ranged_increase_weakspot_damage": {
+			"slot": "ranged",
+			"affectsDamage": true,
+			"name": "Ranged Weak Spot Damage",
+			"itemId": "content/items/perks/ranged_common/wield_increase_weakspot_damage",
+			"buff": "weapon_trait_ranged_increase_weakspot_damage",
+			"stats": [
+				"weakspot_damage"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"weakspot_damage": 0.04
+					},
+					"value": "+4%"
+				},
+				{
+					"stats": {
+						"weakspot_damage": 0.06
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"weakspot_damage": 0.08
+					},
+					"value": "+8%"
+				},
+				{
+					"stats": {
+						"weakspot_damage": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_ranged_increased_reload_speed": {
+			"slot": "ranged",
+			"affectsDamage": false,
+			"name": "Reload Speed",
+			"itemId": "content/items/perks/ranged_common/wield_increase_reload_speed",
+			"buff": "weapon_trait_ranged_increased_reload_speed",
+			"stats": [
+				"reload_speed"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"reload_speed": 0.05
+					},
+					"value": "+5%"
+				},
+				{
+					"stats": {
+						"reload_speed": 0.07
+					},
+					"value": "+7%"
+				},
+				{
+					"stats": {
+						"reload_speed": 0.085
+					},
+					"value": "+8.5%"
+				},
+				{
+					"stats": {
+						"reload_speed": 0.1
+					},
+					"value": "+10%"
+				}
+			]
+		},
+		"weapon_trait_reduce_sprint_cost": {
+			"slot": "melee",
+			"affectsDamage": false,
+			"name": "Sprint Efficiency",
+			"itemId": "content/items/perks/melee_common/wield_reduce_sprint_cost",
+			"buff": "weapon_trait_reduce_sprint_cost",
+			"stats": [
+				"sprinting_cost_multiplier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"sprinting_cost_multiplier": 0.94
+					},
+					"value": "+6%"
+				},
+				{
+					"stats": {
+						"sprinting_cost_multiplier": 0.91
+					},
+					"value": "+9%"
+				},
+				{
+					"stats": {
+						"sprinting_cost_multiplier": 0.88
+					},
+					"value": "+12%"
+				},
+				{
+					"stats": {
+						"sprinting_cost_multiplier": 0.85
+					},
+					"value": "+15%"
+				}
+			]
+		},
+		"weapon_trait_reduced_block_cost": {
+			"slot": "melee",
+			"affectsDamage": false,
+			"name": "Block Efficiency",
+			"itemId": "content/items/perks/melee_common/wield_reduce_block_cost",
+			"buff": "weapon_trait_reduced_block_cost",
+			"stats": [
+				"block_cost_multiplier"
+			],
+			"tiers": [
+				{
+					"stats": {
+						"block_cost_multiplier": 0.95
+					},
+					"value": "+5%"
+				},
+				{
+					"stats": {
+						"block_cost_multiplier": 0.9
+					},
+					"value": "+10%"
+				},
+				{
+					"stats": {
+						"block_cost_multiplier": 0.85
+					},
+					"value": "+15%"
+				},
+				{
+					"stats": {
+						"block_cost_multiplier": 0.8
+					},
+					"value": "+20%"
+				}
+			]
+		}
+	}
+}
