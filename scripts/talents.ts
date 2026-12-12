@@ -7,12 +7,16 @@
 // templates, and gives each talent on a tree the buffs it can reach. This
 // keeps the talents whose buffs change outgoing damage or attack speed, with
 // only those buffs and stats.
+//
+// Names and descriptions come from REFERENCES/talent_dump_en.json, a dump of
+// the game's English talent text with the values filled in.
 
 import { $ } from 'bun';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const source = `${root}REFERENCES/Darktide-Source-Code`;
 const out = `${root}src/lib/data/talents.json`;
+const textDump = `${root}REFERENCES/talent_dump_en.json`;
 
 type Stats = Record<string, number | null | { min?: number; max?: number }>;
 
@@ -211,6 +215,30 @@ function pickBuff(name: string, via: string, gate: Gate | undefined) {
 	};
 }
 
+interface DumpTalent {
+	id: string;
+	title?: string;
+	description: string;
+	tiers: { description_values: { values: Record<string, string> }[] }[];
+}
+const dump: { archetypes: { name: string; talents: DumpTalent[] }[] } = await Bun.file(textDump).json();
+// Base stat nodes appear under every archetype, so look up by both.
+const text = new Map(dump.archetypes.flatMap((a) => a.talents.map((t) => [`${a.name}/${t.id}`, t] as const)));
+
+// The talent's in-game name and description at its first point (every talent
+// we keep takes one point). The dump fills input keys with the dumping
+// player's bindings; drop them.
+function talentText(archetype: string, name: string) {
+	const t = text.get(`${archetype}/${name}`);
+	if (!t) return undefined;
+	let description = t.description;
+	for (const { values } of t.tiers[0]?.description_values ?? [])
+		for (const [key, value] of Object.entries(values))
+			if (key.startsWith('input_key') && value) description = description.replaceAll(` ${value}`, '');
+	return { name: t.title, description: description.replace(/ {2,}/g, ' ').trim() };
+}
+
+const missingText: string[] = [];
 const talents: Record<string, unknown> = {};
 const counts: Record<string, number> = {};
 for (const [archetype, { nodes, talents: defs }] of Object.entries(raw.archetypes)) {
@@ -229,10 +257,14 @@ for (const [archetype, { nodes, talents: defs }] of Object.entries(raw.archetype
 					)
 				: undefined;
 		const specialRules = list(t.special_rules);
+		const loc = talentText(archetype, name);
+		if (!loc) missingText.push(`${archetype}/${name}`);
 		talents[name] = {
 			archetype,
 			node: node.type,
 			maxPoints: node.max_points,
+			name: loc?.name,
+			description: loc?.description,
 			locKey: t.display_name,
 			descKey: t.description,
 			icon: t.icon,
@@ -252,6 +284,8 @@ const data = {
 	statCategories: Object.fromEntries([...usedStats].sort().map((s) => [s, category(s)])),
 	talents
 };
+
+if (missingText.length) console.warn(`No text in ${textDump} for: ${missingText.join(', ')}`);
 
 await Bun.write(out, JSON.stringify(data, null, '\t') + '\n');
 console.log(
