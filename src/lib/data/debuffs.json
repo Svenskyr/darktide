@@ -1,0 +1,3476 @@
+{
+	"source": "Added Version 1.14.0 (Scripts) 12-07-26",
+	"defaultPowerLevel": 500,
+	"statTypes": {
+		"damage_taken_from_toxin": "additive_multiplier",
+		"damage_taken_modifier": "additive_multiplier",
+		"damage_taken_multiplier": "multiplicative_multiplier",
+		"damage_vs_bleeding": "additive_multiplier",
+		"damage_vs_burning": "additive_multiplier",
+		"damage_vs_electrocuted": "additive_multiplier",
+		"damage_vs_heavy_staggered": "additive_multiplier",
+		"damage_vs_medium_staggered": "additive_multiplier",
+		"damage_vs_staggered": "additive_multiplier",
+		"melee_damage_taken_modifier": "additive_multiplier",
+		"melee_rending_vs_staggered_multiplier": "additive_multiplier",
+		"melee_weakspot_damage_vs_bleeding": "additive_multiplier",
+		"melee_weakspot_damage_vs_staggered": "additive_multiplier",
+		"melee_weakspot_damage_vs_toxin_status": "additive_multiplier",
+		"non_warp_damage_taken_multiplier": "multiplicative_multiplier",
+		"ranged_weakspot_damage_vs_staggered": "additive_multiplier",
+		"rending_multiplier": "additive_multiplier",
+		"rending_vs_burning_multiplier": "additive_multiplier",
+		"rending_vs_electrocuted_multiplier": "additive_multiplier",
+		"rending_vs_staggered_multiplier": "additive_multiplier",
+		"warp_damage_taken_multiplier": "multiplicative_multiplier"
+	},
+	"states": {
+		"burning": {
+			"keywords": [
+				"burning"
+			],
+			"stats": [
+				"damage_vs_burning",
+				"rending_vs_burning_multiplier"
+			],
+			"buffs": [
+				"fire_burninating",
+				"flame_grenade_liquid_area",
+				"flamer_assault",
+				"holy",
+				"phosphor_burn",
+				"warp_fire"
+			]
+		},
+		"bleeding": {
+			"keywords": [
+				"bleeding"
+			],
+			"stats": [
+				"damage_vs_bleeding",
+				"melee_weakspot_damage_vs_bleeding"
+			],
+			"buffs": [
+				"bleed",
+				"bleed_long",
+				"dauntless_holy_grenade_dot"
+			]
+		},
+		"electrocuted": {
+			"keywords": [
+				"electrocuted",
+				"electrocuted_arc",
+				"electrocuted_arc_ability",
+				"electrocuted_arc_grenade",
+				"electrocuted_chain_lightning",
+				"electrocuted_shock_mine"
+			],
+			"stats": [
+				"damage_vs_electrocuted",
+				"rending_vs_electrocuted_multiplier"
+			],
+			"buffs": [
+				"adamant_whistle_electrocution",
+				"arc_grenade_electrocution",
+				"broker_toxin_stacks_stun",
+				"chain_lightning_interval",
+				"cryptic_discharge_shock",
+				"cryptic_discharge_weapon_shock",
+				"cryptic_electrocution_default",
+				"cryptic_overload_keystone_increase_damage_taken_debuff",
+				"dauntless_whip_electrocution",
+				"dauntless_whip_electrocution_upgraded",
+				"discharge_arc_electrocution",
+				"dog_attacks_electrocute_electrocute_buff",
+				"force_field_arc_electrocution",
+				"power_maul_p2_activated_stun_extra",
+				"power_maul_sticky_tick",
+				"power_maul_stun",
+				"psyker_heavy_swings_shock",
+				"psyker_heavy_swings_shock_improved",
+				"psyker_protectorate_spread_chain_lightning_interval",
+				"psyker_protectorate_spread_chain_lightning_interval_improved",
+				"psyker_protectorate_spread_chain_lightning_interval_temporary",
+				"psyker_protectorate_spread_chain_lightning_interval_temporary_improved",
+				"psyker_protectorate_spread_charged_chain_lightning_interval",
+				"psyker_protectorate_spread_charged_chain_lightning_interval_improved",
+				"psyker_stun_effect",
+				"shock_grenade_interval",
+				"shock_mine_interval",
+				"shockmaul_stun_interval",
+				"shotgun_special_stun",
+				"toxin_special_stun"
+			]
+		},
+		"toxin": {
+			"keywords": [
+				"toxin"
+			],
+			"stats": [
+				"melee_weakspot_damage_vs_toxin_status"
+			],
+			"buffs": [
+				"neurotoxin_interval_buff",
+				"neurotoxin_interval_buff2",
+				"neurotoxin_interval_buff3",
+				"saw_rending_debuff"
+			]
+		},
+		"staggered": {
+			"keywords": [
+				"count_as_staggered"
+			],
+			"stats": [
+				"damage_vs_staggered",
+				"damage_vs_medium_staggered",
+				"damage_vs_heavy_staggered",
+				"rending_vs_staggered_multiplier",
+				"melee_rending_vs_staggered_multiplier",
+				"ranged_weakspot_damage_vs_staggered",
+				"melee_weakspot_damage_vs_staggered"
+			],
+			"buffs": [
+				"adamant_melee_weakspot_hits_count_as_stagger_debuff"
+			]
+		}
+	},
+	"dots": {
+		"adamant_whistle_electrocution": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_heavy_swings_shock",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"chargeTime": 2,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			}
+		},
+		"arc_grenade_electrocution": {
+			"file": "weapon_buff_templates",
+			"profile": "cryptic_arc_grenade_shock_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": 0.2,
+			"maxStacks": 1,
+			"duration": 1.1,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted",
+				"shock_grenade_shock"
+			]
+		},
+		"bleed": {
+			"file": "weapon_buff_templates",
+			"profile": "bleeding",
+			"damageType": "bleeding",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": 0.5,
+			"maxStacks": 16,
+			"duration": 1.5,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"bleeding"
+			],
+			"appliedBy": {
+				"talents": [
+					"adamant_dog_pounces_bleed_nearby",
+					"ogryn_charge_applies_bleed",
+					"ogryn_heavy_bleeds",
+					"veteran_grenade_apply_bleed",
+					"veteran_hits_cause_bleed",
+					"zealot_bled_enemies_take_more_damage",
+					"zealot_crits_apply_bleed"
+				]
+			}
+		},
+		"bleed_long": {
+			"file": "weapon_buff_templates",
+			"profile": "bleeding",
+			"damageType": "bleeding",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": 0.375,
+			"maxStacks": 18,
+			"duration": 9.5,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"bleeding"
+			],
+			"appliedBy": {
+				"profiles": {
+					"chordclaw_stab_bleed": {
+						"on_damage_dealt": 6
+					}
+				}
+			}
+		},
+		"broker_toxin_stacks_stun": {
+			"file": "archetype_buff_templates/broker_buff_templates",
+			"profile": "broker_toxin_stacks_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"chain_lightning_interval": {
+			"file": "weapon_buff_templates",
+			"profile": "default_chain_lighting_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			]
+		},
+		"cryptic_discharge_shock": {
+			"file": "weapon_buff_templates",
+			"profile": "cryptic_discharge_shock_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted",
+				"shock_grenade_shock"
+			]
+		},
+		"cryptic_discharge_weapon_shock": {
+			"file": "weapon_buff_templates",
+			"profile": "cryptic_discharge_weapon_shock",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			],
+			"appliedBy": {
+				"talents": [
+					"cryptic_discharge"
+				]
+			}
+		},
+		"cryptic_electrocution_default": {
+			"file": "weapon_buff_templates",
+			"profile": "shock_grenade_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted",
+				"shock_grenade_shock"
+			],
+			"appliedBy": {
+				"talents": [
+					"cryptic_electrocution_defense",
+					"cryptic_electrocution_push",
+					"cryptic_melee_crits_electrocute_first"
+				]
+			}
+		},
+		"dauntless_holy_grenade_dot": {
+			"file": "weapon_buff_templates",
+			"profile": "bleeding",
+			"damageType": "bleeding",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": 0.375,
+			"maxStacks": 1,
+			"duration": 9.5,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"bleeding"
+			]
+		},
+		"dauntless_whip_electrocution": {
+			"file": "weapon_buff_templates",
+			"profile": "dauntless_whip_electrocution",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"dauntless_whip_electrocution_upgraded": {
+			"file": "weapon_buff_templates",
+			"profile": "dauntless_whip_electrocution",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 4,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"discharge_arc_electrocution": {
+			"file": "weapon_buff_templates",
+			"profile": "cryptic_arc_shock_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 125
+			},
+			"interval": 0.2,
+			"maxStacks": 1,
+			"duration": 0.5,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted",
+				"shock_grenade_shock"
+			]
+		},
+		"dog_attacks_electrocute_electrocute_buff": {
+			"file": "archetype_buff_templates/adamant_buff_templates",
+			"profile": "shockmaul_stun_interval_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			],
+			"appliedBy": {
+				"talents": [
+					"adamant_dog_attacks_electrocute"
+				]
+			}
+		},
+		"exploding_toxin_interval_buff": {
+			"file": "weapon_buff_templates",
+			"profile": "toxin_variant_3",
+			"damageType": "toxin",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": 0.5,
+			"maxStacks": 31,
+			"duration": 4,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false
+		},
+		"fire_burninating": {
+			"file": "liquid_area_buff_templates",
+			"profile": "liquid_area_fire_burning",
+			"damageType": "burning",
+			"powerLevel": {
+				"byChallenge": [
+					250,
+					375,
+					625,
+					750
+				],
+				"random": true
+			},
+			"interval": [
+				0.5,
+				1.5
+			],
+			"maxStacks": 10,
+			"duration": 1,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"burning"
+			]
+		},
+		"flame_grenade_liquid_area": {
+			"file": "liquid_area_buff_templates",
+			"profile": "flame_grenade_liquid_area_fire_burning",
+			"damageType": "burning",
+			"powerLevel": {
+				"byChallenge": [
+					500,
+					625,
+					750,
+					875
+				],
+				"random": true
+			},
+			"interval": [
+				0.5,
+				1.25
+			],
+			"maxStacks": 1,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"burning"
+			]
+		},
+		"flamer_assault": {
+			"file": "weapon_buff_templates",
+			"profile": "burning",
+			"damageType": "burning",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": 0.5,
+			"maxStacks": 31,
+			"duration": 4,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"infiniteDurationKeyword": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"burning"
+			],
+			"appliedBy": {
+				"talents": [
+					"cryptic_flamethrower",
+					"cryptic_servo_skull_improved",
+					"cryptic_servo_skull_inject_ally",
+					"dauntless_keystone_radiance",
+					"dauntless_keystone_radiance_stamina_toughness_on_kill",
+					"dauntless_passive_burn_on_melee_hit",
+					"dauntless_passive_sanctification_toughness",
+					"ogryn_explosions_burn",
+					"ogryn_special_ammo_fire_shots",
+					"zealot_resist_death_fire"
+				],
+				"profiles": {
+					"missile_launcher_knockback": {
+						"on_damage_dealt": 1
+					}
+				}
+			}
+		},
+		"force_field_arc_electrocution": {
+			"file": "weapon_buff_templates",
+			"profile": "cryptic_arc_shock_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 125
+			},
+			"interval": 0.2,
+			"maxStacks": 1,
+			"duration": 0.5,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted",
+				"shock_grenade_shock"
+			]
+		},
+		"holy": {
+			"file": "weapon_buff_templates",
+			"profile": "dauntless_holy_damage",
+			"damageType": "holy",
+			"attackType": "buff",
+			"powerLevel": {
+				"currentHealthFraction": 0.025,
+				"max": 200,
+				"code": "math.clamp(scaling_power_level, 0, template_data.max_power_level)"
+			},
+			"interval": 1,
+			"maxStacks": 20,
+			"duration": 1,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"infiniteDurationKeyword": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"burning"
+			],
+			"appliedBy": {
+				"talents": [
+					"dauntless_ability_prayer_holy",
+					"dauntless_keystone_radiance",
+					"dauntless_keystone_radiance_stamina_toughness_on_kill",
+					"dauntless_passive_ranged_holy_debuff",
+					"dauntless_passive_sanctification_melee_hits",
+					"dauntless_passive_sanctification_toughness",
+					"dauntless_passive_sanctification_toughness_damage_taken"
+				],
+				"profiles": {
+					"crossbow_special_bolt": {
+						"on_damage_dealt": 8
+					}
+				}
+			}
+		},
+		"neurotoxin_interval_buff": {
+			"file": "weapon_buff_templates",
+			"profile": "toxin_variant_1",
+			"damageType": "toxin",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "linear",
+				"max": 500
+			},
+			"interval": 0.5,
+			"maxStacks": 30,
+			"duration": 4,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"toxin"
+			]
+		},
+		"neurotoxin_interval_buff2": {
+			"file": "weapon_buff_templates",
+			"profile": "toxin_variant_2",
+			"damageType": "toxin",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "linear",
+				"max": 500
+			},
+			"interval": 0.35,
+			"maxStacks": 30,
+			"duration": 0.35,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"toxin"
+			]
+		},
+		"neurotoxin_interval_buff3": {
+			"file": "weapon_buff_templates",
+			"profile": "toxin_variant_3",
+			"damageType": "toxin",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "linear",
+				"max": 500
+			},
+			"interval": 0.35,
+			"maxStacks": 30,
+			"duration": 2.6,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"toxin"
+			],
+			"appliedBy": {
+				"talents": [
+					"broker_passive_blitz_inflicts_toxin",
+					"broker_passive_melee_attacks_apply_toxin",
+					"broker_passive_toxin_spread_on_kills"
+				],
+				"profiles": {
+					"broker_stimm_field": {
+						"on_damage_dealt": 7
+					},
+					"broker_stimm_field_close": {
+						"on_damage_dealt": 7
+					},
+					"needlepistol_explosion_1": {
+						"on_damage_dealt": 1
+					}
+				}
+			}
+		},
+		"phosphor_burn": {
+			"file": "weapon_buff_templates",
+			"profile": "phosphor_burning",
+			"damageType": "burning",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": 0.55,
+			"maxStacks": 1,
+			"duration": 20,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"burning"
+			]
+		},
+		"power_maul_p2_activated_stun_basic": {
+			"file": "weapon_buff_templates",
+			"profile": "powermaul_p2_stun_interval_basic",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 0.1,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false
+		},
+		"power_maul_p2_activated_stun_extra": {
+			"file": "weapon_buff_templates",
+			"profile": "powermaul_p2_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3.5,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"power_maul_sticky_tick": {
+			"file": "weapon_buff_templates",
+			"profile": "shockmaul_stun_interval_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 5,
+			"duration": 0.7,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"power_maul_stun": {
+			"file": "weapon_buff_templates",
+			"profile": "shock_grenade_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"psyker_heavy_swings_shock": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_heavy_swings_shock",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"chargeTime": 5,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"appliedBy": {
+				"talents": [
+					"psyker_chain_lightning_heavy_attacks"
+				]
+			}
+		},
+		"psyker_heavy_swings_shock_improved": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_heavy_swings_shock",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"chargeTime": 2,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"appliedBy": {
+				"talents": [
+					"psyker_chain_lightning_heavy_attacks"
+				]
+			}
+		},
+		"psyker_protectorate_spread_chain_lightning_interval": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_protectorate_spread_chain_lightning_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"chargeTime": 5,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			]
+		},
+		"psyker_protectorate_spread_chain_lightning_interval_improved": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_protectorate_spread_chain_lightning_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"chargeTime": 5,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"appliedBy": {
+				"talents": [
+					"psyker_chain_lightning_improved_target_buff"
+				]
+			}
+		},
+		"psyker_protectorate_spread_chain_lightning_interval_temporary": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_protectorate_spread_chain_lightning_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"chargeTime": 5,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			]
+		},
+		"psyker_protectorate_spread_chain_lightning_interval_temporary_improved": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_protectorate_spread_chain_lightning_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"duration": 2,
+			"chargeTime": 2,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			}
+		},
+		"psyker_protectorate_spread_charged_chain_lightning_interval": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_protectorate_spread_chain_lightning_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"chargeTime": 2,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			]
+		},
+		"psyker_protectorate_spread_charged_chain_lightning_interval_improved": {
+			"file": "weapon_buff_templates",
+			"profile": "psyker_protectorate_spread_chain_lightning_interval",
+			"damageType": "electrocution",
+			"attackType": "ranged",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.1,
+				0.3
+			],
+			"maxStacks": 1,
+			"chargeTime": 2,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			}
+		},
+		"psyker_stun_effect": {
+			"file": "archetype_buff_templates/psyker_buff_templates",
+			"profile": "psyker_stun",
+			"damageType": "electrocution",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			],
+			"appliedBy": {
+				"talents": [
+					"psyker_shield_stun_passive"
+				]
+			}
+		},
+		"shock_grenade_interval": {
+			"file": "weapon_buff_templates",
+			"profile": "shock_grenade_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 8,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted",
+				"shock_grenade_shock"
+			]
+		},
+		"shock_mine_interval": {
+			"file": "weapon_buff_templates",
+			"profile": "shock_grenade_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted_shock_mine"
+			]
+		},
+		"shockmaul_stun_interval": {
+			"file": "weapon_buff_templates",
+			"profile": "shockmaul_stun_interval_damage",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"value": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 8,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"shotgun_special_stun": {
+			"file": "weapon_buff_templates",
+			"profile": "shock_grenade_stun_interval",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": [
+				0.3,
+				0.8
+			],
+			"maxStacks": 1,
+			"duration": 3,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"toxin_special_stun": {
+			"file": "weapon_buff_templates",
+			"profile": "primer_stun",
+			"damageType": "electrocution",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": [
+				0.8,
+				3.7
+			],
+			"maxStacks": 1,
+			"duration": 0.6,
+			"refreshDurationOnStack": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"warp_fire": {
+			"file": "weapon_buff_templates",
+			"profile": "warpfire",
+			"damageType": "warpfire",
+			"attackType": "buff",
+			"powerLevel": {
+				"perStack": "smoothstep",
+				"max": 500
+			},
+			"interval": 0.75,
+			"maxStacks": 31,
+			"duration": 8,
+			"refreshDurationOnStack": true,
+			"decayPerTick": true,
+			"canCrit": false,
+			"canWeakspot": false,
+			"keywords": [
+				"burning",
+				"warpfire_burning"
+			],
+			"appliedBy": {
+				"talents": [
+					"psyker_elite_kills_add_warpfire",
+					"psyker_spread_warpfire_on_kill",
+					"psyker_warpfire_on_shout"
+				]
+			}
+		}
+	},
+	"debuffs": {
+		"adamant_drone_enemy_debuff": {
+			"file": "archetype_buff_templates/adamant_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.15
+			},
+			"maxStacks": 1
+		},
+		"adamant_melee_weakspot_hits_count_as_stagger_debuff": {
+			"file": "archetype_buff_templates/adamant_buff_templates",
+			"maxStacks": 1,
+			"duration": 4,
+			"refreshDurationOnStack": true,
+			"keywords": [
+				"count_as_staggered"
+			],
+			"appliedBy": {
+				"talents": [
+					"adamant_melee_weakspot_hits_count_as_stagger"
+				]
+			}
+		},
+		"adamant_staggering_enemies_take_more_damage": {
+			"file": "archetype_buff_templates/adamant_buff_templates",
+			"stats": {
+				"melee_damage_taken_modifier": 0.15
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"adamant_staggering_enemies_take_more_damage"
+				]
+			}
+		},
+		"adamant_whistle_electrocution": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"maxStacks": 1,
+			"duration": 2,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"dot": true
+		},
+		"broker_increased_toxin_damage": {
+			"file": "archetype_buff_templates/broker_buff_templates",
+			"stats": {
+				"damage_taken_from_toxin": 0.1
+			},
+			"maxStacks": 1
+		},
+		"broker_passive_melee_apply_brittleness_stack": {
+			"file": "archetype_buff_templates/broker_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.1
+			},
+			"maxStacks": 2,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"broker_passive_ranged_apply_brittleness_stack": {
+			"file": "archetype_buff_templates/broker_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.1
+			},
+			"maxStacks": 2,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"broker_passive_toxin_infected_enemies_take_increased_damage_debuff": {
+			"file": "archetype_buff_templates/broker_buff_templates",
+			"stats": {
+				"damage_taken_modifier": 0.1
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"broker_passive_toxin_infected_enemies_take_increased_damage"
+				]
+			}
+		},
+		"cryptic_overload_keystone_increase_damage_taken_debuff": {
+			"file": "archetype_buff_templates/cryptic_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.15
+			},
+			"maxStacks": 1,
+			"duration": 8,
+			"refreshDurationOnStack": true,
+			"keywords": [
+				"electrocuted"
+			]
+		},
+		"cryptic_servo_skull_debuff": {
+			"file": "archetype_buff_templates/cryptic_buff_templates",
+			"stats": {
+				"damage_taken_modifier": 0.15
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"cryptic_flamethrower",
+					"cryptic_servo_skull_improved",
+					"cryptic_servo_skull_inject_ally"
+				]
+			}
+		},
+		"increase_damage_received_while_staggered": {
+			"file": "weapon_buff_templates",
+			"conditionalStats": {
+				"damage_vs_staggered": 0.1
+			},
+			"condition": "staggered",
+			"maxStacks": 8,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"increase_damage_taken": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"damage_taken_modifier": 0.1
+			},
+			"maxStacks": 8,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"ogryn_recieve_damage_taken_increase_debuff": {
+			"file": "archetype_buff_templates/ogryn_buff_templates",
+			"stats": {
+				"damage_taken_modifier": 0.15
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"ogryn_targets_recieve_damage_taken_increase_debuff"
+				]
+			}
+		},
+		"ogryn_staggering_damage_taken_increase": {
+			"file": "archetype_buff_templates/ogryn_buff_templates",
+			"stats": {
+				"melee_damage_taken_modifier": 0.15
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"ogryn_staggering_increases_damage"
+				]
+			}
+		},
+		"ogryn_taunt_increased_damage_taken_buff": {
+			"file": "archetype_buff_templates/ogryn_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.2
+			},
+			"maxStacks": 1,
+			"duration": 15,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"ogryn_taunt_damage_taken_increase"
+				]
+			}
+		},
+		"phosphor_rending_debuff": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.15
+			},
+			"maxStacks": 1,
+			"duration": 20,
+			"refreshDurationOnStack": true
+		},
+		"psyker_discharge_damage_debuff": {
+			"file": "archetype_buff_templates/psyker_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"maxStacks": 1,
+			"duration": 8,
+			"appliedBy": {
+				"talents": [
+					"psyker_discharge_damage_debuff"
+				]
+			}
+		},
+		"psyker_force_staff_quick_attack_debuff": {
+			"file": "archetype_buff_templates/psyker_buff_templates",
+			"stats": {
+				"warp_damage_taken_multiplier": 1.06
+			},
+			"maxStacks": 5,
+			"duration": 10,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"psyker_force_staff_quick_attack_bonus"
+				]
+			}
+		},
+		"psyker_heavy_swings_shock_improved": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"maxStacks": 1,
+			"duration": 2,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"dot": true,
+			"appliedBy": {
+				"talents": [
+					"psyker_chain_lightning_heavy_attacks"
+				]
+			}
+		},
+		"psyker_protectorate_spread_chain_lightning_interval_improved": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"maxStacks": 1,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"dot": true,
+			"appliedBy": {
+				"talents": [
+					"psyker_chain_lightning_improved_target_buff"
+				]
+			}
+		},
+		"psyker_protectorate_spread_chain_lightning_interval_temporary_improved": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"maxStacks": 1,
+			"duration": 2,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"dot": true
+		},
+		"psyker_protectorate_spread_charged_chain_lightning_interval_improved": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.1
+			},
+			"maxStacks": 1,
+			"keywords": [
+				"electrocuted_chain_lightning"
+			],
+			"dot": true
+		},
+		"psyker_smite_vulnerable_debuff": {
+			"file": "archetype_buff_templates/psyker_buff_templates",
+			"stats": {
+				"non_warp_damage_taken_multiplier": 1.25
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"rending_burn_debuff": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.01
+			},
+			"maxStacks": 20,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"rending_debuff": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.025
+			},
+			"maxStacks": 16,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"adamant_dog_applies_brittleness",
+					"cryptic_electrocution_applies_brittleness",
+					"ogryn_pushing_applies_brittleness",
+					"veteran_continous_hits_apply_rending"
+				]
+			}
+		},
+		"rending_debuff_medium": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.1
+			},
+			"maxStacks": 2,
+			"duration": 5,
+			"refreshDurationOnStack": true
+		},
+		"saw_rending_debuff": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.025
+			},
+			"maxStacks": 15,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"keywords": [
+				"toxin"
+			]
+		},
+		"shotgun_special_rending_debuff": {
+			"file": "weapon_buff_templates",
+			"stats": {
+				"rending_multiplier": 0.25
+			},
+			"maxStacks": 1,
+			"duration": 8,
+			"refreshDurationOnStack": true
+		},
+		"veteran_improved_tag_debuff": {
+			"file": "archetype_buff_templates/veteran_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.05
+			},
+			"maxStacks": 6,
+			"appliedBy": {
+				"talents": [
+					"veteran_improved_tag",
+					"veteran_improved_tag_more_damage"
+				]
+			}
+		},
+		"zealot_bled_enemies_take_more_damage_effect": {
+			"file": "archetype_buff_templates/zealot_buff_templates",
+			"stats": {
+				"damage_taken_multiplier": 1.15
+			},
+			"maxStacks": 1,
+			"duration": 5,
+			"refreshDurationOnStack": true,
+			"appliedBy": {
+				"talents": [
+					"zealot_bled_enemies_take_more_damage"
+				]
+			}
+		}
+	},
+	"profiles": {
+		"bleeding": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 0.75,
+					"berserker": 1,
+					"disgustingly_resilient": 0.5,
+					"player": 1,
+					"resistant": 0.75,
+					"super_armor": 0.25,
+					"unarmored": 0.5,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 0.75,
+					"berserker": 1,
+					"disgustingly_resilient": 0.5,
+					"player": 1,
+					"resistant": 0.75,
+					"super_armor": 0.25,
+					"unarmored": 0.5,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"power_distribution": {
+				"attack": 175,
+				"impact": 0
+			},
+			"skip_minion_toughness": true,
+			"stagger_category": "flamer",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		},
+		"broker_toxin_stacks_stun_interval": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 8,
+				"impact": 100
+			},
+			"power_stat_buffs": [
+				"toxin_power"
+			],
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"burning": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.2,
+					"unarmored": 1.5,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.2,
+					"unarmored": 1.5,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"disorientation_type": "burninating",
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"ogryn_disorientation_type": "burninating",
+			"power_distribution": {
+				"attack": 400,
+				"impact": 0
+			},
+			"stagger_category": "flamer",
+			"stat_buffs": [
+				"burning_damage"
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		},
+		"cryptic_arc_grenade_shock_damage": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 600,
+				"impact": 100
+			},
+			"skip_on_hit_proc": true,
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"cryptic_arc_shock_damage": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 600,
+				"impact": 100
+			},
+			"skip_on_hit_proc": true,
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"cryptic_discharge_shock_damage": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 25,
+				"impact": 100
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"cryptic_discharge_weapon_shock": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.054,
+						0.146
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 0
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 50,
+				"impact": 0
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"dauntless_holy_damage": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1,
+					"player": 1,
+					"resistant": 1,
+					"super_armor": 1,
+					"unarmored": 1,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1,
+					"player": 1,
+					"resistant": 1,
+					"super_armor": 1,
+					"unarmored": 1,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 1,
+				"impact": 1
+			},
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"on_kill_area_suppression": {
+				"distance": [
+					3,
+					5
+				],
+				"suppression_value": [
+					1,
+					2
+				]
+			},
+			"power_distribution": {
+				"attack": 500,
+				"impact": 0
+			},
+			"stagger_category": "flamer",
+			"stat_buffs": [
+				"burning_damage"
+			],
+			"suppression_value": 100,
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"dauntless_whip_electrocution": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 0.5,
+					"player": 0.75,
+					"resistant": 1,
+					"super_armor": 1,
+					"unarmored": 0.5,
+					"void_shield": 0.75
+				},
+				"impact": {
+					"armored": 2,
+					"berserker": 1,
+					"disgustingly_resilient": 1,
+					"player": 1,
+					"resistant": 1,
+					"super_armor": 1.5,
+					"unarmored": 1,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 25,
+				"impact": 100
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"default_chain_lighting_interval": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.48,
+						1.02
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.48,
+						1.02
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.305,
+						0.695
+					],
+					"unarmored": [
+						0.48,
+						1.02
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"chain_lightning_staff": true,
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"force_staff_secondary": true,
+			"ignore_hitzone_multiplier": true,
+			"power_distribution": {
+				"attack": 8,
+				"impact": 250
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"boost_curve_multiplier_finesse": [
+					0.67,
+					1.33
+				],
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"flame_grenade_liquid_area_fire_burning": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 2,
+					"player": 0.125,
+					"resistant": 3.5,
+					"super_armor": 0.1,
+					"unarmored": 2,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.2,
+					"unarmored": 1.5,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"ignore_shield": true,
+			"ignore_toughness": true,
+			"on_kill_area_suppression": {
+				"distance": [
+					3,
+					5
+				],
+				"suppression_value": [
+					1,
+					2
+				]
+			},
+			"override_allow_friendly_fire": true,
+			"power_distribution": {
+				"attack": 50,
+				"impact": 0
+			},
+			"stagger_category": "melee",
+			"suppression_value": [
+				100,
+				100
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"liquid_area_fire_burning": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.2,
+					"unarmored": 1.5,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.2,
+					"unarmored": 1.5,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"ignore_shield": true,
+			"ignore_toughness": true,
+			"on_kill_area_suppression": {
+				"distance": [
+					3,
+					5
+				],
+				"suppression_value": [
+					1,
+					2
+				]
+			},
+			"override_allow_friendly_fire": true,
+			"power_distribution": {
+				"attack": 40,
+				"impact": 0
+			},
+			"stagger_category": "melee",
+			"suppression_value": [
+				100,
+				100
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"phosphor_burning": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1,
+					"player": 0.125,
+					"resistant": 1,
+					"super_armor": 0.1,
+					"unarmored": 1,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 1,
+					"berserker": 1,
+					"disgustingly_resilient": 1,
+					"player": 0.125,
+					"resistant": 1,
+					"super_armor": 0.1,
+					"unarmored": 1,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"disorientation_type": "burninating",
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"ogryn_disorientation_type": "burninating",
+			"power_distribution": {
+				"attack": 20,
+				"impact": 0
+			},
+			"stagger_category": "flamer",
+			"stat_buffs": [
+				"burning_damage"
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		},
+		"powermaul_p2_stun_interval": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.85,
+						1.65
+					],
+					"berserker": [
+						0.52,
+						1.08
+					],
+					"disgustingly_resilient": [
+						0.48,
+						1.02
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.52,
+						1.08
+					],
+					"super_armor": [
+						0.85,
+						1.65
+					],
+					"unarmored": [
+						0.52,
+						1.08
+					],
+					"void_shield": [
+						0.054,
+						0.146
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 75,
+				"impact": 100
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"powermaul_p2_stun_interval_basic": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.85,
+						1.65
+					],
+					"berserker": [
+						0.52,
+						1.08
+					],
+					"disgustingly_resilient": [
+						0.48,
+						1.02
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.52,
+						1.08
+					],
+					"super_armor": [
+						0.85,
+						1.65
+					],
+					"unarmored": [
+						0.52,
+						1.08
+					],
+					"void_shield": [
+						0.054,
+						0.146
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 40,
+				"impact": 65
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"primer_stun": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": 8,
+				"impact": 100
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"psyker_heavy_swings_shock": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.48,
+						1.02
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.48,
+						1.02
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.305,
+						0.695
+					],
+					"unarmored": [
+						0.48,
+						1.02
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.825,
+						3.175
+					],
+					"berserker": [
+						1.035,
+						1.965
+					],
+					"disgustingly_resilient": [
+						1.035,
+						1.965
+					],
+					"player": [
+						1.035,
+						1.965
+					],
+					"resistant": [
+						1.035,
+						1.965
+					],
+					"super_armor": [
+						0.305,
+						0.695
+					],
+					"unarmored": [
+						1.035,
+						1.965
+					],
+					"void_shield": [
+						1.035,
+						1.965
+					]
+				}
+			},
+			"charge_level_scaler": {
+				"1": {
+					"modifier": 1,
+					"t": 1
+				},
+				"start_modifier": 0.4
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 0
+			},
+			"damage_type": "electrocution",
+			"gib_push_force": 1.5,
+			"gibbing_power": 10,
+			"gibbing_type": "warp_lightning",
+			"ignore_hitzone_multiplier": true,
+			"power_distribution": {
+				"attack": 64,
+				"impact": 0
+			},
+			"random_gib_hitzone": true,
+			"stagger_category": "electrocuted",
+			"targets": {
+				"boost_curve_multiplier_finesse": [
+					0.67,
+					1.33
+				],
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"psyker_protectorate_spread_chain_lightning_interval": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.48,
+						1.02
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.48,
+						1.02
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.305,
+						0.695
+					],
+					"unarmored": [
+						0.48,
+						1.02
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.825,
+						3.175
+					],
+					"berserker": [
+						1.035,
+						1.965
+					],
+					"disgustingly_resilient": [
+						1.035,
+						1.965
+					],
+					"player": [
+						1.035,
+						1.965
+					],
+					"resistant": [
+						1.035,
+						1.965
+					],
+					"super_armor": [
+						0.305,
+						0.695
+					],
+					"unarmored": [
+						1.035,
+						1.965
+					],
+					"void_shield": [
+						1.035,
+						1.965
+					]
+				}
+			},
+			"chain_lightning": true,
+			"charge_level_scaler": {
+				"1": {
+					"modifier": 1,
+					"t": 1
+				},
+				"start_modifier": 0.4
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"gib_push_force": 1.5,
+			"gibbing_power": 10,
+			"gibbing_type": "warp_lightning",
+			"ignore_hitzone_multiplier": true,
+			"power_distribution": {
+				"attack": 16,
+				"impact": 250
+			},
+			"random_gib_hitzone": true,
+			"stagger_category": "electrocuted",
+			"targets": {
+				"boost_curve_multiplier_finesse": [
+					0.67,
+					1.33
+				],
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"psyker_stun": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.305,
+						0.695
+					],
+					"berserker": [
+						0.083,
+						0.218
+					],
+					"disgustingly_resilient": [
+						0.054,
+						0.146
+					],
+					"player": [
+						0.054,
+						0.146
+					],
+					"resistant": [
+						0.026,
+						0.074
+					],
+					"super_armor": [
+						0.005,
+						0.015
+					],
+					"unarmored": [
+						0.054,
+						0.146
+					],
+					"void_shield": [
+						0.054,
+						0.146
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"chain_lightning": true,
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"gib_push_force": 1.5,
+			"gibbing_power": 0,
+			"gibbing_type": "warp_lightning",
+			"power_distribution": {
+				"attack": 250,
+				"impact": 250
+			},
+			"stagger_category": "electrocuted",
+			"targets": {
+				"boost_curve_multiplier_finesse": [
+					0.67,
+					1.33
+				],
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			}
+		},
+		"shock_grenade_stun_interval": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.67,
+						1.33
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"disorientation_type": "electrocuting",
+			"ignore_shield": true,
+			"ogryn_disorientation_type": "electrocuting",
+			"power_distribution": {
+				"attack": 8,
+				"impact": 100
+			},
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_disorientation_type": "toughness_electrocuting"
+		},
+		"shockmaul_stun_interval_damage": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": [
+						0.67,
+						1.33
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.305,
+						0.695
+					],
+					"player": [
+						0.48,
+						1.02
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						0.52,
+						1.08
+					],
+					"unarmored": [
+						0.305,
+						0.695
+					],
+					"void_shield": [
+						0.48,
+						1.02
+					]
+				},
+				"impact": {
+					"armored": [
+						1.42,
+						2.58
+					],
+					"berserker": [
+						0.67,
+						1.33
+					],
+					"disgustingly_resilient": [
+						0.67,
+						1.33
+					],
+					"player": [
+						0.67,
+						1.33
+					],
+					"resistant": [
+						0.67,
+						1.33
+					],
+					"super_armor": [
+						1.035,
+						1.965
+					],
+					"unarmored": [
+						0.67,
+						1.33
+					],
+					"void_shield": [
+						0.67,
+						1.33
+					]
+				}
+			},
+			"cleave_distribution": {
+				"attack": 5,
+				"impact": 20
+			},
+			"damage_type": "electrocution",
+			"ignore_shield": true,
+			"power_distribution": {
+				"attack": [
+					50,
+					65
+				],
+				"impact": 100
+			},
+			"ragdoll_push_force": 50,
+			"stagger_category": "sticky",
+			"targets": {
+				"default_target": {}
+			}
+		},
+		"toxin_variant_1": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 0.9,
+					"player": 0.125,
+					"resistant": 0.9,
+					"super_armor": 0.9,
+					"unarmored": 2.5,
+					"void_shield": 0.1
+				},
+				"impact": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 0.9,
+					"player": 0.125,
+					"resistant": 0.9,
+					"super_armor": 0.9,
+					"unarmored": 2.5,
+					"void_shield": 0.1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"disorientation_type": "burninating",
+			"ignore_rending": true,
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"ogryn_disorientation_type": "burninating",
+			"power_distribution": {
+				"attack": 400,
+				"impact": 0
+			},
+			"power_stat_buffs": [
+				"toxin_power"
+			],
+			"stagger_category": "flamer",
+			"stat_buffs": [
+				"burning_damage"
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		},
+		"toxin_variant_2": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 0.9,
+					"player": 0.125,
+					"resistant": 0.9,
+					"super_armor": 0.9,
+					"unarmored": 2.5,
+					"void_shield": 0.1
+				},
+				"impact": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 0.9,
+					"player": 0.125,
+					"resistant": 0.9,
+					"super_armor": 0.9,
+					"unarmored": 2.5,
+					"void_shield": 0.1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"disorientation_type": "burninating",
+			"ignore_rending": true,
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"ogryn_disorientation_type": "burninating",
+			"power_distribution": {
+				"attack": 500,
+				"impact": 0
+			},
+			"power_stat_buffs": [
+				"toxin_power"
+			],
+			"stagger_category": "flamer",
+			"stat_buffs": [
+				"burning_damage"
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		},
+		"toxin_variant_3": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 0.9,
+					"player": 0.125,
+					"resistant": 0.9,
+					"super_armor": 0.9,
+					"unarmored": 2.5,
+					"void_shield": 0.1
+				},
+				"impact": {
+					"armored": 1.5,
+					"berserker": 2,
+					"disgustingly_resilient": 0.9,
+					"player": 0.125,
+					"resistant": 0.9,
+					"super_armor": 0.9,
+					"unarmored": 2.5,
+					"void_shield": 0.1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"disorientation_type": "burninating",
+			"ignore_rending": true,
+			"ignore_shield": false,
+			"is_buff_damage": true,
+			"ogryn_disorientation_type": "burninating",
+			"power_distribution": {
+				"attack": 350,
+				"impact": 0
+			},
+			"power_stat_buffs": [
+				"toxin_power"
+			],
+			"ragdoll_push_force": 10,
+			"stagger_category": "flamer",
+			"stat_buffs": [
+				"burning_damage"
+			],
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		},
+		"warpfire": {
+			"armor_damage_modifier": {
+				"attack": {
+					"armored": 1.5,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.25,
+					"unarmored": 1.5,
+					"void_shield": 1
+				},
+				"impact": {
+					"armored": 1.5,
+					"berserker": 1,
+					"disgustingly_resilient": 1.25,
+					"player": 0.125,
+					"resistant": 1.5,
+					"super_armor": 0.25,
+					"unarmored": 1.5,
+					"void_shield": 1
+				}
+			},
+			"cleave_distribution": {
+				"attack": 0.125,
+				"impact": 0
+			},
+			"damage_type": "warpfire",
+			"disorientation_type": "burninating",
+			"ignore_shield": true,
+			"is_buff_damage": true,
+			"ogryn_disorientation_type": "burninating",
+			"power_distribution": {
+				"attack": 255,
+				"impact": 0
+			},
+			"stagger_category": "flamer",
+			"targets": {
+				"default_target": {
+					"boost_curve": [
+						0,
+						0.3,
+						0.6,
+						0.8,
+						1
+					]
+				}
+			},
+			"toughness_multiplier": 3
+		}
+	}
+}
