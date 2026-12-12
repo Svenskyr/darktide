@@ -117,27 +117,26 @@ export type NodeStatus =
 	| { kind: 'locked'; reason: 'path' | 'points' | 'slot' }
 	| { kind: 'locked'; reason: 'exclusive' | 'incompatible'; by: string };
 
-/** Whether a node is chosen, can be chosen, or why not. */
-export function nodeStatus(tree: Tree, picks: Picks, id: string): NodeStatus {
-	const node = tree.byId.get(id);
-	if (!node) return { kind: 'locked', reason: 'path' };
-	if (node.type === 'start' || picks.has(id)) return { kind: 'chosen' };
+/**
+ * Why the tree's rules rule a node out next to the chosen ones, leaving the
+ * path aside: an exclusive group, an incompatible talent, taken slots, or
+ * spent points.
+ */
+function ruleStatus(tree: Tree, picks: Picks, node: TreeNode): Extract<NodeStatus, { kind: 'locked' }> | undefined {
 	for (const other of picks.keys()) {
 		const n = tree.byId.get(other);
-		if (!n) continue;
+		if (!n || other === node.id) continue;
 		if (node.exclusive && n.exclusive === node.exclusive) return { kind: 'locked', reason: 'exclusive', by: other };
 		if ((node.incompatible && n.talent === node.incompatible) || (n.incompatible && n.incompatible === node.talent))
 			return { kind: 'locked', reason: 'incompatible', by: other };
 	}
-	if (node.choices && !freeChoices(tree, picks, id).length) return { kind: 'locked', reason: 'slot' };
-	// Chosen nodes always connect to the start (toggle keeps it so).
-	if (!node.parents.some((p) => p === tree.start.id || picks.has(p))) return { kind: 'locked', reason: 'path' };
+	if (node.choices && !freeChoices(tree, picks, node.id).length) return { kind: 'locked', reason: 'slot' };
 	if (pointsSpent(picks) >= tree.points) return { kind: 'locked', reason: 'points' };
-	return { kind: 'available' };
+	return undefined;
 }
 
-/** The chosen nodes still connected to the start through chosen nodes, in the order chosen. */
-function connected(tree: Tree, picks: Picks): Map<string, number> {
+/** The chosen nodes connected to the start through chosen nodes, the start included. */
+function connected(tree: Tree, picks: Picks): Set<string> {
 	const reached = new Set([tree.start.id]);
 	const queue = [tree.start.id];
 	while (queue.length) {
@@ -148,19 +147,44 @@ function connected(tree: Tree, picks: Picks): Map<string, number> {
 			}
 		}
 	}
-	return new Map([...picks].filter(([id]) => reached.has(id)));
+	return reached;
 }
 
 /**
- * Chooses a node, or unchooses a chosen one along with every node that then
- * no longer connects to the start. Choosing a node that isn't available does
- * nothing. A choice node takes the given choice if free, else its first free.
+ * Chosen nodes cut off from the start, as removing a node above them leaves
+ * them. They stay chosen, and still count, until they're removed or linked
+ * up again.
+ */
+export function orphans(tree: Tree, picks: Picks): Set<string> {
+	const reached = connected(tree, picks);
+	return new Set([...picks.keys()].filter((id) => !reached.has(id)));
+}
+
+/**
+ * Whether a node is chosen, can be chosen, or why not. A new node needs a
+ * parent that is the start or a chosen node linked to it.
+ */
+export function nodeStatus(tree: Tree, picks: Picks, id: string, reached = connected(tree, picks)): NodeStatus {
+	const node = tree.byId.get(id);
+	if (!node) return { kind: 'locked', reason: 'path' };
+	if (node.type === 'start' || picks.has(id)) return { kind: 'chosen' };
+	const ruled = ruleStatus(tree, picks, node);
+	if (ruled && ruled.reason !== 'points') return ruled;
+	if (!node.parents.some((p) => reached.has(p))) return { kind: 'locked', reason: 'path' };
+	return ruled ?? { kind: 'available' };
+}
+
+/**
+ * Chooses a node, or unchooses a chosen one: nodes below it stay chosen,
+ * orphaned if nothing else links them. Choosing a node that isn't available
+ * does nothing. A choice node takes the given choice if free, else its first
+ * free.
  */
 export function togglePick(tree: Tree, picks: Picks, id: string, choice?: number): Map<string, number> {
 	if (picks.has(id)) {
 		const rest = new Map(picks);
 		rest.delete(id);
-		return connected(tree, rest);
+		return rest;
 	}
 	if (nodeStatus(tree, picks, id).kind !== 'available') return new Map(picks);
 	const free = freeChoices(tree, picks, id);
@@ -174,30 +198,31 @@ export function setChoice(tree: Tree, picks: Picks, id: string, choice: number):
 	return new Map(picks).set(id, choice);
 }
 
-/** The other chosen nodes unchoosing this one would also unchoose. */
-export function removalCascade(tree: Tree, picks: Picks, id: string): string[] {
+/** The chosen nodes unchoosing this one would newly orphan. */
+export function removalOrphans(tree: Tree, picks: Picks, id: string): string[] {
 	if (!picks.has(id)) return [];
 	const rest = new Map(picks);
 	rest.delete(id);
-	const kept = connected(tree, rest);
-	return [...rest.keys()].filter((other) => !kept.has(other));
+	const before = orphans(tree, picks);
+	return [...orphans(tree, rest)].filter((other) => !before.has(other));
 }
 
 /**
- * A build from untrusted input: unknown nodes dropped, then, one at a time,
- * the first node given that the rules allow is chosen, until none is left, so
- * a list out of tree order still loads, keeping its order as the priority.
+ * A build from untrusted input: unknown nodes dropped, then each node in
+ * turn kept if the tree's rules allow it next to those kept before (one per
+ * exclusive group, no incompatible talents, free slots, the points). The path
+ * isn't checked: orphaned nodes are allowed, so order doesn't matter beyond
+ * which of two conflicting nodes wins.
  */
 export function sanitizePicks(tree: Tree, entries: readonly string[]): Map<string, number> {
-	let wanted = [...decodePicks(entries)].filter(([id]) => tree.byId.has(id) && id !== tree.start.id);
-	let picks = new Map<string, number>();
-	for (;;) {
-		const next = wanted.findIndex(([id]) => nodeStatus(tree, picks, id).kind === 'available');
-		if (next < 0) return picks;
-		const [id, choice] = wanted[next];
-		picks = togglePick(tree, picks, id, choice);
-		wanted = wanted.filter((_, i) => i !== next);
+	const picks = new Map<string, number>();
+	for (const [id, choice] of decodePicks(entries)) {
+		const node = tree.byId.get(id);
+		if (!node || node.type === 'start' || ruleStatus(tree, picks, node)) continue;
+		const free = freeChoices(tree, picks, id);
+		picks.set(id, node.choices ? (free.includes(choice) ? choice : free[0]) : 0);
 	}
+	return picks;
 }
 
 /**

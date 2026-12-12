@@ -172,7 +172,7 @@ const obj = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? (
 const arr = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : []);
 
 /** A setup from untrusted input: unknown ids dropped, numbers clamped, the rest defaulted. */
-function sanitizeSetup(raw: unknown): Setup {
+export function sanitizeSetup(raw: unknown): Setup {
 	const d = defaultState();
 	const r = obj(raw) as Partial<Record<keyof Setup, unknown>>;
 	const weapon = typeof r.weapon === 'string' && CALCULATOR_MARKS.includes(r.weapon) ? r.weapon : d.weapon;

@@ -3,7 +3,8 @@ import {
 	TREE_ARCHETYPES,
 	encodePicks,
 	nodeStatus,
-	removalCascade,
+	orphans,
+	removalOrphans,
 	sanitizePicks,
 	setChoice,
 	talentTree,
@@ -40,11 +41,26 @@ describe('veteran tree', () => {
 		expect(togglePick(veteran, new Map(), 'f607f1a6').size).toBe(0);
 	});
 
-	test('unchoosing a node unchooses what only it connected', () => {
+	test('unchoosing a node orphans what only it connected, and keeps it chosen', () => {
 		// f607f1a6 hangs from ba8679cd alone; 62b7b680 also hangs from f0744989.
 		const p = pickAll(veteran, ['ba8679cd', 'f0744989', 'f607f1a6', '62b7b680']);
-		expect(removalCascade(veteran, p, 'ba8679cd')).toEqual(['f607f1a6']);
-		expect([...togglePick(veteran, p, 'ba8679cd').keys()]).toEqual(['f0744989', '62b7b680']);
+		expect(removalOrphans(veteran, p, 'ba8679cd')).toEqual(['f607f1a6']);
+		const q = togglePick(veteran, p, 'ba8679cd');
+		expect([...q.keys()]).toEqual(['f0744989', 'f607f1a6', '62b7b680']);
+		expect([...orphans(veteran, q)]).toEqual(['f607f1a6']);
+		// Choosing the parent again links it back up.
+		expect(orphans(veteran, togglePick(veteran, q, 'ba8679cd')).size).toBe(0);
+	});
+
+	test("an orphan doesn't open the way to its children", () => {
+		// A path start → a → b → c, where b and c each have one parent.
+		const only = (id: string) => (veteran.children.get(id) ?? []).filter((c) => veteran.byId.get(c)!.parents.length === 1);
+		const a = veteran.children.get(veteran.start.id)!.find((a) => only(a).some((b) => only(b).length))!;
+		const b = only(a).find((b) => only(b).length)!;
+		const c = only(b)[0];
+		const q = togglePick(veteran, pickAll(veteran, [a, b]), a);
+		expect([...orphans(veteran, q)]).toEqual([b]);
+		expect(nodeStatus(veteran, q, c)).toEqual({ kind: 'locked', reason: 'path' });
 	});
 
 	test('one keystone at most', () => {
@@ -65,10 +81,12 @@ describe('veteran tree', () => {
 		expect(nodeStatus(veteran, p, next.id)).toEqual({ kind: 'locked', reason: 'points' });
 	});
 
-	test('a build out of tree order loads; unknown and unreachable nodes are dropped', () => {
-		const p = sanitizePicks(veteran, ['f607f1a6', 'nope', 'ba8679cd', '62b7b680', '8376d017']);
-		expect([...p.keys()]).toEqual(['ba8679cd', 'f607f1a6', '62b7b680']);
-		expect(sanitizePicks(veteran, ['f607f1a6']).size).toBe(0);
+	test('a build loads in any order, orphans and all; unknown nodes are dropped', () => {
+		const p = sanitizePicks(veteran, ['f607f1a6', 'nope', 'ba8679cd', '62b7b680', veteran.start.id]);
+		expect([...p.keys()]).toEqual(['f607f1a6', 'ba8679cd', '62b7b680']);
+		const lone = sanitizePicks(veteran, ['f607f1a6']);
+		expect([...lone.keys()]).toEqual(['f607f1a6']);
+		expect([...orphans(veteran, lone)]).toEqual(['f607f1a6']);
 	});
 
 	test('talents count each node, and the default ability gives way to a chosen one', () => {

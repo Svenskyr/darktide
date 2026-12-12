@@ -3,8 +3,9 @@
 		encodePicks,
 		freeChoices,
 		nodeStatus,
+		orphans,
 		pointsSpent,
-		removalCascade,
+		removalOrphans,
 		sanitizePicks,
 		setChoice,
 		talentTree,
@@ -34,6 +35,7 @@
 	const image = $derived(images[`../../assets/talent-trees/${archetype}.webp`]);
 	const picks = $derived(sanitizePicks(tree, entries));
 	const spent = $derived(pointsSpent(picks));
+	const orphaned = $derived(orphans(tree, picks));
 	const statuses = $derived(new Map(tree.nodes.map((n) => [n.id, nodeStatus(tree, picks, n.id)])));
 
 	const setPicks = (p: ReadonlyMap<string, number>) => (entries = encodePicks(p, tree));
@@ -46,7 +48,8 @@
 		const id = hovered ?? focused;
 		return id ? tree.byId.get(id) : undefined;
 	});
-	const cascade = $derived(hovered && picks.has(hovered) ? new Set(removalCascade(tree, picks, hovered)) : new Set<string>());
+	// What removing the hovered node would cut off from the start.
+	const cascade = $derived(hovered && picks.has(hovered) ? new Set(removalOrphans(tree, picks, hovered)) : new Set<string>());
 
 	let query = $state('');
 	const matches = $derived.by(() => {
@@ -105,7 +108,9 @@
 		if (node.type === 'start') return 'Always chosen.';
 		switch (status.kind) {
 			case 'chosen':
-				return 'Click to remove.';
+				return orphaned.has(node.id)
+					? 'Not linked to the start: choose a talent above it, or click to remove it. It still counts.'
+					: 'Click to remove.';
 			case 'available':
 				return 'Click to choose.';
 		}
@@ -172,8 +177,9 @@
 	}
 
 	/** What the marks layer draws on a node: the chosen ring, or the chains of a node another choice rules out. */
-	function mark(n: TreeNode, status: NodeStatus): 'chosen' | 'doomed' | 'match' | 'chains' | null {
+	function mark(n: TreeNode, status: NodeStatus): 'chosen' | 'doomed' | 'orphan' | 'match' | 'chains' | null {
 		if (cascade.has(n.id)) return 'doomed';
+		if (orphaned.has(n.id)) return 'orphan';
 		if (n.type !== 'start' && status.kind === 'chosen') return 'chosen';
 		if (matches?.has(n.id)) return 'match';
 		if (status.kind === 'locked' && status.reason !== 'path' && status.reason !== 'points') return 'chains';
@@ -189,8 +195,8 @@
 			child.parents.flatMap((pid) => {
 				const parent = tree.byId.get(pid)!;
 				const parentOn = parent.type === 'start' || picks.has(pid);
-				// The game only lights links between chosen nodes.
-				const state = parentOn && picks.has(child.id) ? 'chosen' : null;
+				// The game only lights links between chosen nodes; links among orphans show red.
+				const state = parentOn && picks.has(child.id) ? (orphaned.has(child.id) ? 'orphan' : 'chosen') : null;
 				// The screenshot leaves out links drawn only once the parent is chosen.
 				if (!state && !(child.hiddenLink && parentOn)) return [];
 				const [ox, oy] = parent.connector ?? [0, 0];
@@ -253,6 +259,9 @@
 			<button type="button" aria-pressed={fit === 'width'} onclick={() => (fit = 'width')}>Fit width</button>
 			<button type="button" aria-pressed={fit === 'height'} onclick={() => (fit = 'height')}>Fit height</button>
 		</div>
+		{#if orphaned.size}
+			<span class="warn">{orphaned.size} unlinked</span>
+		{/if}
 		<button type="button" class="clear" disabled={!spent} onclick={() => setPicks(new Map())}>Clear</button>
 	</div>
 
@@ -283,6 +292,8 @@
 									<line class={part} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
 								{/each}
 							</g>
+						{:else if l.state === 'orphan'}
+							<line class="orphan" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
 						{:else}
 							<!-- As the screenshot draws links: black with faint edges. -->
 							<line class="locked-edge" x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
@@ -303,6 +314,7 @@
 							{
 								start: n.type === 'start',
 								doomed: cascade.has(n.id),
+								orphan: orphaned.has(n.id),
 								match: matches?.has(n.id),
 								faded: matches && !matches.has(n.id)
 							}
@@ -376,7 +388,7 @@
 				{#if text}<p class="description">{text.description}</p>{/if}
 				<p class={['status', status.kind]}>{statusText(status, shown)}</p>
 				{#if hovered === shown.id && cascade.size}
-					<p class="warn">Also removes {[...cascade].map(nameOf).join(', ')}.</p>
+					<p class="warn">Removing it leaves {[...cascade].map(nameOf).join(', ')} unlinked.</p>
 				{/if}
 				{#if shown.choices && picks.has(shown.id)}
 					{@const free = freeChoices(tree, picks, shown.id)}
@@ -392,7 +404,10 @@
 					</div>
 				{/if}
 			{:else}
-				<p class="muted">Hover a talent to read it. Click to choose it, or click a chosen one to remove it.</p>
+				<p class="muted">
+					Hover a talent to read it. Click to choose it, or click a chosen one to remove it. Talents below a removed one
+					stay chosen and show red until linked up again.
+				</p>
 			{/if}
 		</aside>
 	</div>
@@ -522,6 +537,10 @@
 		stroke-width: 4;
 	}
 	
+	line.orphan {
+		stroke: rgb(200 50 50);
+		stroke-width: 5;
+	}
 	line.locked-edge {
 		stroke: rgb(70 70 72);
 		stroke-width: 9;
@@ -611,6 +630,10 @@
 		outline-offset: 2px;
 		border-radius: 50%;
 	}
+	.node.orphan .icon,
+	.node.orphan:hover .icon {
+		filter: brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(3);
+	}
 	.node.doomed .icon {
 		filter: brightness(1.4) sepia(1) hue-rotate(-40deg) saturate(3);
 	}
@@ -633,11 +656,14 @@
 		stroke: var(--chosen);
 		stroke-width: 1.6;
 	}
-	.ring.doomed .band {
+	.ring:is(.doomed, .orphan) .band {
 		stroke: rgb(200 50 50);
 	}
-	.ring.doomed .core {
+	.ring:is(.doomed, .orphan) .core {
 		stroke: rgb(255 190 180);
+	}
+	.ring.doomed {
+		opacity: 0.7;
 	}
 	.ring.match .band {
 		stroke: rgb(210 150 40);

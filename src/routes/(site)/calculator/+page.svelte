@@ -14,6 +14,7 @@
 		encodeState,
 		type StaggerLevel
 	} from '#lib/calculator-state.js';
+	import BuildProfiles from '#lib/components/calculator/build-profiles.svelte';
 	import BreakpointTable from '#lib/components/calculator/breakpoint-table.svelte';
 	import BuffControls from '#lib/components/calculator/buff-controls.svelte';
 	import HitChain from '#lib/components/calculator/hit-chain.svelte';
@@ -83,6 +84,11 @@
 
 <main class="calculator">
 	<aside class="build">
+		<section>
+			<h2>Profiles</h2>
+			<BuildProfiles bind:calc />
+		</section>
+
 		<section>
 			<h2>Class</h2>
 			<select aria-label="Class" value={calc.archetype} onchange={(e) => setArchetype(e.currentTarget.value)}>

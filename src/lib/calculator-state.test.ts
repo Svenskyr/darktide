@@ -34,13 +34,13 @@ test('unknown ids are dropped and numbers clamped', () => {
 	const s = sanitizeState({
 		archetype: 'veteran',
 		weapon: 'combatsword_p1_m1',
-		// Unknown and unconnected nodes are dropped; the rest load out of order.
+		// Unknown nodes are dropped; the rest load in the order given, linked or not.
 		tree: ['f607f1a6', 'nope', 3, 'ffffffff', 'ba8679cd'],
 		stats: { combatsword_p1_m1_dps_stat: 500 },
 		perks: [{ id: 'weapon_trait_ranged_increase_damage', tier: 4 }, { id: 'weapon_trait_increase_damage', tier: 9 }],
 		target: { brittleness: 40 }
 	});
-	expect(s.tree).toEqual(['ba8679cd', 'f607f1a6']);
+	expect(s.tree).toEqual(['f607f1a6', 'ba8679cd']);
 	expect(s.stats.combatsword_p1_m1_dps_stat).toBe(80);
 	// A ranged perk on a melee weapon is dropped.
 	expect(s.perks).toEqual([{ id: 'weapon_trait_increase_damage', tier: 4 }]);

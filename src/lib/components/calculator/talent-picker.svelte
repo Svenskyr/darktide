@@ -2,7 +2,7 @@
 	import { archetypeName } from '#lib/archetypes.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Dialog from '#lib/components/ui/dialog/index.js';
-	import { pointsSpent, sanitizePicks, talentTree, type Tree } from '#lib/talent-tree.js';
+	import { orphans, pointsSpent, sanitizePicks, talentTree, type Tree } from '#lib/talent-tree.js';
 	import TalentTree from './talent-tree.svelte';
 
 	let {
@@ -18,6 +18,7 @@
 
 	const tree = $derived(talentTree(archetype)) as Tree;
 	const picks = $derived(sanitizePicks(tree, entries));
+	const unlinked = $derived(orphans(tree, picks).size);
 
 	// The build's headline picks, as the in-game summary lists them.
 	const ROLES: { label: string; types: string[] }[] = [
@@ -52,6 +53,7 @@
 	<div class="actions">
 		<Button variant="outline" size="sm" onclick={() => (open = true)}>Talent tree</Button>
 		<span class="muted">{pointsSpent(picks)} / {tree.points} points</span>
+		{#if unlinked}<span class="warn">{unlinked} unlinked</span>{/if}
 	</div>
 </div>
 
@@ -91,6 +93,10 @@
 	}
 	.muted {
 		color: var(--muted-foreground);
+		font-size: 0.8125rem;
+	}
+	.warn {
+		color: oklch(0.65 0.2 25);
 		font-size: 0.8125rem;
 	}
 	:global(.ui-dialog-content.talent-tree-dialog) {
