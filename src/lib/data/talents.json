@@ -1,0 +1,7122 @@
+{
+	"source": "Added Version 1.14.0 (Scripts) 12-07-26",
+	"statTypes": {
+		"attack_speed": "additive_multiplier",
+		"backstab_damage": "additive_multiplier",
+		"chain_lightning_damage": "additive_multiplier",
+		"close_range_melee_damage_modifier": "additive_multiplier",
+		"close_range_ranged_damage_modifier": "additive_multiplier",
+		"companion_damage_modifier": "additive_multiplier",
+		"companion_damage_vs_elites": "additive_multiplier",
+		"companion_damage_vs_ranged": "additive_multiplier",
+		"companion_damage_vs_special": "additive_multiplier",
+		"critical_strike_chance": "value",
+		"critical_strike_damage": "additive_multiplier",
+		"cryptic_chordclaw_damage": "additive_multiplier",
+		"damage": "additive_multiplier",
+		"damage_far": "additive_multiplier",
+		"damage_near": "additive_multiplier",
+		"damage_taken_modifier": "additive_multiplier",
+		"damage_taken_multiplier": "multiplicative_multiplier",
+		"damage_vs_burning": "additive_multiplier",
+		"damage_vs_chaos_plague_ogryn": "additive_multiplier",
+		"damage_vs_electrocuted": "additive_multiplier",
+		"damage_vs_elites": "additive_multiplier",
+		"damage_vs_healthy": "additive_multiplier",
+		"damage_vs_medium_staggered": "additive_multiplier",
+		"damage_vs_monsters": "additive_multiplier",
+		"damage_vs_nonthreat": "additive_multiplier",
+		"damage_vs_ogryn": "additive_multiplier",
+		"damage_vs_ogryn_and_monsters": "additive_multiplier",
+		"damage_vs_specials": "additive_multiplier",
+		"damage_vs_staggered": "additive_multiplier",
+		"damage_vs_suppressed": "additive_multiplier",
+		"disgustingly_resilient_damage": "additive_multiplier",
+		"finesse_modifier_bonus": "additive_multiplier",
+		"first_target_heavy_melee_damage_modifier": "additive_multiplier",
+		"first_target_melee_damage_modifier": "additive_multiplier",
+		"flanking_damage": "additive_multiplier",
+		"force_staff_secondary_damage": "additive_multiplier",
+		"force_staff_single_target_damage": "additive_multiplier",
+		"frag_damage": "additive_multiplier",
+		"holy_grenade_condemning_damage": "additive_multiplier",
+		"krak_damage": "additive_multiplier",
+		"melee_attack_speed": "additive_multiplier",
+		"melee_critical_strike_chance": "value",
+		"melee_damage": "additive_multiplier",
+		"melee_damage_bonus": "value",
+		"melee_damage_taken_modifier": "additive_multiplier",
+		"melee_finesse_modifier_bonus": "additive_multiplier",
+		"melee_heavy_damage": "additive_multiplier",
+		"melee_heavy_power_level_modifier": "additive_multiplier",
+		"melee_heavy_rending_multiplier": "additive_multiplier",
+		"melee_power_level_modifier": "additive_multiplier",
+		"melee_rending_multiplier": "additive_multiplier",
+		"melee_rending_vs_staggered_multiplier": "additive_multiplier",
+		"melee_weakspot_power_modifier": "additive_multiplier",
+		"power_level_modifier": "additive_multiplier",
+		"psyker_throwing_knives_damage_multiplier": "additive_multiplier",
+		"ranged_attack_speed": "additive_multiplier",
+		"ranged_critical_strike_chance": "value",
+		"ranged_critical_strike_rending_multiplier": "additive_multiplier",
+		"ranged_damage": "additive_multiplier",
+		"ranged_damage_far": "additive_multiplier",
+		"ranged_damage_vs_captains": "additive_multiplier",
+		"ranged_damage_vs_elites": "additive_multiplier",
+		"ranged_damage_vs_monsters": "additive_multiplier",
+		"ranged_damage_vs_ogryn": "additive_multiplier",
+		"ranged_finesse_modifier_bonus": "additive_multiplier",
+		"ranged_power_level_modifier": "additive_multiplier",
+		"ranged_rending_multiplier": "additive_multiplier",
+		"ranged_weakspot_damage": "additive_multiplier",
+		"rending_multiplier": "additive_multiplier",
+		"resistant_damage": "additive_multiplier",
+		"smite_attack_speed": "additive_multiplier",
+		"smite_damage": "additive_multiplier",
+		"smite_damage_multiplier": "multiplicative_multiplier",
+		"toxin_power": "additive_multiplier",
+		"warp_attacks_rending_multiplier": "additive_multiplier",
+		"warp_damage": "additive_multiplier",
+		"warp_damage_taken_multiplier": "multiplicative_multiplier",
+		"weakspot_damage": "additive_multiplier",
+		"weakspot_power_level_modifier": "additive_multiplier"
+	},
+	"statCategories": {
+		"attack_speed": "attackSpeed",
+		"backstab_damage": "damage",
+		"chain_lightning_damage": "damage",
+		"close_range_melee_damage_modifier": "damage",
+		"close_range_ranged_damage_modifier": "damage",
+		"companion_damage_modifier": "damage",
+		"companion_damage_vs_elites": "damage",
+		"companion_damage_vs_ranged": "damage",
+		"companion_damage_vs_special": "damage",
+		"critical_strike_chance": "damage",
+		"critical_strike_damage": "damage",
+		"cryptic_chordclaw_damage": "damage",
+		"damage": "damage",
+		"damage_far": "damage",
+		"damage_near": "damage",
+		"damage_taken_modifier": "enemyDamageTaken",
+		"damage_taken_multiplier": "enemyDamageTaken",
+		"damage_vs_burning": "damage",
+		"damage_vs_chaos_plague_ogryn": "damage",
+		"damage_vs_electrocuted": "damage",
+		"damage_vs_elites": "damage",
+		"damage_vs_healthy": "damage",
+		"damage_vs_medium_staggered": "damage",
+		"damage_vs_monsters": "damage",
+		"damage_vs_nonthreat": "damage",
+		"damage_vs_ogryn": "damage",
+		"damage_vs_ogryn_and_monsters": "damage",
+		"damage_vs_specials": "damage",
+		"damage_vs_staggered": "damage",
+		"damage_vs_suppressed": "damage",
+		"disgustingly_resilient_damage": "damage",
+		"finesse_modifier_bonus": "damage",
+		"first_target_heavy_melee_damage_modifier": "damage",
+		"first_target_melee_damage_modifier": "damage",
+		"flanking_damage": "damage",
+		"force_staff_secondary_damage": "damage",
+		"force_staff_single_target_damage": "damage",
+		"frag_damage": "damage",
+		"holy_grenade_condemning_damage": "damage",
+		"krak_damage": "damage",
+		"melee_attack_speed": "attackSpeed",
+		"melee_critical_strike_chance": "damage",
+		"melee_damage": "damage",
+		"melee_damage_bonus": "damage",
+		"melee_damage_taken_modifier": "enemyDamageTaken",
+		"melee_finesse_modifier_bonus": "damage",
+		"melee_heavy_damage": "damage",
+		"melee_heavy_power_level_modifier": "damage",
+		"melee_heavy_rending_multiplier": "damage",
+		"melee_power_level_modifier": "damage",
+		"melee_rending_multiplier": "damage",
+		"melee_rending_vs_staggered_multiplier": "damage",
+		"melee_weakspot_power_modifier": "damage",
+		"power_level_modifier": "damage",
+		"psyker_throwing_knives_damage_multiplier": "damage",
+		"ranged_attack_speed": "attackSpeed",
+		"ranged_critical_strike_chance": "damage",
+		"ranged_critical_strike_rending_multiplier": "damage",
+		"ranged_damage": "damage",
+		"ranged_damage_far": "damage",
+		"ranged_damage_vs_captains": "damage",
+		"ranged_damage_vs_elites": "damage",
+		"ranged_damage_vs_monsters": "damage",
+		"ranged_damage_vs_ogryn": "damage",
+		"ranged_finesse_modifier_bonus": "damage",
+		"ranged_power_level_modifier": "damage",
+		"ranged_rending_multiplier": "damage",
+		"ranged_weakspot_damage": "damage",
+		"rending_multiplier": "damage",
+		"resistant_damage": "damage",
+		"smite_attack_speed": "attackSpeed",
+		"smite_damage": "damage",
+		"smite_damage_multiplier": "damage",
+		"toxin_power": "damage",
+		"warp_attacks_rending_multiplier": "damage",
+		"warp_damage": "damage",
+		"warp_damage_taken_multiplier": "enemyDamageTaken",
+		"weakspot_damage": "damage",
+		"weakspot_power_level_modifier": "damage"
+	},
+	"talents": {
+		"adamant_charge": {
+			"archetype": "adamant",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_charge_ability_name",
+			"descKey": "loc_ability_adamant_charge_blocking_desc",
+			"formatValues": {
+				"cooldown": "20",
+				"damage": "+25%",
+				"duration": "6",
+				"range": "3.75",
+				"stagger": "+50%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_post_charge_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.25
+					},
+					"maxStacks": 1,
+					"duration": 6
+				}
+			]
+		},
+		"adamant_companion_focus_elite": {
+			"archetype": "adamant",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_cyber_mastiff_elites",
+			"descKey": "loc_talent_adamant_cyber_mastiff_elites_desc",
+			"formatValues": {
+				"damage": "+25%"
+			},
+			"specialRules": [
+				"adamant_companion_elite_focus"
+			],
+			"buffs": [
+				{
+					"name": "adamant_companion_focus_elite",
+					"via": "passive",
+					"stats": {
+						"companion_damage_vs_elites": 0.25,
+						"companion_damage_vs_special": 0.25
+					}
+				}
+			]
+		},
+		"adamant_companion_focus_ranged": {
+			"archetype": "adamant",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_cyber_mastiff_ranged",
+			"descKey": "loc_talent_adamant_cyber_mastiff_ranged_desc",
+			"formatValues": {
+				"damage": "+50%"
+			},
+			"specialRules": [
+				"adamant_companion_ranged_focus"
+			],
+			"buffs": [
+				{
+					"name": "adamant_companion_focus_ranged",
+					"via": "passive",
+					"stats": {
+						"companion_damage_vs_ranged": 0.5
+					}
+				}
+			]
+		},
+		"adamant_crit_chance_on_kill": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_crit_chance_on_kill",
+			"descKey": "loc_talent_adamant_crit_chance_on_kill_desc",
+			"formatValues": {
+				"crit_chance": "2%",
+				"duration": "10",
+				"max_stacks": "8"
+			},
+			"buffs": [
+				{
+					"name": "adamant_crit_chance_on_kill_effect",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.02
+					},
+					"maxStacks": 8,
+					"duration": 10
+				}
+			]
+		},
+		"adamant_crits_rend": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_crits_rend",
+			"descKey": "loc_talent_adamant_crits_rend_alt_desc",
+			"formatValues": {
+				"rending": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_crits_rend",
+					"via": "passive",
+					"stats": {
+						"ranged_critical_strike_rending_multiplier": 0.2
+					}
+				}
+			]
+		},
+		"adamant_damage_after_reloading": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_damage_after_reloading",
+			"descKey": "loc_talent_adamant_damage_after_reloading_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_damage_after_reloading",
+					"via": "passive",
+					"procStats": {
+						"ranged_damage": 0.15
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_reload"
+					]
+				}
+			]
+		},
+		"adamant_damage_vs_staggered_aura": {
+			"archetype": "adamant",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_damage_vs_staggered_aura",
+			"descKey": "loc_talent_adamant_damage_vs_staggered_aura_alt_desc",
+			"formatValues": {
+				"damage_vs_stagger": "+10%"
+			},
+			"specialRules": [
+				"adamant_no_companion_coherency"
+			],
+			"buffs": [
+				{
+					"name": "adamant_damage_vs_staggered_aura",
+					"via": "coherency",
+					"stats": {
+						"damage_vs_staggered": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"adamant_damage_vs_suppressed": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_damage_vs_suppressed",
+			"descKey": "loc_talent_adamant_damage_vs_suppressed_desc",
+			"formatValues": {
+				"damage_vs_suppressed": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_damage_vs_suppressed",
+					"via": "passive",
+					"stats": {
+						"damage_vs_suppressed": 0.25
+					}
+				}
+			]
+		},
+		"adamant_disable_companion": {
+			"archetype": "adamant",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_disable_companion",
+			"descKey": "loc_talent_adamant_disable_companion_replenish_split_desc",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"charges": "+1",
+				"damage": "+20%",
+				"grenade_blitz_name": {
+					"loc": "loc_talent_ability_adamant_grenade_improved"
+				},
+				"grenade_time": "45",
+				"shock_mine_name": {
+					"loc": "loc_talent_ability_shock_mine"
+				},
+				"tdr": "+15%",
+				"time": "60",
+				"time_shock_mine": "90"
+			},
+			"specialRules": [
+				"disable_companion"
+			],
+			"buffs": [
+				{
+					"name": "adamant_disable_companion_buff",
+					"via": "passive",
+					"stats": {
+						"attack_speed": 0.1,
+						"damage": 0.2
+					}
+				}
+			]
+		},
+		"adamant_dodge_grants_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_dodge_grants_damage",
+			"descKey": "loc_talent_adamant_dodge_grants_damage_desc",
+			"formatValues": {
+				"damage": "15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_dodge_grants_damage",
+					"via": "passive",
+					"procStats": {
+						"damage": 0.15
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_successful_dodge"
+					]
+				}
+			]
+		},
+		"adamant_dog_applies_brittleness": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_dog_applies_brittleness",
+			"descKey": "loc_talent_adamant_dog_applies_brittleness_desc",
+			"formatValues": {
+				"stacks": "6"
+			},
+			"buffs": [
+				{
+					"name": "rending_debuff",
+					"via": "adamant_dog_applies_brittleness",
+					"stats": {
+						"rending_multiplier": 0.025
+					},
+					"maxStacks": 16,
+					"duration": 5
+				}
+			]
+		},
+		"adamant_dog_damage_after_ability": {
+			"archetype": "adamant",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_dog_damage_after_ability",
+			"descKey": "loc_talent_adamant_dog_damage_after_ability_desc",
+			"formatValues": {
+				"companion_damage": "+50%",
+				"duration": "12"
+			},
+			"buffs": [
+				{
+					"name": "adamant_dog_damage_after_ability",
+					"via": "passive",
+					"procStats": {
+						"companion_damage_modifier": 0.5
+					},
+					"duration": 12,
+					"procEvents": [
+						"on_combat_ability"
+					]
+				}
+			]
+		},
+		"adamant_elite_special_kills_offensive_boost": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_elite_special_kills_offensive_boost",
+			"descKey": "loc_talent_adamant_elite_special_kills_offensive_boost_alt_desc",
+			"formatValues": {
+				"damage": "+10%",
+				"duration": "4",
+				"movement_speed": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_elite_special_kills_offensive_boost",
+					"via": "passive",
+					"procStats": {
+						"damage": 0.1
+					},
+					"duration": 4,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_execution_order": {
+			"archetype": "adamant",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_exterminator",
+			"descKey": "loc_talent_execution_order_description",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"damage": "+10%",
+				"dog_damage": "+150%",
+				"time": "8",
+				"toughness": "15%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_execution_order_buff",
+					"via": "adamant_execution_order",
+					"stats": {
+						"attack_speed": 0.1,
+						"damage": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8
+				},
+				{
+					"name": "adamant_execution_order_companion_buff",
+					"via": "adamant_execution_order",
+					"stats": {
+						"companion_damage_modifier": 1.5
+					},
+					"maxStacks": 1,
+					"duration": 8
+				},
+				{
+					"name": "adamant_execution_order_monster_debuff",
+					"via": "adamant_execution_order",
+					"stats": {
+						"melee_damage": -0.25
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"adamant_execution_order_crit": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_exterminator_toughness",
+			"descKey": "loc_talent_execution_order_crit_description",
+			"formatValues": {
+				"crit_chance": "+10%",
+				"crit_damage": "+25%",
+				"time": "8"
+			},
+			"specialRules": [
+				"adamant_execution_order_crit"
+			],
+			"buffs": [
+				{
+					"name": "adamant_execution_order_crit",
+					"via": "talent",
+					"stats": {
+						"critical_strike_chance": 0.1,
+						"critical_strike_damage": 0.25
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"adamant_execution_order_permastack": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_execution_order_perma_buff",
+			"descKey": "loc_talent_execution_order_perma_buff_new_description",
+			"formatValues": {
+				"damage": "+1%",
+				"damage_red": "+1%",
+				"max_stacks": "30"
+			},
+			"specialRules": [
+				"adamant_execution_order_permastack"
+			],
+			"buffs": [
+				{
+					"name": "adamant_execution_order_permastack",
+					"via": "talent",
+					"stats": {
+						"damage_vs_monsters": 0.01
+					},
+					"maxStacks": 30
+				}
+			]
+		},
+		"adamant_execution_order_rending": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_exterminator_stack_during_activation",
+			"descKey": "loc_talent_execution_order_command_applies_brittleness_description",
+			"formatValues": {
+				"rending": "+10%",
+				"time": "8"
+			},
+			"specialRules": [
+				"adamant_execution_order_rending"
+			],
+			"buffs": [
+				{
+					"name": "adamant_execution_order_rending",
+					"via": "talent",
+					"stats": {
+						"rending_multiplier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"adamant_first_melee_hit_increased_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_first_melee_hit_increased_damage",
+			"descKey": "loc_talent_adamant_first_melee_hit_increased_damage_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"impact": "+30%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_first_melee_hit_increased_damage",
+					"via": "passive",
+					"conditionalStats": {
+						"melee_damage": 0.15
+					},
+					"procEvents": [
+						"on_hit",
+						"on_sweep_finish",
+						"on_sweep_start"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_forceful": {
+			"archetype": "adamant",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_forceful",
+			"descKey": "loc_talent_adamant_forceful_base_alt_desc",
+			"formatValues": {
+				"dr": "+2.5%",
+				"duration": "5",
+				"forceful_name": {
+					"loc": "loc_talent_adamant_forceful"
+				},
+				"impact": "+5%",
+				"stacks": "10"
+			},
+			"buffs": [
+				{
+					"name": "adamant_forceful_stacks",
+					"via": "adamant_forceful",
+					"conditionalStats": {
+						"ranged_attack_speed": 0.025
+					},
+					"maxStacks": 10,
+					"duration": 5,
+					"procEvents": [
+						"on_combat_ability",
+						"on_player_hit_received"
+					],
+					"conditional": true
+				},
+				{
+					"name": "adamant_forceful_offensive",
+					"via": "adamant_forceful_stacks",
+					"stats": {
+						"attack_speed": 0.1
+					}
+				}
+			]
+		},
+		"adamant_forceful_ability_damage": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_forceful_refresh_on_ability",
+			"descKey": "loc_talent_adamant_forceful_ability_damage",
+			"formatValues": {
+				"duration": "12",
+				"strength": "+2.5%"
+			},
+			"specialRules": [
+				"adamant_forceful_ability_strength"
+			],
+			"buffs": [
+				{
+					"name": "adamant_forceful_strength_stacks",
+					"via": "related_talents",
+					"stats": {
+						"power_level_modifier": 0.025
+					},
+					"maxStacks": 10,
+					"duration": 12
+				}
+			]
+		},
+		"adamant_forceful_offensive": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_forceful_ranged",
+			"descKey": "loc_talent_adamant_forceful_melee_alt_desc",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"cleave": "+50%",
+				"duration": "3"
+			},
+			"specialRules": [
+				"adamant_forceful_offensive"
+			],
+			"buffs": [
+				{
+					"name": "adamant_forceful_offensive",
+					"via": "talent",
+					"stats": {
+						"attack_speed": 0.1
+					}
+				},
+				{
+					"name": "adamant_forceful_offensive_duration",
+					"via": "related_talents",
+					"stats": {
+						"attack_speed": 0.1
+					},
+					"duration": 3
+				}
+			]
+		},
+		"adamant_forceful_stagger_on_low_high": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_forceful_melee",
+			"descKey": "loc_talent_adamant_forceful_stagger_on_low_high_desc",
+			"formatValues": {
+				"cooldown": "5",
+				"high_stacks": "10",
+				"low_stacks": "0"
+			},
+			"buffs": [
+				{
+					"name": "adamant_forceful_stacks",
+					"via": "adamant_forceful_stagger",
+					"conditionalStats": {
+						"ranged_attack_speed": 0.025
+					},
+					"maxStacks": 10,
+					"duration": 5,
+					"procEvents": [
+						"on_combat_ability",
+						"on_player_hit_received"
+					],
+					"conditional": true
+				},
+				{
+					"name": "adamant_forceful_offensive",
+					"via": "adamant_forceful_stacks",
+					"stats": {
+						"attack_speed": 0.1
+					}
+				}
+			]
+		},
+		"adamant_heavy_attacks_increase_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_heavy_attacks_increase_damage",
+			"descKey": "loc_talent_adamant_heavy_attacks_increase_damage_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_heavy_attacks_increase_damage",
+					"via": "passive",
+					"procStats": {
+						"damage": 0.15
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_sweep_finish"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_increased_damage_to_high_health": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_increased_damage_to_high_health",
+			"descKey": "loc_talent_adamant_increased_damage_to_high_health_desc",
+			"formatValues": {
+				"damage": "15%",
+				"health": "75%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_increased_damage_to_high_health",
+					"via": "passive",
+					"stats": {
+						"damage_vs_healthy": 0.15
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"adamant_melee_attacks_on_staggered_rend": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_melee_attacks_on_staggered_rend",
+			"descKey": "loc_talent_adamant_melee_attacks_on_staggered_rend_alt_desc",
+			"formatValues": {
+				"rending": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_melee_attacks_on_staggered_rend",
+					"via": "passive",
+					"stats": {
+						"melee_rending_vs_staggered_multiplier": 0.15
+					}
+				}
+			]
+		},
+		"adamant_monster_hunter": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_monster_hunter",
+			"descKey": "loc_talent_adamant_monster_hunter_desc",
+			"formatValues": {
+				"damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_monster_hunter",
+					"via": "passive",
+					"stats": {
+						"damage_vs_ogryn_and_monsters": 0.2
+					}
+				}
+			]
+		},
+		"adamant_multiple_hits_attack_speed": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_multiple_hits_attack_speed",
+			"descKey": "loc_talent_adamant_multiple_hits_attack_speed_desc",
+			"formatValues": {
+				"duration": "3",
+				"hits": "3",
+				"melee_attack_speed": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_multiple_hits_attack_speed",
+					"via": "passive",
+					"procStats": {
+						"melee_attack_speed": 0.1
+					},
+					"duration": 3,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_perfect_block_damage_boost": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_perfect_block_damage_boost",
+			"descKey": "loc_talent_adamant_perfect_block_damage_boost_alt_desc",
+			"formatValues": {
+				"attack_speed": "+15%",
+				"block_cost": "15%",
+				"damage": "+15%",
+				"duration": "8"
+			},
+			"buffs": [
+				{
+					"name": "adamant_perfect_block_damage_boost_buff",
+					"via": "related_talents",
+					"stats": {
+						"attack_speed": 0.15,
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"adamant_pinning_dog_bonus_moving_towards": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_pinning_dog_bonus_moving_towards",
+			"descKey": "loc_talent_adamant_pinning_dog_bonus_moving_towards_description",
+			"formatValues": {
+				"damage": "+10%",
+				"movement_speed": "+10%",
+				"time": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_pinning_dog_bonus_moving_towards_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"adamant_pinning_dog_elite_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_pinning_dog_elite_damage",
+			"descKey": "loc_talent_adamant_pinning_dog_elite_damage_description",
+			"formatValues": {
+				"damage": "+15%",
+				"time": "8"
+			},
+			"buffs": [
+				{
+					"name": "adamant_pinning_dog_elite_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage_vs_elites": 0.15,
+						"damage_vs_specials": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"adamant_ranged_damage_on_melee_stagger": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_ranged_damage_on_melee_stagger",
+			"descKey": "loc_talent_adamant_ranged_damage_on_melee_stagger_desc",
+			"formatValues": {
+				"damage": "15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_ranged_damage_on_melee_stagger",
+					"via": "passive",
+					"procStats": {
+						"ranged_damage": 0.15
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_hit",
+						"on_push_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_stacking_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_stacking_damage",
+			"descKey": "loc_talent_adamant_stacking_damage_desc",
+			"formatValues": {
+				"damage": "+2%",
+				"duration": "5",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_stacking_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.02
+					},
+					"maxStacks": 5,
+					"duration": 5
+				}
+			]
+		},
+		"adamant_stacking_weakspot_strength": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_stacking_weakspot_strength",
+			"descKey": "loc_talent_adamant_stacking_weakspot_strength_duration_desc",
+			"formatValues": {
+				"duration": "10",
+				"max_stacks": "8",
+				"strength": "2%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_stacking_weakspot_strength_buff",
+					"via": "related_talents",
+					"stats": {
+						"weakspot_power_level_modifier": 0.02
+					},
+					"maxStacks": 8,
+					"duration": 10
+				}
+			]
+		},
+		"adamant_staggered_enemies_deal_less_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_staggered_enemies_deal_less_damage",
+			"descKey": "loc_talent_adamant_staggered_enemies_deal_less_damage_desc",
+			"formatValues": {
+				"damage": "-20%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_staggered_enemies_deal_less_damage_debuff",
+					"via": "adamant_staggered_enemies_deal_less_damage",
+					"stats": {
+						"damage": -0.2
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"adamant_staggering_enemies_take_more_damage": {
+			"archetype": "adamant",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_staggered_enemies_take_more_damage",
+			"descKey": "loc_talent_ogryn_big_bully_heavy_hits_new_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "adamant_staggering_enemies_take_more_damage",
+					"via": "adamant_staggering_increases_damage_taken",
+					"stats": {
+						"melee_damage_taken_modifier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"adamant_stance": {
+			"archetype": "adamant",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_stance_ability_name",
+			"descKey": "loc_talent_adamant_stance_ability_power_description",
+			"formatValues": {
+				"cooldown": "50",
+				"cooldown_percent": "5%",
+				"damage": "+20%",
+				"damage_taken": "+70%",
+				"duration": "10",
+				"movement_reduction": "100%",
+				"movement_speed": "+15%",
+				"strength": "+20%",
+				"talent_name": {
+					"loc": "loc_talent_adamant_stance_ability_name"
+				},
+				"toughness": "5%"
+			},
+			"buffs": [
+				{
+					"name": "adamant_hunt_stance",
+					"via": "talent",
+					"stats": {
+						"power_level_modifier": 0.2
+					},
+					"duration": 10,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_stance_dog_bloodlust": {
+			"archetype": "adamant",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_stance_bloodlust",
+			"descKey": "loc_talent_adamant_stance_bloodlust_desc",
+			"formatValues": {
+				"damage": "+75%",
+				"stance_name": {
+					"loc": "loc_talent_adamant_stance_ability_name"
+				}
+			},
+			"buffs": [
+				{
+					"name": "adamant_hunt_stance_dog_bloodlust",
+					"via": "passive",
+					"procStats": {
+						"companion_damage_modifier": 0.75
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_combat_ability"
+					]
+				}
+			]
+		},
+		"adamant_stance_elite_kills_stack_damage": {
+			"archetype": "adamant",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_stance_elite_kills_stack_damage",
+			"descKey": "loc_talent_adamant_stance_elite_kills_stack_damage_desc",
+			"formatValues": {
+				"damage": "+7.5%",
+				"duration": "12",
+				"stacks": "6",
+				"stance_name": {
+					"loc": "loc_talent_adamant_stance_ability_name"
+				}
+			},
+			"specialRules": [
+				"adamant_stance_elite_kills_stack_damage"
+			],
+			"buffs": [
+				{
+					"name": "adamant_hunt_stance_damage",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.075
+					},
+					"maxStacks": 6,
+					"duration": 12
+				}
+			]
+		},
+		"adamant_terminus_warrant": {
+			"archetype": "adamant",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_bullet_rain",
+			"descKey": "loc_talent_adamant_terminus_warrant_new_desc",
+			"formatValues": {
+				"max_stacks": "20",
+				"melee_duration": "12",
+				"melee_impact": "+25%",
+				"melee_strength": "+10%",
+				"ranged_cleave": "+50%",
+				"ranged_duration": "12",
+				"ranged_strength": "+10%",
+				"suppression": "+50%",
+				"tdr": "+20%",
+				"weakspot_stacks": "3"
+			},
+			"buffs": [
+				{
+					"name": "adamant_terminus_warrant_melee_stat_buff",
+					"via": "adamant_terminus_warrant",
+					"stats": {
+						"melee_power_level_modifier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 12,
+					"procEvents": [
+						"on_toughness_replenished",
+						"on_wield_ranged"
+					],
+					"conditional": true
+				},
+				{
+					"name": "adamant_terminus_warrant_ranged_attack_speed",
+					"via": "adamant_terminus_warrant",
+					"stats": {
+						"ranged_attack_speed": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 12
+				},
+				{
+					"name": "adamant_terminus_warrant_ranged_stat_buff",
+					"via": "adamant_terminus_warrant",
+					"stats": {
+						"ranged_power_level_modifier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 12,
+					"procEvents": [
+						"on_wield_melee"
+					],
+					"conditional": true
+				},
+				{
+					"name": "adamant_terminus_warrant_melee_stat_buff_improved",
+					"via": "adamant_terminus_warrant_melee",
+					"stats": {
+						"melee_attack_speed": 0.1,
+						"melee_power_level_modifier": 0.1,
+						"melee_rending_multiplier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 12,
+					"procEvents": [
+						"on_toughness_replenished",
+						"on_wield_ranged"
+					],
+					"conditional": true
+				},
+				{
+					"name": "adamant_terminus_warrant_ranged_stat_buff_improved",
+					"via": "adamant_terminus_warrant_ranged",
+					"stats": {
+						"finesse_modifier_bonus": 0.25,
+						"ranged_power_level_modifier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 12,
+					"procEvents": [
+						"on_wield_melee"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"adamant_terminus_warrant_improved_combined": {
+			"archetype": "adamant",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_adamant_bullet_rain_ability",
+			"descKey": "loc_talent_adamant_terminus_warrant_improved_combined_desc",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"crit_chance": "+10%",
+				"crit_damage": "+25%",
+				"duration": "12",
+				"melee_stacks": "20",
+				"ranged_stacks": "20",
+				"rending": "+15%",
+				"weakspot_damage": "+25%"
+			},
+			"specialRules": [
+				"adamant_terminus_warrant_upgrade_talent"
+			],
+			"buffs": [
+				{
+					"name": "adamant_terminus_warrant_upgrade_stat_buff",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.1,
+						"melee_attack_speed": 0.1,
+						"ranged_attack_speed": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 12
+				}
+			]
+		},
+		"base_melee_damage_node_buff_medium_1": {
+			"archetype": "zealot",
+			"node": "stat",
+			"maxPoints": 1,
+			"locKey": "loc_talent_melee_damage_boost_medium",
+			"descKey": "loc_talent_melee_damage_boost_medium_desc",
+			"formatValues": {
+				"melee_damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "player_melee_damage_node_buff_medium_1",
+					"via": "passive",
+					"stats": {
+						"melee_damage": 0.1
+					},
+					"tiers": [
+						{
+							"stats": {
+								"melee_damage": 0.1
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.2
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.3
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.4
+							}
+						}
+					]
+				}
+			]
+		},
+		"base_ranged_damage_node_buff_medium_1": {
+			"archetype": "adamant",
+			"node": "stat",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ranged_damage_medium",
+			"descKey": "loc_talent_ranged_damage_medium_desc",
+			"formatValues": {
+				"ranged_damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "player_ranged_damage_node_buff_medium_1",
+					"via": "passive",
+					"stats": {
+						"ranged_damage": 0.1
+					},
+					"tiers": [
+						{
+							"stats": {
+								"ranged_damage": 0.1
+							}
+						},
+						{
+							"stats": {
+								"ranged_damage": 0.2
+							}
+						},
+						{
+							"stats": {
+								"ranged_damage": 0.3
+							}
+						},
+						{
+							"stats": {
+								"ranged_damage": 0.4
+							}
+						}
+					]
+				}
+			]
+		},
+		"base_crit_chance_node_buff_low_1": {
+			"archetype": "broker",
+			"node": "stat",
+			"maxPoints": 1,
+			"locKey": "loc_talent_crit_chance_low",
+			"descKey": "loc_talent_crit_chance_low_desc",
+			"formatValues": {
+				"crit_chance": "+5%"
+			},
+			"buffs": [
+				{
+					"name": "player_crit_chance_node_buff_low_1",
+					"via": "passive",
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"tiers": [
+						{
+							"stats": {
+								"critical_strike_chance": 0.05
+							}
+						},
+						{
+							"stats": {
+								"critical_strike_chance": 0.1
+							}
+						},
+						{
+							"stats": {
+								"critical_strike_chance": 0.15
+							}
+						},
+						{
+							"stats": {
+								"critical_strike_chance": 0.2
+							}
+						}
+					]
+				}
+			]
+		},
+		"base_toxin_power_boost_1": {
+			"archetype": "broker",
+			"node": "stat",
+			"maxPoints": 1,
+			"locKey": "loc_talent_toxin_damage_boost",
+			"descKey": "loc_talent_toxin_damage_boost_desc",
+			"formatValues": {
+				"power": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "base_toxin_power_boost_1",
+					"via": "passive",
+					"stats": {
+						"toxin_power": 0.1
+					},
+					"tiers": [
+						{
+							"stats": {
+								"toxin_power": 0.1
+							}
+						},
+						{
+							"stats": {
+								"toxin_power": 0.2
+							}
+						},
+						{
+							"stats": {
+								"toxin_power": 0.3
+							}
+						},
+						{
+							"stats": {
+								"toxin_power": 0.4
+							}
+						}
+					]
+				}
+			]
+		},
+		"broker_ability_focus_improved": {
+			"archetype": "broker",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_ability_focus_improved",
+			"descKey": "loc_talent_broker_ability_focus_improved_desc",
+			"icon": "content/ui/textures/icons/talents/broker/broker_talent_ability_focus_improved",
+			"formatValues": {
+				"cooldown": "45",
+				"default_talent": {
+					"loc": "loc_talent_broker_ability_focus"
+				},
+				"duration": "10",
+				"duration_extend": "1",
+				"duration_max": "20",
+				"sprint_movement_speed": "+20%",
+				"talent_name": {
+					"loc": "loc_talent_broker_ability_focus_improved"
+				}
+			},
+			"specialRules": [
+				"broker_focus_improved"
+			],
+			"buffs": [
+				{
+					"name": "broker_focus_stance",
+					"via": "talent",
+					"conditionalStats": {
+						"ranged_rending_multiplier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_hit",
+						"on_kill",
+						"on_minion_death"
+					],
+					"conditional": true
+				},
+				{
+					"name": "broker_focus_stance_improved",
+					"via": "talent",
+					"conditionalStats": {
+						"ranged_rending_multiplier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_hit",
+						"on_kill",
+						"on_minion_death"
+					],
+					"conditional": true
+				},
+				{
+					"name": "broker_focus_sub_2_damage",
+					"via": "broker_focus_stance",
+					"stats": {
+						"ranged_damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 3
+				}
+			]
+		},
+		"broker_ability_focus_sub_2": {
+			"archetype": "broker",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_ability_focus_sub_2",
+			"descKey": "loc_talent_broker_ability_focus_sub_2_desc",
+			"formatValues": {
+				"damage": "+3%",
+				"focus": {
+					"loc": "loc_talent_broker_ability_focus_improved"
+				},
+				"rending": "+15%",
+				"stacks": "5"
+			},
+			"specialRules": [
+				"broker_focus_rending"
+			],
+			"buffs": [
+				{
+					"name": "broker_focus_sub_2_damage",
+					"via": "description",
+					"stats": {
+						"ranged_damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 3
+				},
+				{
+					"name": "broker_focus_stance",
+					"via": "description",
+					"conditionalStats": {
+						"ranged_rending_multiplier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_hit",
+						"on_kill",
+						"on_minion_death"
+					],
+					"conditional": true
+				},
+				{
+					"name": "broker_focus_stance_improved",
+					"via": "special_rule:broker_focus_rending",
+					"conditionalStats": {
+						"ranged_rending_multiplier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_hit",
+						"on_kill",
+						"on_minion_death"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"broker_ability_punk_rage": {
+			"archetype": "broker",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_ability_punk_rage",
+			"descKey": "loc_talent_broker_ability_punk_rage_desc_3",
+			"icon": "content/ui/textures/icons/talents/broker/broker_talent_ability_punk_rage",
+			"formatValues": {
+				"attack_speed": "+20%",
+				"cooldown": "30",
+				"damage_taken": "+25%",
+				"duration": "10",
+				"exhaust_damage_taken": "+25%",
+				"exhaust_duration": "7",
+				"exhaust_stamina_regeneration": "-75%",
+				"power": "+35%",
+				"rage_duration_extend": "0.3",
+				"rage_duration_max": "20",
+				"talent_name": {
+					"loc": "loc_talent_broker_ability_punk_rage"
+				}
+			},
+			"buffs": [
+				{
+					"name": "broker_punk_rage_stance",
+					"via": "talent",
+					"stats": {
+						"melee_attack_speed": 0.2,
+						"melee_power_level_modifier": 0.35
+					},
+					"conditionalStats": {
+						"melee_heavy_rending_multiplier": 0.25
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				},
+				{
+					"name": "broker_punk_rage_exhaustion",
+					"via": "broker_punk_rage_stance",
+					"stats": {
+						"damage_taken_multiplier": 1.25
+					},
+					"duration": 7
+				},
+				{
+					"name": "broker_punk_rage_improved_shout_debuff",
+					"via": "broker_punk_rage_stance",
+					"stats": {
+						"melee_attack_speed": -0.5
+					},
+					"maxStacks": 1,
+					"duration": 5
+				},
+				{
+					"name": "broker_punk_rage_ramping_melee_power",
+					"via": "broker_punk_rage_stance",
+					"stats": {
+						"melee_power_level_modifier": 0.025
+					},
+					"maxStacks": 10
+				}
+			]
+		},
+		"broker_ability_punk_rage_sub_1": {
+			"archetype": "broker",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_ability_punk_rage_sub_1",
+			"descKey": "loc_talent_broker_ability_punk_rage_sub_1_desc_02",
+			"formatValues": {
+				"ability_progress": "50%",
+				"punk_rage": {
+					"loc": "loc_talent_broker_ability_punk_rage"
+				},
+				"rending": "+25%"
+			},
+			"specialRules": [
+				"broker_rage_rending"
+			],
+			"buffs": [
+				{
+					"name": "broker_punk_rage_stance",
+					"via": "description",
+					"conditionalStats": {
+						"melee_heavy_rending_multiplier": 0.25
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"broker_ability_punk_rage_sub_2": {
+			"archetype": "broker",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_ability_punk_rage_sub_2",
+			"descKey": "loc_talent_broker_ability_punk_rage_sub_2_desc",
+			"formatValues": {
+				"cleave": "+50%",
+				"max_stacks": "10",
+				"melee_power": "+2.5%",
+				"punk_rage": {
+					"loc": "loc_talent_broker_ability_punk_rage"
+				}
+			},
+			"specialRules": [
+				"broker_rage_cleave"
+			],
+			"buffs": [
+				{
+					"name": "broker_punk_rage_ramping_melee_power",
+					"via": "description",
+					"stats": {
+						"melee_power_level_modifier": 0.025
+					},
+					"maxStacks": 10
+				}
+			]
+		},
+		"broker_coherency_anarchist": {
+			"archetype": "broker",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_aura_anarchist",
+			"descKey": "loc_talent_broker_aura_anarchist_desc",
+			"icon": "content/ui/textures/icons/talents/broker/broker_talent_temp_icon_psycho",
+			"formatValues": {
+				"critical_chance": "+5%"
+			},
+			"buffs": [
+				{
+					"name": "broker_coherency_critical_chance",
+					"via": "coherency",
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"broker_coherency_melee_damage": {
+			"archetype": "broker",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_aura_ruffian",
+			"descKey": "loc_talent_broker_aura_ruffian_desc",
+			"icon": "content/ui/textures/icons/talents/broker/broker_talent_temp_icon_ruffian",
+			"formatValues": {
+				"melee_damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "broker_coherency_melee_damage",
+					"via": "coherency",
+					"stats": {
+						"melee_damage": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"broker_keystone_adrenaline_junkie": {
+			"archetype": "broker",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_keystone_adrenaline_junkie",
+			"descKey": "loc_talent_broker_keystone_adrenaline_junkie_desc",
+			"formatValues": {
+				"adrenaline": {
+					"loc": "loc_term_glossary_adrenaline"
+				},
+				"attack_speed": "+10%",
+				"duration": "2",
+				"frenzy": {
+					"loc": "loc_term_glossary_adrenaline_frenzy"
+				},
+				"frenzy_duration": "10",
+				"max_stacks": "30",
+				"melee_damage": "+25%",
+				"on_crit": "+1"
+			},
+			"buffs": [
+				{
+					"name": "broker_keystone_adrenaline_junkie_stack",
+					"via": "broker_keystone_adrenaline_junkie",
+					"stats": {
+						"critical_strike_chance": 0.1
+					},
+					"scaledStats": [
+						"critical_strike_chance"
+					],
+					"maxStacks": 30,
+					"duration": 2
+				},
+				{
+					"name": "broker_keystone_adrenaline_junkie_proc",
+					"via": "broker_keystone_adrenaline_junkie_stack",
+					"stats": {
+						"melee_attack_speed": 0.1,
+						"melee_damage": 0.25
+					},
+					"conditionalStats": {
+						"critical_strike_chance": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 10
+				}
+			]
+		},
+		"broker_keystone_chemical_dependency": {
+			"archetype": "broker",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_keystone_chemical_dependency",
+			"descKey": "loc_talent_broker_keystone_chemical_dependency_desc",
+			"formatValues": {
+				"cooldown_reduction": "+10%",
+				"dependency": {
+					"loc": "loc_term_glossary_chemical_dependency"
+				},
+				"duration": "90",
+				"max_stacks": "3"
+			},
+			"buffs": [
+				{
+					"name": "broker_keystone_chemical_dependency_stack",
+					"via": "broker_keystone_chemical_dependency",
+					"conditionalStats": {
+						"critical_strike_chance": 0.05
+					},
+					"scaledStats": [
+						"critical_strike_chance"
+					],
+					"maxStacks": 3,
+					"duration": 90
+				}
+			]
+		},
+		"broker_keystone_chemical_dependency_sub_1": {
+			"archetype": "broker",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_keystone_chemical_dependency_sub_1",
+			"descKey": "loc_talent_broker_keystone_chemical_dependency_sub_1_desc",
+			"formatValues": {
+				"critical_chance": "+5%",
+				"dependency": {
+					"loc": "loc_term_glossary_chemical_dependency"
+				}
+			},
+			"specialRules": [
+				"broker_keystone_chemical_dependency_sub_1_crit_chance"
+			],
+			"buffs": [
+				{
+					"name": "broker_keystone_chemical_dependency_stack",
+					"via": "description",
+					"conditionalStats": {
+						"critical_strike_chance": 0.05
+					},
+					"maxStacks": 3,
+					"duration": 90
+				}
+			]
+		},
+		"broker_keystone_vultures_mark_on_kill": {
+			"archetype": "broker",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_keystone_vultures_mark_on_kill",
+			"descKey": "loc_talent_broker_keystone_vultures_mark_on_kill_desc",
+			"formatValues": {
+				"crit_chance": "+5%",
+				"duration": "8",
+				"max_stacks": "3",
+				"movement_speed": "+5%",
+				"ranged_damage": "+5%",
+				"toughness": "15%"
+			},
+			"buffs": [
+				{
+					"name": "vultures_mark",
+					"via": "broker_keystone_vultures_mark_on_kill",
+					"stats": {
+						"ranged_critical_strike_chance": 0.05,
+						"ranged_damage": 0.05
+					},
+					"maxStacks": 3,
+					"duration": 8,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"broker_passive_close_range_damage_on_dodge": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_close_range_damage_on_dodge",
+			"descKey": "loc_talent_broker_passive_close_range_damage_on_dodge_desc",
+			"formatValues": {
+				"damage_near": "+15%",
+				"duration": "3"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_close_range_damage_on_dodge",
+					"via": "passive",
+					"procStats": {
+						"damage_near": 0.15
+					},
+					"duration": 3,
+					"procEvents": [
+						"on_successful_dodge"
+					]
+				}
+			]
+		},
+		"broker_passive_close_ranged_damage": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_close_ranged_damage",
+			"descKey": "loc_talent_broker_passive_close_ranged_damage_desc",
+			"formatValues": {
+				"damage_far": "+10%",
+				"damage_near": "+25%",
+				"range_far": "30",
+				"range_near": "12.5"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_close_ranged_damage",
+					"via": "passive",
+					"conditionalStats": {
+						"damage_far": 0.1,
+						"damage_near": 0.25
+					},
+					"conditional": true
+				}
+			]
+		},
+		"broker_passive_crit_grants_damage": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_crit_grants_damage",
+			"descKey": "loc_talent_broker_passive_crit_grants_damage_desc",
+			"formatValues": {
+				"critical_chance": "1%",
+				"max_melee_damage": "+15%",
+				"max_stacks": "30",
+				"melee_damage": "+0.5%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_crit_grants_damage",
+					"via": "passive",
+					"stats": {
+						"melee_damage": 1
+					}
+				}
+			]
+		},
+		"broker_passive_damage_after_toxined_enemies": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_damage_after_toxined_enemies",
+			"descKey": "loc_talent_broker_damage_after_toxined_enemies_desc",
+			"formatValues": {
+				"damage": "+5%",
+				"damage_max": "+15%",
+				"toxin": {
+					"loc": "loc_term_glossary_broker_toxin"
+				}
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_damage_after_toxined_enemies",
+					"via": "passive",
+					"conditionalStats": {
+						"damage": 0.05
+					},
+					"maxStacks": 1,
+					"conditional": true
+				}
+			]
+		},
+		"broker_passive_damage_on_reload": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_damage_on_reload",
+			"descKey": "loc_talent_broker_passive_damage_on_reload_desc",
+			"formatValues": {
+				"ammo_per_stack": "10%",
+				"damage": "+2%",
+				"damage_per_stack": "+2%",
+				"duration": "7"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_damage_on_reload_buff",
+					"via": "broker_passive_damage_on_reload",
+					"stats": {
+						"ranged_damage": 1
+					},
+					"maxStacks": 1,
+					"duration": 7,
+					"procEvents": [
+						"on_ammo_consumed"
+					]
+				}
+			]
+		},
+		"broker_passive_damage_vs_elites_monsters": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_damage_vs_elites_monsters",
+			"descKey": "loc_talent_broker_passive_damage_vs_elites_monsters_desc",
+			"formatValues": {
+				"multiplier": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_damage_vs_elites_monsters",
+					"via": "passive",
+					"stats": {
+						"damage_vs_elites": 0.15,
+						"damage_vs_monsters": 0.15
+					}
+				}
+			]
+		},
+		"broker_passive_damage_vs_heavy_staggered": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_damage_vs_heavy_staggered",
+			"descKey": "loc_talent_broker_passive_damage_vs_heavy_staggered_desc_02",
+			"formatValues": {
+				"power_heavy": "+15%",
+				"power_light": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_damage_vs_heavy_staggered",
+					"via": "passive",
+					"stats": {
+						"damage_vs_medium_staggered": 0.05,
+						"damage_vs_staggered": 0.1
+					}
+				}
+			]
+		},
+		"broker_passive_dr_damage_tradeoff_on_stamina": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_dr_damage_tradeoff_on_stamina",
+			"descKey": "loc_talent_broker_passive_dr_damage_tradeoff_on_stamina_desc",
+			"formatValues": {
+				"damage_increase": "20%",
+				"damage_reduction": "20%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_dr_damage_tradeoff_on_stamina",
+					"via": "passive",
+					"stats": {
+						"melee_damage": 1
+					},
+					"scaledStats": [
+						"melee_damage"
+					]
+				}
+			]
+		},
+		"broker_passive_first_target_damage": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_first_target_damage",
+			"descKey": "loc_talent_broker_passive_first_target_damage_desc",
+			"formatValues": {
+				"damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_first_target_damage",
+					"via": "passive",
+					"stats": {
+						"first_target_melee_damage_modifier": 0.15
+					}
+				}
+			]
+		},
+		"broker_passive_increased_weakspot_damage": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_increased_weakspot_damage",
+			"descKey": "loc_talent_broker_passive_increased_weakspot_damage_desc",
+			"formatValues": {
+				"weakspot_damage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_increased_weakspot_damage",
+					"via": "passive",
+					"stats": {
+						"weakspot_damage": 0.25
+					}
+				}
+			]
+		},
+		"broker_passive_melee_damage_carry_over": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_melee_damage_carry_over",
+			"descKey": "loc_talent_broker_passive_melee_damage_carry_over_desc",
+			"formatValues": {
+				"duration": "1",
+				"percentage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_melee_damage_carry_over",
+					"via": "passive",
+					"procStats": {
+						"melee_damage_bonus": 1
+					},
+					"duration": 1,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"broker_passive_ninja_grants_crit_chance": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_ninja_grants_crit_chance",
+			"descKey": "loc_talent_broker_passive_ninja_grants_crit_chance_desc",
+			"formatValues": {
+				"critical_strike_chance": "+20%",
+				"duration": "3"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_ninja_grants_crit_chance",
+					"via": "passive",
+					"procStats": {
+						"critical_strike_chance": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 3,
+					"procEvents": [
+						"on_perfect_block",
+						"on_successful_dodge"
+					]
+				}
+			]
+		},
+		"broker_passive_ramping_backstabs": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_ramping_backstabs",
+			"descKey": "loc_talent_broker_passive_ramping_backstabs_desc",
+			"formatValues": {
+				"power": "+10%",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "broker_ramping_backstabs_stat_buff",
+					"via": "broker_passive_ramping_backstabs",
+					"stats": {
+						"melee_power_level_modifier": 0.1
+					},
+					"maxStacks": 5
+				}
+			]
+		},
+		"broker_passive_reduced_damage_by_toxined": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_reduced_damage_by_toxined",
+			"descKey": "loc_talent_broker_passive_reduced_damage_by_toxined_desc",
+			"formatValues": {
+				"default": "-15%",
+				"monster": "-30%",
+				"toxin": {
+					"loc": "loc_term_glossary_broker_toxin"
+				}
+			},
+			"buffs": [
+				{
+					"name": "toxin_damage_debuff",
+					"via": "broker_passive_reduced_damage_by_toxined",
+					"stats": {
+						"damage": -0.15
+					},
+					"maxStacks": 1
+				},
+				{
+					"name": "toxin_damage_debuff_monster",
+					"via": "broker_passive_reduced_damage_by_toxined",
+					"stats": {
+						"damage": -0.3
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"broker_passive_stamina_grants_atk_speed": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_stamina_grants_atk_speed",
+			"descKey": "loc_talent_broker_passive_stamina_grants_atk_speed_desc",
+			"formatValues": {
+				"attack_speed_increase": "+2%"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_stamina_grants_atk_speed",
+					"via": "passive",
+					"conditionalStats": {
+						"melee_attack_speed": 0.02
+					},
+					"maxStacks": 1,
+					"conditional": true
+				}
+			]
+		},
+		"broker_passive_toxin_infected_enemies_take_increased_damage": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_broker_passive_toxin_infected_enemies_take_increased_damage",
+			"descKey": "loc_talent_broker_passive_toxin_infected_enemies_take_increased_damage_desc",
+			"formatValues": {
+				"damage_taken": "+10%",
+				"duration": "5",
+				"toxin": {
+					"loc": "loc_term_glossary_broker_toxin"
+				}
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_toxin_infected_enemies_take_increased_damage_debuff",
+					"via": "broker_passive_toxin_infected_enemies_take_increased_damage",
+					"stats": {
+						"damage_taken_modifier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"cryptic_afflicted_increased_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_afflicted_increased_damage",
+			"descKey": "loc_talent_cryptic_afflicted_increased_damage_desc",
+			"formatValues": {
+				"damage": "+10%",
+				"duration": "8"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_afflicted_increased_damage",
+					"via": "passive",
+					"procStats": {
+						"damage": 0.1
+					},
+					"duration": 8,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_aura_weapon_improved": {
+			"archetype": "cryptic",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_aura_weapon_improved",
+			"descKey": "loc_talent_cryptic_aura_weapon_improved_desc",
+			"formatValues": {
+				"cleave": "+15%",
+				"rending": "+7.5%",
+				"toughness": "+25"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_aura_weapon_improved",
+					"via": "coherency",
+					"stats": {
+						"rending_multiplier": 0.075
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"cryptic_better_heavies": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_better_heavies",
+			"descKey": "loc_talent_cryptic_better_heavies_desc",
+			"formatValues": {
+				"damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_better_heavies",
+					"via": "passive",
+					"stats": {
+						"melee_heavy_damage": 0.15
+					},
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_chordclaw": {
+			"archetype": "cryptic",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_chordclaw",
+			"descKey": "loc_talent_cryptic_chordclaw_desc",
+			"formatValues": {
+				"dr": "+75%",
+				"rending": "+50%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_chordclaw",
+					"via": "talent",
+					"stats": {
+						"melee_damage": 0.3,
+						"melee_rending_multiplier": 1
+					},
+					"scaledStats": [
+						"melee_rending_multiplier"
+					],
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_chordclaw_consecutive_bonus": {
+			"archetype": "cryptic",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_chordclaw_consecutive_bonus",
+			"descKey": "loc_talent_cryptic_chordclaw_consecutive_bonus_desc",
+			"formatValues": {
+				"damage": "20%",
+				"duration": "5",
+				"max_stacks": "3"
+			},
+			"specialRules": [
+				"cryptic_chordclaw_gives_chordclaw_damage_on_use"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_chordclaw_consecutive_bonus",
+					"via": "talent",
+					"stats": {
+						"cryptic_chordclaw_damage": 0.2
+					},
+					"maxStacks": 3,
+					"duration": 5
+				}
+			]
+		},
+		"cryptic_crit_chance_based_on_charge": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_crit_chance_based_on_charge",
+			"descKey": "loc_talent_cryptic_crit_chance_based_on_charge_zero_desc",
+			"formatValues": {
+				"crit_chance_high": "+10%",
+				"crit_chance_low": "+6%",
+				"low_charges": "0"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_crit_chance_based_on_charge",
+					"via": "passive",
+					"stats": {
+						"critical_strike_chance": 0.06
+					},
+					"conditionalStats": {
+						"critical_strike_chance": 0.04
+					},
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_damage_on_ability": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_damage_on_ability",
+			"descKey": "loc_talent_cryptic_damage_on_ability_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "10"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_damage_on_ability",
+					"via": "passive",
+					"procStats": {
+						"damage": 0.15
+					},
+					"duration": 10,
+					"procEvents": [
+						"on_combat_ability"
+					]
+				}
+			]
+		},
+		"cryptic_damage_vs_electrocuted_scaling_on_charge": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_damage_vs_electrocuted_based_on_charge",
+			"descKey": "loc_talent_cryptic_damage_vs_electrocuted_scaling_on_charge_desc",
+			"formatValues": {
+				"damage": "+10%",
+				"more_damage": "+5%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_damage_vs_electrocuted_scaling_on_charge",
+					"via": "passive",
+					"stats": {
+						"damage_vs_electrocuted": 1
+					},
+					"scaledStats": [
+						"damage_vs_electrocuted"
+					]
+				}
+			]
+		},
+		"cryptic_discharge_attack_speed_increase": {
+			"archetype": "cryptic",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_discharge_two_charge_bonus",
+			"descKey": "loc_talent_cryptic_discharge_attack_speed_bonus_desc",
+			"formatValues": {
+				"attack_speed": "+5%",
+				"attack_speed_per_charge": "+5%",
+				"charge": "2",
+				"duration": "15",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_discharge"
+				}
+			},
+			"specialRules": [
+				"cryptic_discharge_gives_attack_speed"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_discharge_attack_speed_increase",
+					"via": "talent",
+					"stats": {
+						"attack_speed": 0.05
+					},
+					"lerpedStats": {
+						"attack_speed": {
+							"max": 0.15,
+							"min": 0
+						}
+					},
+					"duration": 15
+				}
+			]
+		},
+		"cryptic_dissector": {
+			"archetype": "cryptic",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_dissector",
+			"descKey": "loc_talent_cryptic_dissector_desc",
+			"formatValues": {
+				"damage": "+2.5%",
+				"elite_special_stack": "2",
+				"icd": "1",
+				"max_stacks": "6",
+				"removed_stacks": "1",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_dissector"
+				},
+				"tdr": "+2.5%",
+				"toughness": "15%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_dissector_stack",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.025
+					},
+					"conditionalStats": {
+						"critical_strike_chance": 0.015,
+						"melee_attack_speed": 0.015
+					},
+					"maxStacks": 6,
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_dissector_crit_attack_speed": {
+			"archetype": "cryptic",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_dissector_finesse",
+			"descKey": "loc_talent_cryptic_dissector_crit_attack_speed_desc",
+			"formatValues": {
+				"attack_speed": "+1.5%",
+				"crit_chance": "+1.5%"
+			},
+			"specialRules": [
+				"cryptic_dissector_gives_crit_and_attack_speed"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_dissector_stack",
+					"via": "special_rule:cryptic_dissector_gives_crit_and_attack_speed",
+					"conditionalStats": {
+						"critical_strike_chance": 0.015,
+						"melee_attack_speed": 0.015
+					},
+					"maxStacks": 6,
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_electrocution_applies_brittleness": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_electrocution_applies_brittleness",
+			"descKey": "loc_talent_cryptic_electrocution_applies_brittleness_desc",
+			"formatValues": {
+				"stacks": "3"
+			},
+			"buffs": [
+				{
+					"name": "rending_debuff",
+					"via": "cryptic_electrocution_applies_brittleness",
+					"stats": {
+						"rending_multiplier": 0.025
+					},
+					"maxStacks": 16,
+					"duration": 5
+				}
+			]
+		},
+		"cryptic_elite_kills_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_elite_kills_damage",
+			"descKey": "loc_talent_cryptic_elite_kills_damage_desc",
+			"formatValues": {
+				"damage": "+5%",
+				"duration": "15",
+				"stacks": "4"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_elite_kills_damage_stack",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.05
+					},
+					"maxStacks": 4,
+					"duration": 15
+				}
+			]
+		},
+		"cryptic_flamethrower": {
+			"archetype": "cryptic",
+			"node": "tactical_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_servo_skull_flamethrower",
+			"descKey": "loc_talent_cryptic_servo_skull_flamethrower_new_desc",
+			"icon": "content/ui/textures/icons/talents/cryptic/cryptic_flamethrower",
+			"formatValues": {
+				"bonus_charge": "+2",
+				"flamer_talent": {
+					"loc": "loc_talent_cryptic_servo_skull_flamethrower"
+				},
+				"medicae_talent": {
+					"loc": "loc_talent_cryptic_servo_skull_inject_ally"
+				}
+			},
+			"specialRules": [
+				"cryptic_servo_skull_flamethrower",
+				"hack_to_allow_grenades"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_servo_skull_debuff",
+					"via": "cryptic_servo_skull_order",
+					"stats": {
+						"damage_taken_modifier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"cryptic_hybrid_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_hybrid_damage",
+			"descKey": "loc_talent_cryptic_hybrid_damage_desc",
+			"formatValues": {
+				"duration": "8",
+				"duration_two": "8",
+				"max_stacks": "5",
+				"melee_damage": "+3%",
+				"ranged_damage": "+3%",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_hybrid_melee_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 8
+				},
+				{
+					"name": "cryptic_hybrid_ranged_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"ranged_damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 8
+				}
+			]
+		},
+		"cryptic_melee_attacks_give_melee_attack_speed": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_melee_attacks_give_melee_attack_speed",
+			"descKey": "loc_talent_cryptic_melee_attacks_give_melee_attack_speed_desc",
+			"formatValues": {
+				"duration": "3",
+				"melee_attack_speed": "+2.5%",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_melee_attacks_give_melee_attack_speed_stack",
+					"via": "related_talents",
+					"stats": {
+						"melee_attack_speed": 0.025
+					},
+					"maxStacks": 5,
+					"duration": 3
+				}
+			]
+		},
+		"cryptic_next_hit_all_damage_on_dodge": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_next_hit_damage_on_dodge",
+			"descKey": "loc_talent_cryptic_next_attack_all_damage_on_dodge_desc",
+			"formatValues": {
+				"damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_next_hit_all_damage_on_dodge_effect",
+					"via": "related_talents",
+					"conditionalStats": {
+						"melee_damage": 0.15,
+						"ranged_damage": 0.15
+					},
+					"maxStacks": 1,
+					"procEvents": [
+						"on_shoot",
+						"on_sweep_finish"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_overload_keystone": {
+			"archetype": "cryptic",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_overload_keystone",
+			"descKey": "loc_talent_cryptic_overload_keystone_coherency_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "8",
+				"elite_stacks": "2",
+				"low_stack": "1",
+				"low_stacks": "1",
+				"max_stacks": "30",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_overload_keystone"
+				},
+				"tdr": "+15%",
+				"zero": "0"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_overload_keystone_allies_buff",
+					"via": "cryptic_overload_keystone",
+					"stats": {
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"cryptic_precision_stance_crit_cleave": {
+			"archetype": "cryptic",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_precision_stance_crit_cleave",
+			"descKey": "loc_talent_cryptic_precision_stance_crit_cleave_desc",
+			"formatValues": {
+				"cleave": "30%",
+				"crit_chance": "15%",
+				"duration": "4",
+				"increased_cleave": "60%",
+				"increased_crit_chance": "30%",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_precision_stance"
+				}
+			},
+			"buffs": [
+				{
+					"name": "cryptic_precision_stance_crit_cleave_base",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_critical_strike_chance": 0.15
+					},
+					"conditional": true
+				},
+				{
+					"name": "cryptic_precision_stance_crit_cleave_increased",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_critical_strike_chance": 0.15
+					},
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_precision_stance_damage_on_elite_kill": {
+			"archetype": "cryptic",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_precision_stance_damage_on_elite_kill",
+			"descKey": "loc_talent_cryptic_precision_stance_damage_on_elite_kill_desc",
+			"formatValues": {
+				"damage": "+5%",
+				"duration": "10",
+				"stacks": "5",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_precision_stance"
+				}
+			},
+			"specialRules": [
+				"cryptic_precision_stance_damage_on_elite_kill"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_precision_stance_damage_on_elite_kill_stack",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.05
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"cryptic_precision_stance_fire_rate_increased": {
+			"archetype": "cryptic",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_precision_stance_fire_rate_increased",
+			"descKey": "loc_talent_cryptic_precision_stance_fire_rate_increased_desc",
+			"formatValues": {
+				"duration": "4",
+				"fire_rate": "+15%",
+				"fire_rate_increased": "+30%",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_precision_stance"
+				}
+			},
+			"buffs": [
+				{
+					"name": "cryptic_precision_stance_fire_rate_increased_base",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_attack_speed": 0.15
+					},
+					"conditional": true
+				},
+				{
+					"name": "cryptic_precision_stance_fire_rate_increased_delayed",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_attack_speed": 0.15
+					},
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_ranged_vs_bfg": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_ranged_vs_bfg",
+			"descKey": "loc_talent_cryptic_ranged_vs_bfg_desc",
+			"formatValues": {
+				"damage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_ranged_vs_bfg",
+					"via": "passive",
+					"stats": {
+						"ranged_damage_vs_captains": 0.25,
+						"ranged_damage_vs_monsters": 0.25,
+						"ranged_damage_vs_ogryn": 0.25
+					}
+				}
+			]
+		},
+		"cryptic_redline": {
+			"archetype": "cryptic",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_power_generation",
+			"descKey": "loc_talent_cryptic_redline_charge_stacking_clarified_desc",
+			"formatValues": {
+				"capacitance": "+5%",
+				"capacitance_keyword": {
+					"loc": "loc_talent_cryptic_power_keyword"
+				},
+				"duration": "12",
+				"max_charges": "+1",
+				"max_stacks": "4",
+				"tdr": "+5%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_redline",
+					"via": "passive",
+					"conditionalStats": {
+						"rending_multiplier": 0.15
+					},
+					"procEvents": [
+						"on_combat_ability_charge_consumed",
+						"on_combat_ability_charge_replenished"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_redline_rending": {
+			"archetype": "cryptic",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_power_generation_capacitance_bonuses",
+			"descKey": "loc_talent_cryptic_redline_rending_clarified_desc",
+			"formatValues": {
+				"rending": "+15%",
+				"stacks": "3",
+				"talent_name": {
+					"loc": "loc_talent_cryptic_power_generation"
+				}
+			},
+			"specialRules": [
+				"cryptic_redline_gives_rending_while_above_stacks"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_redline",
+					"via": "special_rule:cryptic_redline_gives_rending_while_above_stacks",
+					"conditionalStats": {
+						"rending_multiplier": 0.15
+					},
+					"procEvents": [
+						"on_combat_ability_charge_consumed",
+						"on_combat_ability_charge_replenished"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_redline_strength": {
+			"archetype": "cryptic",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_power_generation_toughness",
+			"descKey": "loc_talent_cryptic_redline_strength_clarified_desc",
+			"formatValues": {
+				"duration": "10",
+				"strength": "5%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_redline_strength_stack",
+					"via": "related_talents",
+					"stats": {
+						"power_level_modifier": 0.05
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"cryptic_servo_skull_improved": {
+			"archetype": "cryptic",
+			"node": "tactical",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_servo_skull_improved",
+			"descKey": "loc_talent_cryptic_servo_skull_improved_clarified_desc",
+			"icon": "content/ui/textures/icons/talents/cryptic/cryptic_servo_skull_improved",
+			"formatValues": {
+				"burn_stacks": "1",
+				"damage_taken": "+15%",
+				"debuff_duration": "5"
+			},
+			"specialRules": [
+				"cryptic_servo_skull_improved",
+				"hack_to_allow_grenades"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_servo_skull_debuff",
+					"via": "cryptic_servo_skull_order",
+					"stats": {
+						"damage_taken_modifier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"cryptic_servo_skull_inject_ally": {
+			"archetype": "cryptic",
+			"node": "tactical_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_servo_skull_inject_ally",
+			"descKey": "loc_talent_cryptic_servo_skull_inject_ally_revive_new_desc",
+			"icon": "content/ui/textures/icons/talents/cryptic/cryptic_servo_skull_inject_ally",
+			"formatValues": {
+				"bonus_charge": "+2",
+				"duration": "5",
+				"flamer_talent": {
+					"loc": "loc_talent_cryptic_servo_skull_flamethrower"
+				},
+				"hogtied": {
+					"loc": "loc_glossary_term_hogtied"
+				},
+				"knocked_down": {
+					"loc": "loc_glossary_term_knocked_down"
+				},
+				"medicae_talent": {
+					"loc": "loc_talent_cryptic_servo_skull_inject_ally"
+				},
+				"netted": {
+					"loc": "loc_glossary_term_netted"
+				},
+				"tdr": "+75%",
+				"toughness": "+50",
+				"toughness_instant": "50%",
+				"toughness_per_second": "20%"
+			},
+			"specialRules": [
+				"cryptic_servo_skull_inject_ally"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_servo_skull_debuff",
+					"via": "cryptic_servo_skull_order",
+					"stats": {
+						"damage_taken_modifier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"cryptic_stacking_melee_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_stacking_melee_damage",
+			"descKey": "loc_talent_cryptic_stacking_melee_damage_desc",
+			"formatValues": {
+				"damage": "+3%",
+				"duration": "8",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_stacking_melee_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 8
+				}
+			]
+		},
+		"cryptic_stacking_ranged_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_stacking_ranged_damage",
+			"descKey": "loc_talent_cryptic_stacking_ranged_damage_desc",
+			"formatValues": {
+				"duration": "1",
+				"ranged_damage": "+10%",
+				"stacks": "2"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_stacking_ranged_damage",
+					"via": "passive",
+					"lerpedStats": {
+						"ranged_damage": {
+							"max": 0.2,
+							"min": 0
+						}
+					},
+					"maxStacks": 1,
+					"conditional": true
+				}
+			]
+		},
+		"cryptic_stamina_increases_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_stamina_increases_damage",
+			"descKey": "loc_talent_cryptic_stamina_increases_damage_desc",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "4",
+				"stamina": "1"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_stamina_increases_damage_effect",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 4
+				}
+			]
+		},
+		"cryptic_strength_on_charge_gain": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_strength_on_charge_gain",
+			"descKey": "loc_talent_cryptic_strength_on_charge_gain_desc",
+			"formatValues": {
+				"duration": "10",
+				"strength": "+12.5%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_strength_on_charge_gain",
+					"via": "passive",
+					"procStats": {
+						"power_level_modifier": 0.125
+					},
+					"duration": 10,
+					"procEvents": [
+						"on_combat_ability_charge_replenished"
+					]
+				}
+			]
+		},
+		"cryptic_weakspot_damage": {
+			"archetype": "cryptic",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_cryptic_weakspot_damage",
+			"descKey": "loc_talent_cryptic_weakspot_damage_desc",
+			"formatValues": {
+				"weakspot_damage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "cryptic_weakspot_damage",
+					"via": "passive",
+					"stats": {
+						"weakspot_damage": 0.25
+					}
+				}
+			]
+		},
+		"dauntless_ability_holy_grenade_condemning": {
+			"archetype": "dauntless",
+			"node": "ability_choice_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_ability_holy_grenade_condemning_name",
+			"descKey": "loc_dauntless_ability_holy_grenade_condemning_desc",
+			"formatValues": {
+				"ability": {
+					"loc": "loc_dauntless_ability_holy_grenade_name"
+				},
+				"damage_increase": "+100%",
+				"stagger_increase": "+75%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_ability_holy_grenade_condemning",
+					"via": "passive",
+					"stats": {
+						"holy_grenade_condemning_damage": 1
+					}
+				}
+			]
+		},
+		"dauntless_ability_whip_allies": {
+			"archetype": "dauntless",
+			"node": "ability_choice_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_ability_whip_allies_name",
+			"descKey": "loc_dauntless_ability_whip_allies_desc",
+			"formatValues": {
+				"ability": {
+					"loc": "loc_dauntless_ability_whip_name"
+				},
+				"attack_speed": "+5%",
+				"duration": "10",
+				"max_stacks": "3",
+				"stamina_regeneration_modifier": "+10%"
+			},
+			"specialRules": [
+				"dauntless_ally_hit_by_whip"
+			],
+			"buffs": [
+				{
+					"name": "dauntless_ally_hit_by_whip",
+					"via": "talent",
+					"stats": {
+						"attack_speed": 0.05
+					},
+					"maxStacks": 3,
+					"duration": 10
+				}
+			]
+		},
+		"dauntless_keystone_auto_chastise": {
+			"archetype": "dauntless",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_auto_chastise_name",
+			"descKey": "loc_dauntless_keystone_auto_chastise_desc_02",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_auto_chastise",
+			"formatValues": {
+				"damage_taken": "25%",
+				"duration": "5",
+				"max_stacks": "12",
+				"movement_speed": "+0.5%",
+				"strength": "+1%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_keystone_auto_chastise_stack",
+					"via": "related_talents",
+					"stats": {
+						"melee_power_level_modifier": 0.01
+					},
+					"maxStacks": 12,
+					"duration": 5
+				}
+			]
+		},
+		"dauntless_keystone_auto_chastise_rending": {
+			"archetype": "dauntless",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_auto_chastise_rending_name",
+			"descKey": "loc_dauntless_keystone_auto_chastise_rending_desc_02",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_auto_chastise_rending",
+			"formatValues": {
+				"rending": "+10%",
+				"stacks": "8"
+			},
+			"specialRules": [
+				"dauntless_keystone_auto_chastise_gives_rending_at_stacks"
+			],
+			"buffs": [
+				{
+					"name": "dauntless_keystone_auto_chastise_rending_bonus",
+					"via": "related_talents",
+					"stats": {
+						"melee_rending_multiplier": 0.1
+					}
+				}
+			]
+		},
+		"dauntless_keystone_radiance": {
+			"archetype": "dauntless",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_radiance_name",
+			"descKey": "loc_dauntless_keystone_radiance_alt_desc_02",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_radiance_base",
+			"formatValues": {
+				"cleave": "50%",
+				"damage_resistance": "1%",
+				"duration": "8",
+				"impact": "50%",
+				"impact_duration": "8",
+				"max_stacks": "25",
+				"resource_regen": "1.5%",
+				"resource_threshold": "15",
+				"stacks": "1",
+				"stacks_consumed": "25"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_keystone_radiance_stack",
+					"via": "dauntless_keystone_radiance",
+					"conditionalStats": {
+						"damage_vs_burning": 0.005
+					},
+					"maxStacks": 26,
+					"conditional": true
+				}
+			]
+		},
+		"dauntless_keystone_radiance_attack_speed": {
+			"archetype": "dauntless",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_radiance_impact_cleave_name",
+			"descKey": "loc_dauntless_keystone_radiance_attack_speed_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_radiance_impact_cleave",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"duration": "8"
+			},
+			"specialRules": [
+				"dauntless_keystone_radiance_gives_attack_speed_on_proc"
+			],
+			"buffs": [
+				{
+					"name": "dauntless_keystone_radiance_attack_speed_on_proc_effect",
+					"via": "related_talents",
+					"stats": {
+						"attack_speed": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"dauntless_keystone_radiance_damage_vs_burn_holy": {
+			"archetype": "dauntless",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_radiance_melee_buff_name",
+			"descKey": "loc_dauntless_keystone_radiance_damage_vs_burning_holy_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_radiance_melee_buff",
+			"formatValues": {
+				"burn": {
+					"loc": "loc_glossary_term_burning"
+				},
+				"damage": "+10%",
+				"damage_increase": "0.5%",
+				"holy_debuff": {
+					"loc": "loc_term_glossary_dauntless_holy_debuff"
+				}
+			},
+			"specialRules": [
+				"dauntless_keystone_radiance_gives_damage_vs_burning"
+			],
+			"buffs": [
+				{
+					"name": "dauntless_keystone_radiance_damage_vs_burn_holy",
+					"via": "passive",
+					"stats": {
+						"damage_vs_burning": 0.1
+					}
+				},
+				{
+					"name": "dauntless_keystone_radiance_stack",
+					"via": "description",
+					"conditionalStats": {
+						"damage_vs_burning": 0.005
+					},
+					"maxStacks": 26,
+					"conditional": true
+				}
+			]
+		},
+		"dauntless_keystone_spell_slinger": {
+			"archetype": "dauntless",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_spell_slinger_name",
+			"descKey": "loc_dauntless_keystone_spell_slinger_desc_03",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_spell_slinger",
+			"formatValues": {
+				"input_key_primary": null,
+				"input_key_secondary": null,
+				"power_level_modifier": "+10%",
+				"stamina_regeneration_modifier": "+20%",
+				"tdr": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_keystone_spell_slinger_attack_mode",
+					"via": "dauntless_keystone_spell_slinger",
+					"stats": {
+						"power_level_modifier": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"dauntless_keystone_spell_slinger_improved_attack_mode": {
+			"archetype": "dauntless",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_keystone_spell_slinger_improved_attack_mode_name",
+			"descKey": "loc_dauntless_keystone_spell_slinger_improved_attack_defence_modes_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_spell_slinger_improved_attack_mode",
+			"formatValues": {
+				"damage": "+15%",
+				"dr": "-33%"
+			},
+			"specialRules": [
+				"dauntless_keystone_spell_slinger_improved_attack_mode"
+			],
+			"buffs": [
+				{
+					"name": "dauntless_keystone_spell_slinger_attack_mode_gives_damage_against_monsters",
+					"via": "description",
+					"stats": {
+						"damage_vs_monsters": 0.15
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"dauntless_passive_ally_ranged_on_ability": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_ally_ranged_on_ability_name",
+			"descKey": "loc_dauntless_passive_ally_buffs_on_ability_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_ally_ranged_on_ability",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "10",
+				"movement_speed": "+5%",
+				"reload_speed": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_ally_ranged_on_ability_effect",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10
+				}
+			]
+		},
+		"dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption_name",
+			"descKey": "loc_dauntless_passive_aoe_push_and_attack_move_speed_on_resource_consumption_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"duration": "6",
+				"movement_speed": "+5%",
+				"target_resource_consumption": "10"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption_effect",
+					"via": "related_talents",
+					"stats": {
+						"attack_speed": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 6
+				}
+			]
+		},
+		"dauntless_passive_attack_speed_based_on_faith": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_increased_melee_attack_speed_name",
+			"descKey": "loc_dauntless_passive_attack_speed_based_on_faith_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_increased_melee_attack_speed",
+			"formatValues": {
+				"attack_speed": "+2.5%",
+				"faith": "10",
+				"max_attack_speed": "+12.5%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_attack_speed_based_on_faith",
+					"via": "passive",
+					"stats": {
+						"attack_speed": 0.025
+					},
+					"scaledStats": [
+						"attack_speed"
+					]
+				}
+			]
+		},
+		"dauntless_passive_damage_on_melee_multi_hit": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_damage_on_melee_multi_hit_name",
+			"descKey": "loc_dauntless_passive_damage_on_melee_multi_hit_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_damage_on_melee_multi_hit",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "4",
+				"max_stacks": "1",
+				"num_hits": "3"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_damage_on_melee_multi_hit_stack",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 4
+				}
+			]
+		},
+		"dauntless_passive_damage_vs_close_targets": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_damage_vs_close_targets_name",
+			"descKey": "loc_dauntless_passive_damage_vs_close_targets_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_damage_vs_close_targets",
+			"formatValues": {
+				"close_range": "12.5",
+				"melee_damage": "+10%",
+				"ranged_damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_damage_vs_close_targets",
+					"via": "passive",
+					"stats": {
+						"close_range_melee_damage_modifier": 0.1,
+						"close_range_ranged_damage_modifier": 0.15
+					}
+				}
+			]
+		},
+		"dauntless_passive_heavy_attacks_increases_heavy_attacks_damage": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_heavy_attacks_increases_heavy_attacks_damage_name",
+			"descKey": "loc_dauntless_passive_heavy_attacks_increases_heavy_attacks_damage_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+			"formatValues": {
+				"duration": "5",
+				"max_stacks": "4",
+				"melee_heavy_damage": "+3%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage_stack",
+					"via": "related_talents",
+					"stats": {
+						"melee_heavy_power_level_modifier": 0.03
+					},
+					"maxStacks": 4,
+					"duration": 5
+				}
+			]
+		},
+		"dauntless_passive_increased_melee_damage_on_first_target": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_increased_melee_damage_on_first_target_name",
+			"descKey": "loc_dauntless_passive_increased_melee_damage_on_first_target_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_increased_melee_damage_on_first_target",
+			"formatValues": {
+				"heavy_melee_damage": "+20%",
+				"melee_damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_increased_melee_damage_on_first_target",
+					"via": "passive",
+					"stats": {
+						"first_target_heavy_melee_damage_modifier": 0.1,
+						"first_target_melee_damage_modifier": 0.1
+					}
+				}
+			]
+		},
+		"dauntless_passive_increased_weakspot_damage": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_increased_weakspot_damage_name",
+			"descKey": "loc_dauntless_passive_increased_weakspot_damage_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_increased_weakspot_damage",
+			"formatValues": {
+				"weakspot_damage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_increased_weakspot_damage",
+					"via": "passive",
+					"stats": {
+						"weakspot_damage": 0.25
+					}
+				}
+			]
+		},
+		"dauntless_passive_melee_faith_scaling": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_melee_faith_scaling_name",
+			"descKey": "loc_dauntless_passive_damage_faith_scaling_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_melee_faith_scaling",
+			"formatValues": {
+				"damage": "+15%",
+				"dr": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_melee_faith_scaling",
+					"via": "passive",
+					"stats": {
+						"damage": 1
+					},
+					"scaledStats": [
+						"damage"
+					]
+				}
+			]
+		},
+		"dauntless_passive_melee_hits_dmg": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_melee_hits_dmg_name",
+			"descKey": "loc_dauntless_passive_melee_hits_dmg_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_melee_hits_dmg",
+			"formatValues": {
+				"damage": "+3%",
+				"duration": "8",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_melee_hits_dmg_stack",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 8
+				}
+			]
+		},
+		"dauntless_passive_power_level_and_damage_reduction_on_corruption_heal": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_power_level_and_damage_reduction_on_corruption_heal_name",
+			"descKey": "loc_dauntless_passive_power_level_and_damage_reduction_corruption_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_toughness_on_block",
+			"formatValues": {
+				"dr": "+10%",
+				"duration": "10",
+				"duration_two": "10",
+				"strength": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal_effect",
+					"via": "related_talents",
+					"stats": {
+						"power_level_modifier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 10
+				}
+			]
+		},
+		"dauntless_passive_ranged_damage_for_current_health": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_ranged_damage_for_current_health_name",
+			"descKey": "loc_dauntless_passive_ranged_damage_for_current_health_capped_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_alternative_damage_boost",
+			"formatValues": {
+				"max_ranged_damage": "+20%",
+				"max_stacks": "10",
+				"ranged_damage": "+2%",
+				"stack_health_threshold": "10"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_ranged_damage_for_current_health",
+					"via": "passive",
+					"lerpedStats": {
+						"ranged_damage": {
+							"max": 0.2,
+							"min": 0
+						}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"dauntless_passive_ranged_damage_on_elites_monsters_captains": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_ranged_damage_on_elites_monsters_captains_name",
+			"descKey": "loc_dauntless_passive_ranged_damage_on_elites_monsters_captains_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_ranged_damage_on_elites_monsters_captains",
+			"formatValues": {
+				"ranged_damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_ranged_damage_on_elites_monsters_captains",
+					"via": "passive",
+					"stats": {
+						"ranged_damage_vs_captains": 0.2,
+						"ranged_damage_vs_elites": 0.2,
+						"ranged_damage_vs_monsters": 0.2
+					}
+				}
+			]
+		},
+		"dauntless_passive_ranged_dmg_on_elite_kill": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_ranged_dmg_on_elite_kill_name",
+			"descKey": "loc_dauntless_passive_ranged_dmg_on_elite_kill_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_ranged_dmg_on_elite_kill",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "6"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_ranged_dmg_on_elite_kill",
+					"via": "passive",
+					"procStats": {
+						"ranged_damage": 0.15
+					},
+					"duration": 6,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"dauntless_passive_rending_on_weakspot_hit": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_rending_on_weakspot_hit_name",
+			"descKey": "loc_dauntless_passive_melee_rending_on_weakspot_hit_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_rending_on_weakspot_hit",
+			"formatValues": {
+				"duration": "4",
+				"max_stacks": "3",
+				"rending_multiplier": "+4%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_rending_on_weakspot_hit_buff",
+					"via": "related_talents",
+					"stats": {
+						"melee_rending_multiplier": 0.04
+					},
+					"maxStacks": 3,
+					"duration": 4
+				}
+			]
+		},
+		"dauntless_passive_strength_on_ability_used": {
+			"archetype": "dauntless",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_dauntless_passive_strength_on_ability_used_name",
+			"descKey": "loc_dauntless_passive_strength_on_ability_used_desc",
+			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_passive_strength_on_ability_used",
+			"formatValues": {
+				"duration": "10",
+				"power_level_modifier": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "dauntless_passive_strength_on_ability_used_buff",
+					"via": "related_talents",
+					"stats": {
+						"power_level_modifier": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 10
+				}
+			]
+		},
+		"ogryn_blo_ally_ranged_buffs": {
+			"archetype": "ogryn",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_blo_ally_ranged_buffs",
+			"descKey": "loc_talent_ogryn_blo_ally_ranged_buffs_desc",
+			"formatValues": {
+				"duration": "8",
+				"ranged_damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_blo_ally_ranged_buff",
+					"via": "related_talents",
+					"stats": {
+						"ranged_damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"ogryn_blo_wield_speed": {
+			"archetype": "ogryn",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_blo_wield_speed",
+			"descKey": "loc_talent_ogryn_blo_fire_rate_desc",
+			"formatValues": {
+				"fire_rate": "+1.5%",
+				"talent_name": {
+					"loc": "loc_talent_ogryn_chance_to_not_consume_ammo"
+				}
+			},
+			"buffs": [
+				{
+					"name": "ogryn_blo_fire_rate",
+					"via": "passive",
+					"lerpedStats": {
+						"ranged_attack_speed": {
+							"max": 0.15,
+							"min": 0
+						}
+					},
+					"maxStacks": 1,
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_block_all_attacks": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_block_all_attacks",
+			"descKey": "loc_talent_ogryn_block_all_attacks_variant_desc",
+			"formatValues": {
+				"damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_block_all_attacks_perfect_damage_boost",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 5,
+					"procEvents": [
+						"on_sweep_finish"
+					]
+				}
+			]
+		},
+		"ogryn_charge_trample": {
+			"archetype": "ogryn",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_ability_charge_trample",
+			"descKey": "loc_talent_ogryn_ability_charge_trample_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_tier_6_3",
+			"formatValues": {
+				"damage": "+2.5%",
+				"duration": "10",
+				"stack": "20",
+				"talent_name": {
+					"loc": "loc_ability_ogryn_charge"
+				}
+			},
+			"buffs": [
+				{
+					"name": "ogryn_charge_trample_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.025
+					},
+					"maxStacks": 20,
+					"duration": 10
+				}
+			]
+		},
+		"ogryn_crit_damage_increase": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_crit_damage_increase",
+			"descKey": "loc_talent_ogryn_crit_damage_increase_desc",
+			"formatValues": {
+				"crit_damage": "+75%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_crit_damage_increase",
+					"via": "passive",
+					"stats": {
+						"critical_strike_damage": 0.75
+					}
+				}
+			]
+		},
+		"ogryn_damage_taken_by_all_increases_strength_tdr": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_damage_taken_by_all_increases_strength_tdr",
+			"descKey": "loc_talent_ogryn_damage_taken_by_all_increases_strength_tdr_desc",
+			"formatValues": {
+				"duration": "10",
+				"stacks": "5",
+				"strength": "+2%",
+				"tdr": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_damage_taken_by_all_increases_strength_tdr_buff",
+					"via": "related_talents",
+					"stats": {
+						"power_level_modifier": 0.02
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"ogryn_damage_vs_suppressed_coherency": {
+			"archetype": "ogryn",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_damage_vs_suppressed",
+			"descKey": "loc_talent_ogryn_damage_vs_suppressed_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_aura",
+			"formatValues": {
+				"damage": "+20%",
+				"suppression": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_aura_increased_damage_vs_suppressed",
+					"via": "coherency",
+					"stats": {
+						"damage_vs_suppressed": 0.2
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"ogryn_fully_charged_attacks_gain_damage_and_stagger": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_fully_charged_attacks_gain_damage_and_stagger",
+			"descKey": "loc_talent_ogryn_fully_charged_attacks_gain_damage_and_stagger_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_base_3",
+			"formatValues": {
+				"damage": "+30%",
+				"stagger": "+30%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_fully_charged_attacks_gain_damage_and_stagger",
+					"via": "talent",
+					"conditionalStats": {
+						"melee_damage": 0.4
+					},
+					"procEvents": [
+						"on_sweep_finish",
+						"on_sweep_start"
+					],
+					"conditional": true
+				},
+				{
+					"name": "ogryn_windup_increases_power_child",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.075
+					},
+					"maxStacks": 4,
+					"procEvents": [
+						"on_sweep_finish"
+					]
+				}
+			]
+		},
+		"ogryn_heavy_hitter_max_stacks_improves_attack_speed": {
+			"archetype": "ogryn",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+			"descKey": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_attack_speed_description",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_base_4",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"stacks": "8",
+				"talent_name": {
+					"loc": "loc_talent_ogryn_passive_heavy_hitter"
+				}
+			},
+			"specialRules": [
+				"ogryn_heavy_hitter_max_stacks_improves_attack_speed"
+			],
+			"buffs": [
+				{
+					"name": "ogryn_heavy_hitter_attack_speed_effect",
+					"via": "description",
+					"stats": {
+						"attack_speed": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"ogryn_kills_grant_crit_chance": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_crit_chance_on_kill",
+			"descKey": "loc_talent_ogryn_crit_chance_on_kill_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_tier_1_1",
+			"formatValues": {
+				"crit_chance": "+2%",
+				"duration": "12",
+				"max_stacks": "8"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_crit_chance_on_kill_effect",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.02
+					},
+					"maxStacks": 8,
+					"duration": 12
+				}
+			]
+		},
+		"ogryn_leadbelcher_no_ammo_chance": {
+			"archetype": "ogryn",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_chance_to_not_consume_ammo",
+			"descKey": "loc_talent_ogryn_blo_new_alt_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_base_1",
+			"formatValues": {
+				"duration": "10",
+				"fire_rate": "+1.5%",
+				"proc_chance": "15%",
+				"ranged_damage": "+2%",
+				"stacks": "10"
+			},
+			"specialRules": [
+				"ogryn_leadbelcher"
+			],
+			"buffs": [
+				{
+					"name": "ogryn_blo_stacking_buff",
+					"via": "related_talents",
+					"stats": {
+						"ranged_damage": 0.02
+					},
+					"maxStacks": 10,
+					"duration": 10
+				}
+			]
+		},
+		"ogryn_melee_damage_after_heavy": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_melee_damage_after_heavy_name",
+			"descKey": "loc_talent_ogryn_melee_damage_after_heavy_desc",
+			"formatValues": {
+				"duration": "5",
+				"melee_damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_melee_damage_after_heavy",
+					"via": "passive",
+					"procStats": {
+						"melee_damage": 0.15
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_sweep_finish"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_melee_damage_coherency_improved": {
+			"archetype": "ogryn",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_damage_aura",
+			"descKey": "loc_talent_damage_aura_improved_new",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_aura",
+			"formatValues": {
+				"damage": "+10%",
+				"talent_name": {
+					"loc": "loc_talent_ogryn_2_base_4"
+				}
+			},
+			"buffs": [
+				{
+					"name": "ogryn_melee_damage_coherency_improved",
+					"via": "coherency",
+					"stats": {
+						"melee_damage": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"ogryn_melee_improves_ranged": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_melee_improves_ranged",
+			"descKey": "loc_talent_ogryn_melee_improves_ranged_desc",
+			"formatValues": {
+				"damage": "+3%",
+				"duration": "10",
+				"max_stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_melee_improves_ranged_stacking_buff",
+					"via": "related_talents",
+					"stats": {
+						"ranged_damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"ogryn_more_hits_more_damage": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_damage_per_enemy_hit_previous",
+			"descKey": "loc_talent_ogryn_damage_per_enemy_hit_previous_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_tier_1_1",
+			"formatValues": {
+				"damage": "+3%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus",
+					"via": "passive",
+					"lerpedStats": {
+						"melee_damage": {
+							"max": 0.3,
+							"min": 0
+						}
+					},
+					"procEvents": [
+						"on_sweep_finish"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_ogryn_killer": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_ogryn_fighter",
+			"descKey": "loc_talent_ogryn_ogryn_fighter_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_tier_2_1",
+			"formatValues": {
+				"damage": "+30%",
+				"damage_reduction": "+30%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_better_ogryn_fighting",
+					"via": "passive",
+					"stats": {
+						"damage_vs_chaos_plague_ogryn": 0.3,
+						"damage_vs_ogryn": 0.3
+					}
+				}
+			]
+		},
+		"ogryn_passive_heavy_hitter": {
+			"archetype": "ogryn",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_passive_heavy_hitter",
+			"descKey": "loc_talent_ogryn_passive_heavy_hitter_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_base_4",
+			"formatValues": {
+				"damage": "+3%",
+				"duration": "7.5",
+				"heavy_stacks": "2",
+				"stacks": "8"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_heavy_hitter_damage_effect",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.03
+					},
+					"maxStacks": 8,
+					"duration": 7.5
+				},
+				{
+					"name": "ogryn_heavy_hitter_attack_speed_effect",
+					"via": "ogryn_passive_heavy_hitter",
+					"stats": {
+						"attack_speed": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"ogryn_protect_allies": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_protect_allies_name",
+			"descKey": "loc_talent_ogryn_protect_allies_desc",
+			"formatValues": {
+				"cooldown": "20",
+				"duration": "10",
+				"power": "+10%",
+				"revive_speed": "+25%",
+				"toughness_damage_reduction": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_protect_allies_toughness_broken",
+					"via": "passive",
+					"procStats": {
+						"power_level_modifier": 0.1
+					},
+					"duration": 10,
+					"cooldown": 20,
+					"procEvents": [
+						"on_player_toughness_broken"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_pushing_applies_brittleness": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_pushing_applies_brittlenes",
+			"descKey": "loc_talent_ogryn_pushing_applies_brittlenes_desc",
+			"formatValues": {
+				"stacks": "4"
+			},
+			"buffs": [
+				{
+					"name": "rending_debuff",
+					"via": "ogryn_pushing_applies_brittleness",
+					"stats": {
+						"rending_multiplier": 0.025
+					},
+					"maxStacks": 16,
+					"duration": 5
+				}
+			]
+		},
+		"ogryn_ranged_improves_melee": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_ranged_improves_melee",
+			"descKey": "loc_talent_ogryn_ranged_improves_melee_desc",
+			"formatValues": {
+				"attack_speed": "+7.5%",
+				"damage": "+15%",
+				"duration": "6"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_ranged_improves_melee",
+					"via": "passive",
+					"procStats": {
+						"melee_attack_speed": 0.075,
+						"melee_damage": 0.15
+					},
+					"duration": 6,
+					"procEvents": [
+						"on_ammo_consumed"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_reloading_grants_damage": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_ranged_damage_on_reload",
+			"descKey": "loc_talent_ogryn_ranged_damage_on_reload_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_tier_1_1",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "8"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_increased_damage_after_reload",
+					"via": "passive",
+					"procStats": {
+						"ranged_damage": 0.15
+					},
+					"duration": 8,
+					"procEvents": [
+						"on_reload"
+					]
+				}
+			]
+		},
+		"ogryn_rending_on_elite_kills": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_rending_on_elite_kills",
+			"descKey": "loc_talent_ogryn_rending_on_elite_kills_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_tier_1_1",
+			"formatValues": {
+				"duration": "10",
+				"rending_multiplier": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_rending_on_elite_kills",
+					"via": "passive",
+					"procStats": {
+						"rending_multiplier": 0.15
+					},
+					"duration": 10,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_revenge_damage": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_revenge_damage",
+			"descKey": "loc_talent_ogryn_revenge_damage_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_tier_3_1",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_melee_revenge_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"ogryn_special_ammo": {
+			"archetype": "ogryn",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_combat_ability_special_ammo",
+			"descKey": "loc_talent_ogryn_combat_ability_special_ammo_replenish_desc",
+			"formatValues": {
+				"ammo_return_percent": "50%",
+				"cooldown": "60",
+				"damage": "+15%",
+				"duration": "12",
+				"ranged_attack_speed": "+25%",
+				"reduced_move_penalty": "50%",
+				"reload_speed": "+65%"
+			},
+			"specialRules": [
+				"ogryn_combat_no_movement_penalty"
+			],
+			"buffs": [
+				{
+					"name": "ogryn_ranged_stance",
+					"via": "description",
+					"stats": {
+						"ranged_attack_speed": 0.25
+					},
+					"duration": 12,
+					"procEvents": [
+						"on_ammo_consumed"
+					]
+				}
+			]
+		},
+		"ogryn_special_ammo_armor_pen": {
+			"archetype": "ogryn",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_special_ammo_armor_pen",
+			"descKey": "loc_talent_ogryn_special_ammo_armor_pen_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_tier_6_2",
+			"formatValues": {
+				"ability": {
+					"loc": "loc_talent_ogryn_combat_ability_special_ammo"
+				},
+				"damage": "+15%",
+				"rending_multiplier": "+15%"
+			},
+			"specialRules": [
+				"ogryn_combat_armor_pierce"
+			],
+			"buffs": [
+				{
+					"name": "ogryn_ranged_stance_armor_pierce",
+					"via": "description",
+					"conditionalStats": {
+						"ranged_damage": 0.15,
+						"ranged_rending_multiplier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 12,
+					"procEvents": [
+						"on_wield_melee",
+						"on_wield_ranged"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"ogryn_stacking_attack_speed": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_stacking_attack_speed_name",
+			"descKey": "loc_talent_ogryn_stacking_attack_speed_desc",
+			"formatValues": {
+				"attack_speed": "+2.5%",
+				"duration": "5",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_stacking_attack_speed_active_buff",
+					"via": "related_talents",
+					"stats": {
+						"melee_attack_speed": 0.025
+					},
+					"maxStacks": 5,
+					"duration": 5,
+					"procEvents": [
+						"on_sweep_finish"
+					]
+				}
+			]
+		},
+		"ogryn_staggering_increases_damage": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_big_bully_heavy_hits",
+			"descKey": "loc_talent_ogryn_big_bully_heavy_hits_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_tier_5_2",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_staggering_damage_taken_increase",
+					"via": "ogryn_staggering_increases_damage_taken",
+					"stats": {
+						"melee_damage_taken_modifier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"ogryn_targets_recieve_damage_taken_increase_debuff": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_targets_recieve_damage_increase_debuff",
+			"descKey": "loc_talent_ogryn_targets_recieve_damage_increase_debuff_new_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_base_3",
+			"formatValues": {
+				"damage": "+15%",
+				"duration": "5",
+				"stacks": "1"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_recieve_damage_taken_increase_debuff",
+					"via": "ogryn_targets_recieve_damage_taken_increase_debuff",
+					"stats": {
+						"damage_taken_modifier": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"ogryn_taunt_damage_taken_increase": {
+			"archetype": "ogryn",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_taunt_damage_taken_increase",
+			"descKey": "loc_talent_ogryn_taunt_damage_taken_increase_description",
+			"icon": "content/ui/textures/icons/talents/ogryn_1/ogryn_1_base_1",
+			"formatValues": {
+				"base_damage": "+20%",
+				"talent_name": {
+					"loc": "loc_ability_ogryn_taunt_shout"
+				}
+			},
+			"specialRules": [
+				"shout_applies_buff_to_enemies"
+			],
+			"buffs": [
+				{
+					"name": "ogryn_taunt_increased_damage_taken_buff",
+					"via": "description",
+					"stats": {
+						"damage_taken_multiplier": 1.2
+					},
+					"maxStacks": 1,
+					"duration": 15
+				}
+			]
+		},
+		"ogryn_weakspot_damage": {
+			"archetype": "ogryn",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ogryn_weakspot_damage",
+			"descKey": "loc_talent_ogryn_weakspot_damage_desc",
+			"formatValues": {
+				"damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "ogryn_weakspot_damage",
+					"via": "passive",
+					"stats": {
+						"melee_weakspot_power_modifier": 0.1
+					}
+				}
+			]
+		},
+		"psyker_ability_increase_brain_burst_speed": {
+			"archetype": "psyker",
+			"node": "tactical_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_ability_increase_brain_burst_speed",
+			"descKey": "loc_talent_psyker_ability_increase_brain_burst_speed_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_2/psyker_2_tier_6_3",
+			"formatValues": {
+				"duration": "10",
+				"smite_attack_speed": "+75%",
+				"talent_name": {
+					"loc": "loc_talent_psyker_brain_burst_improved"
+				},
+				"warp_charge_cost": "50%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_efficient_smites",
+					"via": "related_talents",
+					"stats": {
+						"smite_attack_speed": 0.75
+					},
+					"duration": 10
+				}
+			]
+		},
+		"psyker_aura_crit_chance_aura": {
+			"archetype": "psyker",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_ability_psyker_gunslinger_aura",
+			"descKey": "loc_ability_psyker_gunslinger_aura_description",
+			"formatValues": {
+				"critical_strike_chance": "+5%",
+				"max_stacks": "1"
+			},
+			"buffs": [
+				{
+					"name": "psyker_aura_crit_chance_aura",
+					"via": "coherency",
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"psyker_aura_damage_vs_elites": {
+			"archetype": "psyker",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_base_3",
+			"descKey": "loc_talent_psyker_base_3_description",
+			"formatValues": {
+				"damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_aura_damage_vs_elites",
+					"via": "coherency",
+					"stats": {
+						"damage_vs_elites": 0.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"psyker_brain_burst_improved": {
+			"archetype": "psyker",
+			"node": "tactical",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_brain_burst_improved",
+			"descKey": "loc_talent_psyker_brain_burst_improved_description",
+			"icon": "content/ui/textures/icons/talents/psyker_2/psyker_2_base_2",
+			"formatValues": {
+				"damage": "+50%",
+				"talent_new": {
+					"loc": "loc_talent_psyker_brain_burst_improved"
+				},
+				"talent_old": {
+					"loc": "loc_ability_psyker_smite"
+				}
+			},
+			"buffs": [
+				{
+					"name": "psyker_brain_burst_improved",
+					"via": "passive",
+					"stats": {
+						"smite_damage_multiplier": 1.5
+					}
+				}
+			]
+		},
+		"psyker_chain_lightning_heavy_attacks": {
+			"archetype": "psyker",
+			"node": "tactical_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_chain_lightning_heavy_attacks",
+			"descKey": "loc_talent_psyker_chain_lightning_damage_heavy_attacks_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {},
+			"buffs": [
+				{
+					"name": "psyker_heavy_swings_shock_improved",
+					"via": "psyker_chain_lightning_heavy_attacks",
+					"stats": {
+						"damage_taken_multiplier": 1.1
+					},
+					"maxStacks": 1,
+					"duration": 2
+				}
+			]
+		},
+		"psyker_chain_lightning_improved_target_buff": {
+			"archetype": "psyker",
+			"node": "tactical_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_chain_lightning_improved_target_buff",
+			"descKey": "loc_talent_psyker_chain_lightning_improved_target_buff_alt_description",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_base_1",
+			"formatValues": {
+				"damage": "+10%",
+				"talent_name": {
+					"loc": "loc_ability_psyker_chain_lightning"
+				}
+			},
+			"specialRules": [
+				"psyker_chain_lightning_improved_target_buff"
+			],
+			"buffs": [
+				{
+					"name": "psyker_protectorate_spread_chain_lightning_interval_improved",
+					"via": "description",
+					"stats": {
+						"damage_taken_multiplier": 1.1
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"psyker_combat_ability_stance": {
+			"archetype": "psyker",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_combat_ability_overcharge_stance",
+			"descKey": "loc_talent_psyker_combat_ability_overcharge_stance_improved_description",
+			"formatValues": {
+				"base_damage": "+10%",
+				"cooldown": "25",
+				"crit_chance": "+20%",
+				"damage_per_stack": "+1%",
+				"duration": "10",
+				"max_damage": "+30%",
+				"max_peril": "100%",
+				"talent_name": {
+					"loc": "loc_talent_psyker_combat_ability_overcharge_stance"
+				},
+				"tdr": "+20%",
+				"toughness": "2.5%",
+				"vent": "50%",
+				"weakspot_damage": "+10%"
+			},
+			"specialRules": [
+				"psyker_overcharge_stance_quell_peril"
+			],
+			"buffs": [
+				{
+					"name": "psyker_overcharge_stance",
+					"via": "talent",
+					"stats": {
+						"critical_strike_chance": 0.2,
+						"damage": 0.1,
+						"weakspot_damage": 0.1
+					},
+					"lerpedStats": {
+						"damage": {
+							"max": 0.3,
+							"min": 0
+						}
+					},
+					"conditionalLerpedStats": {
+						"finesse_modifier_bonus": {
+							"max": 0.3,
+							"min": 0
+						}
+					},
+					"maxStacks": 1,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				},
+				{
+					"name": "psyker_overcharge_stance_damage",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.01
+					},
+					"maxStacks": 30,
+					"duration": 10
+				},
+				{
+					"name": "psyker_overcharge_stance_finesse_damage",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.01,
+						"finesse_modifier_bonus": 0.01
+					},
+					"maxStacks": 30,
+					"duration": 10
+				}
+			]
+		},
+		"psyker_crits_empower_next_attack": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_crits_empower_next_attack",
+			"descKey": "loc_talent_psyker_damage_on_crit_stacking_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_1/psyker_1_tier_1_3",
+			"formatValues": {
+				"damage": "+3%",
+				"duration": "10",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "psyker_crits_empower_warp_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.03
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"psyker_damage_based_on_warp_charge": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_damage_based_on_warp_charge",
+			"descKey": "loc_talent_psyker_damage_based_on_warp_charge_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_2/psyker_2_tier_1_3",
+			"formatValues": {
+				"max_damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_warp_charge_increase_force_weapon_damage",
+					"via": "passive",
+					"lerpedStats": {
+						"damage": {
+							"max": 0.2,
+							"min": 0
+						}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"psyker_damage_vs_ogryns_and_monsters": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_damage_vs_ogryns_and_monsters",
+			"descKey": "loc_talent_psyker_damage_vs_ogryns_and_monsters_desc",
+			"formatValues": {
+				"damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_damage_vs_ogryns_and_monsters",
+					"via": "passive",
+					"stats": {
+						"damage_vs_ogryn_and_monsters": 0.2
+					}
+				}
+			]
+		},
+		"psyker_discharge_damage_debuff": {
+			"archetype": "psyker",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_shout_damage_per_warp_charge",
+			"descKey": "loc_talent_psyker_discharge_damage_debuff_description",
+			"icon": "content/ui/textures/icons/talents/psyker_2/psyker_2_base_2",
+			"formatValues": {
+				"damage_reduction": "10%",
+				"damage_taken": "10%",
+				"duration": "8",
+				"talent_name": {
+					"loc": "loc_talent_psyker_shout_vent_warp_charge"
+				}
+			},
+			"specialRules": [
+				"psyker_discharge_damage_debuff"
+			],
+			"buffs": [
+				{
+					"name": "psyker_discharge_damage_debuff",
+					"via": "talent",
+					"stats": {
+						"damage": -0.1,
+						"damage_taken_multiplier": 1.1
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"psyker_empowered_ability": {
+			"archetype": "psyker",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_empowered_ability",
+			"descKey": "loc_talent_psyker_empowered_ability_description",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_base_1",
+			"formatValues": {
+				"blitz_one": {
+					"loc": "loc_talent_psyker_brain_burst_improved"
+				},
+				"blitz_three": {
+					"loc": "loc_ability_psyker_blitz_throwing_knives"
+				},
+				"blitz_two": {
+					"loc": "loc_ability_psyker_chain_lightning"
+				},
+				"chain_lightning_damage": "+200%",
+				"chain_lightning_jump_time_multiplier": "50%",
+				"chance": "10%",
+				"smite_attack_speed": "50%",
+				"smite_cost": "100%",
+				"smite_damage": "+50%",
+				"throwing_knives_charges": "0",
+				"throwing_knives_cost": "100%",
+				"throwing_knives_new_damage": null,
+				"throwing_knives_old_damage": null
+			},
+			"specialRules": [
+				"psyker_empowered_grenades"
+			],
+			"buffs": [
+				{
+					"name": "psyker_empowered_grenades_passive_visual_buff",
+					"via": "related_talents",
+					"stats": {
+						"chain_lightning_damage": 2,
+						"smite_attack_speed": 0.5,
+						"smite_damage": 0.5
+					},
+					"maxStacks": 2,
+					"procEvents": [
+						"on_action_damage_target",
+						"on_chain_lightning_finish",
+						"on_chain_lightning_start",
+						"on_kill",
+						"on_shoot_projectile"
+					]
+				},
+				{
+					"name": "psyker_empowered_grenades_passive_visual_buff_increased",
+					"via": "related_talents",
+					"stats": {
+						"chain_lightning_damage": 2,
+						"smite_attack_speed": 0.5,
+						"smite_damage": 0.5
+					},
+					"maxStacks": 4,
+					"procEvents": [
+						"on_action_damage_target",
+						"on_chain_lightning_finish",
+						"on_chain_lightning_start",
+						"on_kill",
+						"on_shoot_projectile"
+					]
+				}
+			]
+		},
+		"psyker_force_staff_bonus": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_force_staff_bonus",
+			"descKey": "loc_talent_psyker_force_staff_both_bonus_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {
+				"damage": "+20%",
+				"secondary_damage": "+10%",
+				"secondary_time": "5",
+				"time": "5"
+			},
+			"buffs": [
+				{
+					"name": "psyker_force_staff_bonus_buff",
+					"via": "related_talents",
+					"stats": {
+						"force_staff_single_target_damage": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 5
+				},
+				{
+					"name": "psyker_force_staff_secondary_bonus_buff",
+					"via": "related_talents",
+					"stats": {
+						"force_staff_secondary_damage": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"psyker_force_staff_quick_attack_bonus": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_force_staff_quick_attack_bonus",
+			"descKey": "loc_talent_psyker_force_staff_quick_attack_bonus_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {
+				"damage_taken": "6%",
+				"duration": "10",
+				"max_stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "psyker_force_staff_quick_attack_debuff",
+					"via": "psyker_force_staff_quick_attack_bonus",
+					"stats": {
+						"warp_damage_taken_multiplier": 1.06
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"psyker_guaranteed_crit_on_multiple_weakspot_hits": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_weakspot_grants_crit",
+			"descKey": "loc_talent_psyker_weakspot_grants_crit_once_description",
+			"icon": "content/ui/textures/icons/talents/psyker_1/psyker_1_tier_1_1",
+			"formatValues": {
+				"weakspot_hits": "5"
+			},
+			"buffs": [
+				{
+					"name": "psyker_guaranteed_ranged_shot_on_stacked",
+					"via": "related_talents",
+					"keywords": [
+						"guaranteed_ranged_critical_strike"
+					],
+					"maxStacks": 5,
+					"procEvents": [
+						"on_critical_strike"
+					]
+				}
+			]
+		},
+		"psyker_increased_blitz_damage": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_increased_blitz_damage",
+			"descKey": "loc_talent_psyker_increased_blitz_damage_desc",
+			"icon": "content/ui/textures/icons/talents/psyker/psyker_blitz_chain_lightning",
+			"formatValues": {
+				"blitz_damage": "+20%",
+				"blitz_one": {
+					"loc": "loc_talent_psyker_brain_burst_improved"
+				},
+				"blitz_three": {
+					"loc": "loc_ability_psyker_blitz_throwing_knives"
+				},
+				"blitz_two": {
+					"loc": "loc_ability_psyker_chain_lightning"
+				}
+			},
+			"buffs": [
+				{
+					"name": "psyker_increased_blitz_damage",
+					"via": "passive",
+					"stats": {
+						"chain_lightning_damage": 0.2,
+						"psyker_throwing_knives_damage_multiplier": 0.2,
+						"smite_damage": 0.2
+					}
+				}
+			]
+		},
+		"psyker_increased_warp_damage": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_increased_warp_damage",
+			"descKey": "loc_talent_psyker_increased_warp_damage_desc",
+			"icon": "content/ui/textures/icons/talents/psyker/psyker_warp_attacks_rending",
+			"formatValues": {
+				"warp_damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_increased_warp_damage",
+					"via": "passive",
+					"stats": {
+						"warp_damage": 0.15
+					}
+				}
+			]
+		},
+		"psyker_killing_enemy_with_warpfire_boosts": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_nearby_soulblaze_reduced_damage",
+			"descKey": "loc_talent_psyker_killing_enemy_with_warpfire_boosts_duration_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {
+				"crit_chance": "5%",
+				"duration": "5",
+				"toughness": "15%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_killing_enemy_with_warpfire_boosts_boost_buff",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"maxStacks": 1,
+					"duration": 5
+				},
+				{
+					"name": "psyker_nearby_soulblaze_reduced_damage",
+					"via": "related_talents",
+					"lerpedStats": {
+						"melee_critical_strike_chance": {}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"psyker_kills_stack_other_weapon_damage": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_kills_stack_other_weapon_damage",
+			"descKey": "loc_talent_psyker_kills_stack_other_weapon_damage_both_description",
+			"icon": "content/ui/textures/icons/talents/psyker_1/psyker_1_tier_1_2",
+			"formatValues": {
+				"duration": "10",
+				"melee_damage": "5%",
+				"melee_stacks": "4",
+				"non_warp_damage": "+5%",
+				"ranged_damage": "5%",
+				"ranged_stacks": "4",
+				"stacks": "5",
+				"warp_damage": "+5%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_cycle_stacking_non_warp_damage",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.05,
+						"warp_damage": -0.05
+					},
+					"maxStacks": 5,
+					"duration": 10
+				},
+				{
+					"name": "psyker_cycle_stacking_warp_damage",
+					"via": "related_talents",
+					"stats": {
+						"warp_damage": 0.05
+					},
+					"maxStacks": 5,
+					"duration": 10
+				},
+				{
+					"name": "psyker_cycle_stacking_melee_damage_stacks",
+					"via": "description",
+					"stats": {
+						"melee_damage": 0.05
+					},
+					"maxStacks": 4,
+					"procEvents": [
+						"on_hit"
+					]
+				},
+				{
+					"name": "psyker_cycle_stacking_ranged_damage_stacks",
+					"via": "description",
+					"stats": {
+						"ranged_damage": 0.05
+					},
+					"maxStacks": 4,
+					"procEvents": [
+						"on_hit"
+					]
+				}
+			]
+		},
+		"psyker_mark_increased_max_stacks": {
+			"archetype": "psyker",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_mark_increased_max_stacks",
+			"descKey": "loc_talent_psyker_mark_increased_max_stacks_description",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {
+				"stacks_after": "25",
+				"stacks_previous": "15",
+				"talent_name": {
+					"loc": "loc_talent_psyker_marked_enemies_passive"
+				}
+			},
+			"specialRules": [
+				"psyker_mark_increased_max_stacks"
+			],
+			"buffs": [
+				{
+					"name": "psyker_marked_enemies_passive_bonus_stacking",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_damage": 0.02,
+						"damage": 0.01,
+						"weakspot_damage": 0.025
+					},
+					"maxStacks": 15,
+					"duration": 5
+				},
+				{
+					"name": "psyker_marked_enemies_passive_bonus_stacking_increased_duration",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_damage": 0.02,
+						"damage": 0.01,
+						"weakspot_damage": 0.025
+					},
+					"maxStacks": 15,
+					"duration": 10
+				},
+				{
+					"name": "psyker_marked_enemies_passive_bonus_stacking_increased_stacks",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_damage": 0.02,
+						"damage": 0.01,
+						"weakspot_damage": 0.025
+					},
+					"maxStacks": 25,
+					"duration": 5
+				}
+			]
+		},
+		"psyker_melee_attack_speed": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_melee_attack_speed",
+			"descKey": "loc_talent_psyker_melee_attack_speed_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {
+				"melee_attack_speed": "10%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_melee_attack_speed",
+					"via": "passive",
+					"stats": {
+						"melee_attack_speed": 0.1
+					}
+				}
+			]
+		},
+		"psyker_new_mark_passive": {
+			"archetype": "psyker",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_marked_enemies_passive",
+			"descKey": "loc_talent_psyker_marked_enemies_passive_updated_desc",
+			"formatValues": {
+				"base_damage": "+1%",
+				"bonus_duration": "5",
+				"bonus_stacks": "15",
+				"crit_damage": "+2%",
+				"move_speed": "+20%",
+				"move_speed_duration": "2.5",
+				"radius": "40",
+				"toughness": "25%",
+				"weakspot_damage": "+2.5%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_marked_enemies_passive_bonus_stacking",
+					"via": "description",
+					"stats": {
+						"critical_strike_damage": 0.02,
+						"damage": 0.01,
+						"weakspot_damage": 0.025
+					},
+					"maxStacks": 15,
+					"duration": 5
+				}
+			]
+		},
+		"psyker_overcharge_weakspot_kill_bonuses": {
+			"archetype": "psyker",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_ability_psyker_overcharge_weakspot",
+			"descKey": "loc_ability_psyker_overcharge_weakspot_description",
+			"icon": "content/ui/textures/icons/talents/psyker_2/psyker_2_base_2",
+			"formatValues": {
+				"duration": "10",
+				"finesse_damage_per_stack": "+1%",
+				"max_finesse_damage": "+30%",
+				"second": "1",
+				"talent_name": {
+					"loc": "loc_talent_psyker_combat_ability_overcharge_stance"
+				}
+			},
+			"specialRules": [
+				"psyker_overchage_stance_weakspot_kills"
+			],
+			"buffs": [
+				{
+					"name": "psyker_overcharge_weakspot_kill_bonuses_buff",
+					"via": "related_talents",
+					"stats": {
+						"finesse_modifier_bonus": 0.1
+					},
+					"maxStacks": 25
+				},
+				{
+					"name": "psyker_overcharge_stance",
+					"via": "special_rule:psyker_overchage_stance_weakspot_kills",
+					"conditionalLerpedStats": {
+						"finesse_modifier_bonus": {
+							"max": 0.3,
+							"min": 0
+						}
+					},
+					"maxStacks": 1,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"psyker_passive_souls_from_elite_kills": {
+			"archetype": "psyker",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_souls",
+			"descKey": "loc_talent_psyker_souls_new_desc",
+			"formatValues": {
+				"cooldown_reduction": "7.5%",
+				"damage": "+4%",
+				"duration": "25",
+				"stack": "4"
+			},
+			"specialRules": [
+				"psyker_restore_cooldown_per_soul"
+			],
+			"buffs": [
+				{
+					"name": "psyker_souls_increase_damage",
+					"via": "passive",
+					"lerpedStats": {
+						"damage": {
+							"max": 0.24,
+							"min": 0
+						}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"psyker_warp_attacks_rending": {
+			"archetype": "psyker",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_psyker_warp_attacks_rending",
+			"descKey": "loc_talent_psyker_warp_attacks_rending_alt_desc",
+			"icon": "content/ui/textures/icons/talents/psyker_3/psyker_3_tier_6_3",
+			"formatValues": {
+				"rending": "+20%",
+				"threshold": "75%"
+			},
+			"buffs": [
+				{
+					"name": "psyker_warp_attacks_rending",
+					"via": "passive",
+					"lerpedStats": {
+						"warp_attacks_rending_multiplier": {
+							"max": 0.2,
+							"min": 0
+						}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"base_melee_damage_node_buff_high_2": {
+			"archetype": "veteran",
+			"node": "stat",
+			"maxPoints": 1,
+			"locKey": "loc_talent_melee_damage_boost_medium",
+			"descKey": "loc_talent_melee_damage_boost_medium_desc",
+			"formatValues": {
+				"melee_damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "player_melee_damage_node_buff_high_2",
+					"via": "passive",
+					"stats": {
+						"melee_damage": 0.15
+					},
+					"tiers": [
+						{
+							"stats": {
+								"melee_damage": 0.15
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.3
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.45
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.6
+							}
+						}
+					]
+				}
+			]
+		},
+		"veteran_ads_drain_stamina": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_ranger_ads_drains_stamina_boost",
+			"descKey": "loc_talent_veteran_ads_drains_stamina_boost_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_5_1",
+			"formatValues": {
+				"crit_chance": "+25%",
+				"stamina": "0.33",
+				"stamina_per_shot": "0.1",
+				"sway_reduction": "+60%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_ads_stamina_boost",
+					"via": "passive",
+					"conditionalStats": {
+						"critical_strike_chance": 0.25
+					},
+					"procEvents": [
+						"on_shoot"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"veteran_ally_kills_increase_damage": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_ally_kills_increase_damage",
+			"descKey": "loc_talent_veteran_ally_kills_increase_damage_description",
+			"icon": "content/ui/textures/icons/talents/veteran_3/veteran_3_tier_2_3",
+			"formatValues": {
+				"damage": "+20%",
+				"duration": "8",
+				"melee_impact": "+20%",
+				"proc_chance": "2.5%",
+				"suppression": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_allies_kills_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 8
+				}
+			]
+		},
+		"veteran_attack_speed": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_attack_speed",
+			"descKey": "loc_talent_veteran_attack_speed_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"melee_attack_speed": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_attack_speed",
+					"via": "passive",
+					"stats": {
+						"melee_attack_speed": 0.1
+					}
+				}
+			]
+		},
+		"veteran_big_game_hunter": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_big_game_hunter",
+			"descKey": "loc_talent_veteran_big_game_hunter_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_3",
+			"formatValues": {
+				"damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_big_game_hunter",
+					"via": "passive",
+					"stats": {
+						"damage_vs_ogryn_and_monsters": 0.2
+					}
+				}
+			]
+		},
+		"veteran_bonus_crit_chance_on_ammo": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_bonus_crit_chance_on_ammo",
+			"descKey": "loc_talent_veteran_bonus_crit_chance_on_ammo_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tactical",
+			"formatValues": {
+				"ammo": "20%",
+				"crit_chance": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_bonus_crit_chance_on_ammo",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_critical_strike_chance": 0.1
+					},
+					"maxStacks": 1,
+					"conditional": true
+				}
+			]
+		},
+		"veteran_combat_ability_elite_and_special_outlines": {
+			"archetype": "veteran",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_combat_ability_elite_and_special_outlines",
+			"descKey": "loc_talent_veteran_ranged_stance_toughness_description",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_base_4",
+			"formatValues": {
+				"cooldown": "30",
+				"damage": "+25%",
+				"duration": "6",
+				"old_talent_name": {
+					"loc": "loc_talent_veteran_2_combat_ability"
+				},
+				"refresh_duration": "6",
+				"talent_name": {
+					"loc": "loc_talent_veteran_combat_ability_elite_and_special_outlines"
+				},
+				"toughness": "10%",
+				"weakspot_damage": "+25%"
+			},
+			"specialRules": [
+				"veteran_combat_ability_stance",
+				"veteran_combat_ability_outlines",
+				"veteran_combat_ability_elite_and_special_outlines",
+				"veteran_combat_ability_outlined_kills_extends_duration"
+			],
+			"buffs": [
+				{
+					"name": "veteran_combat_ability_increased_ranged_and_weakspot_damage_outlines",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_damage": 0.1,
+						"ranged_weakspot_damage": 0.1
+					},
+					"conditional": true
+				}
+			]
+		},
+		"veteran_combat_ability_stance": {
+			"archetype": "veteran",
+			"node": "start",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_2_combat_ability",
+			"descKey": "loc_ability_veteran_base_ability_desc",
+			"icon": "content/ui/textures/icons/talents/veteran/veteran_ability_volley_fire_stance",
+			"formatValues": {
+				"cooldown": "30",
+				"damage": "+25%",
+				"duration": "6",
+				"weakspot_damage": "+25%"
+			},
+			"specialRules": [
+				"veteran_combat_ability_stance"
+			],
+			"buffs": [
+				{
+					"name": "veteran_combat_ability_increased_ranged_and_weakspot_damage_base",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_damage": 0.15,
+						"ranged_weakspot_damage": 0.15
+					},
+					"conditional": true
+				}
+			]
+		},
+		"veteran_continous_hits_apply_rending": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_continous_hits_apply_rending",
+			"descKey": "loc_talent_veteran_continous_hits_apply_rending_description",
+			"icon": "content/ui/textures/icons/talents/veteran_3/veteran_3_tier_2_2",
+			"formatValues": {
+				"duration": "5",
+				"max_stacks": "16",
+				"rending_multiplier": "2.5%"
+			},
+			"buffs": [
+				{
+					"name": "rending_debuff",
+					"via": "veteran_consecutive_hits_apply_rending",
+					"stats": {
+						"rending_multiplier": 0.025
+					},
+					"maxStacks": 16,
+					"duration": 5
+				}
+			]
+		},
+		"veteran_crits_apply_rending": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_crits_rend",
+			"descKey": "loc_talent_veteran_crits_rend_alt_description",
+			"icon": "content/ui/textures/icons/talents/veteran_3/veteran_3_tier_2_2",
+			"formatValues": {
+				"damage": "20%",
+				"duration": "6"
+			},
+			"buffs": [
+				{
+					"name": "veteran_melee_crits_increase_damage",
+					"via": "passive",
+					"procStats": {
+						"damage": 0.2
+					},
+					"duration": 6,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"veteran_dodging_grants_crit": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_dodging_grants_crit",
+			"descKey": "loc_talent_veteran_dodging_grants_crit_description",
+			"icon": "content/ui/textures/icons/talents/veteran_3/veteran_3_tier_2_2",
+			"formatValues": {
+				"crit_chance": "+5%",
+				"duration": "8",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "veteran_dodging_crit_buff",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.05
+					},
+					"maxStacks": 5,
+					"duration": 8
+				}
+			]
+		},
+		"veteran_improved_grenades": {
+			"archetype": "veteran",
+			"node": "tactical_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_improved_grenades",
+			"descKey": "loc_talent_veteran_improved_grenades_desc",
+			"icon": "content/ui/textures/icons/talents/ogryn_2/ogryn_2_base_4",
+			"formatValues": {
+				"frag_damage": "+25%",
+				"frag_grenade": {
+					"loc": "loc_ability_frag_grenade"
+				},
+				"frag_radius": "+-75%",
+				"krak": "+75%",
+				"krak_grenade": {
+					"loc": "loc_ability_krak_grenade"
+				},
+				"smoke": "+100%",
+				"smoke_grenade": {
+					"loc": "loc_ability_smoke_grenade"
+				}
+			},
+			"buffs": [
+				{
+					"name": "veteran_improved_grenades",
+					"via": "passive",
+					"stats": {
+						"frag_damage": 0.25,
+						"krak_damage": 0.75
+					}
+				}
+			]
+		},
+		"veteran_improved_tag": {
+			"archetype": "veteran",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_improved_tag",
+			"descKey": "loc_talent_veteran_improved_tag_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"damage": "+5%",
+				"max_stacks": "4",
+				"time": "1.5"
+			},
+			"specialRules": [
+				"veteran_improved_tag"
+			],
+			"buffs": [
+				{
+					"name": "veteran_improved_tag_debuff",
+					"via": "veteran_improved_tag",
+					"stats": {
+						"damage_taken_multiplier": 1.05
+					},
+					"maxStacks": 6
+				}
+			]
+		},
+		"veteran_improved_tag_dead_coherency_bonus": {
+			"archetype": "veteran",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_improved_tag_dead_coherency_bonus",
+			"descKey": "loc_talent_veteran_improved_tag_dead_coherency_bonus_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"damage": "+2.5%",
+				"duration": "10"
+			},
+			"specialRules": [
+				"veteran_improved_tag_dead_coherency_bonus"
+			],
+			"buffs": [
+				{
+					"name": "veteran_improved_tag_allied_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.025
+					},
+					"maxStacks": 4,
+					"duration": 10
+				},
+				{
+					"name": "veteran_improved_tag_allied_buff_increased_stacks",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.025
+					},
+					"maxStacks": 6,
+					"duration": 10
+				}
+			]
+		},
+		"veteran_improved_tag_more_damage": {
+			"archetype": "veteran",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_improved_tag_more_damage",
+			"descKey": "loc_talent_veteran_improved_tag_more_damage_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"max_stacks": "6"
+			},
+			"specialRules": [
+				"veteran_improved_tag_more_damage"
+			],
+			"buffs": [
+				{
+					"name": "veteran_improved_tag_debuff",
+					"via": "description",
+					"stats": {
+						"damage_taken_multiplier": 1.05
+					},
+					"maxStacks": 6
+				}
+			]
+		},
+		"veteran_increase_damage_after_sprinting": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_damage_damage_after_sprinting",
+			"descKey": "loc_talent_veteran_damage_damage_after_sprinting_or_sliding_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_2_1",
+			"formatValues": {
+				"base_damage": "+6.25%",
+				"duration": "10",
+				"stacks": "4"
+			},
+			"buffs": [
+				{
+					"name": "veteran_damage_after_sprinting_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.0625
+					},
+					"maxStacks": 4,
+					"duration": 10
+				}
+			]
+		},
+		"veteran_increase_damage_vs_elites": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_increase_damage_vs_elites",
+			"descKey": "loc_talent_veteran_increase_damage_vs_elites_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_2_1",
+			"formatValues": {
+				"damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_increase_elite_damage",
+					"via": "passive",
+					"stats": {
+						"damage_vs_elites": 0.15
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"veteran_increased_close_damage_after_combat_ability": {
+			"archetype": "veteran",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_ability_assault",
+			"descKey": "loc_talent_veteran_ability_assault_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_3",
+			"formatValues": {
+				"duration": "10",
+				"power": "+15%",
+				"talent_name": {
+					"loc": "loc_talent_veteran_invisibility_on_combat_ability"
+				}
+			},
+			"specialRules": [
+				"veteran_increased_close_damage_after_combat_ability"
+			],
+			"buffs": [
+				{
+					"name": "veteran_increased_close_damage_after_combat_ability",
+					"via": "talent",
+					"stats": {
+						"damage_near": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10
+				}
+			]
+		},
+		"veteran_increased_damage_based_on_range": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_increased_damage_based_on_range",
+			"descKey": "loc_talent_veteran_increased_damage_based_on_range_new_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_2_1",
+			"formatValues": {
+				"max_damage": "+20%",
+				"max_ranged_damage": "+25%",
+				"ranged_close": "12.5",
+				"ranged_damage": "+10%",
+				"ranged_far": "30"
+			},
+			"buffs": [
+				{
+					"name": "veteran_increase_ranged_far_damage",
+					"via": "passive",
+					"stats": {
+						"ranged_damage": 0.1,
+						"ranged_damage_far": 0.15
+					}
+				}
+			]
+		},
+		"veteran_increased_damage_coherency": {
+			"archetype": "veteran",
+			"node": "aura",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_damage_coherency",
+			"descKey": "loc_talent_veteran_damage_coherency_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_4_2",
+			"formatValues": {
+				"damage": "+7.5%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_damage_coherency",
+					"via": "coherency",
+					"stats": {
+						"damage": 0.075
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"veteran_increased_damage_when_flanking": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_2_tier_1_name_3",
+			"descKey": "loc_talent_zealot_increased_flanking_damage_description",
+			"formatValues": {
+				"damage": "+30%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_flanking_damage",
+					"via": "passive",
+					"stats": {
+						"flanking_damage": 0.3
+					},
+					"keywords": [
+						"allow_flanking"
+					]
+				}
+			]
+		},
+		"veteran_increased_melee_crit_chance_and_melee_finesse": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_increased_melee_crit_chance_and_melee_finesse",
+			"descKey": "loc_talent_veteran_increased_melee_crit_chance_and_melee_finesse_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tactical",
+			"formatValues": {
+				"crit_chance": "+10%",
+				"finesse": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_increased_melee_crit_chance_and_melee_finesse",
+					"via": "passive",
+					"stats": {
+						"melee_critical_strike_chance": 0.1,
+						"melee_finesse_modifier_bonus": 0.25
+					}
+				}
+			]
+		},
+		"veteran_increased_weakspot_damage": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_increased_weakspot_damage",
+			"descKey": "loc_talent_veteran_increased_weakspot_damage_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_base_1",
+			"formatValues": {
+				"damage": "+30%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_increased_weakspot_damage",
+					"via": "passive",
+					"stats": {
+						"weakspot_damage": 0.3
+					}
+				}
+			]
+		},
+		"veteran_increased_weakspot_power_after_combat_ability": {
+			"archetype": "veteran",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_ability_marksman",
+			"descKey": "loc_talent_veteran_ability_marksman_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_3",
+			"formatValues": {
+				"duration": "10",
+				"power": "+20%",
+				"talent_name": {
+					"loc": "loc_talent_veteran_invisibility_on_combat_ability"
+				}
+			},
+			"specialRules": [
+				"veteran_increased_weakspot_power_after_combat_ability"
+			],
+			"buffs": [
+				{
+					"name": "veteran_increased_weakspot_power_after_combat_ability",
+					"via": "talent",
+					"stats": {
+						"weakspot_power_level_modifier": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 10
+				}
+			]
+		},
+		"veteran_invisibility_on_combat_ability": {
+			"archetype": "veteran",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_invisibility_on_combat_ability",
+			"descKey": "loc_talent_veteran_invisibility_on_combat_ability_damage_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"cooldown": "40",
+				"damage": "+30%",
+				"damage_duration": "8",
+				"duration": "8",
+				"movement_speed": "+25%",
+				"talent_name": {
+					"loc": "loc_talent_veteran_invisibility_on_combat_ability"
+				}
+			},
+			"specialRules": [
+				"veteran_combat_ability_stealth"
+			],
+			"buffs": [
+				{
+					"name": "veteran_damage_bonus_leaving_invisibility",
+					"via": "description",
+					"stats": {
+						"damage": 0.3
+					},
+					"duration": 8
+				}
+			]
+		},
+		"veteran_kill_grants_damage_to_other_slot": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_kill_grants_damage_to_other_slot",
+			"descKey": "loc_talent_veteran_kill_grants_damage_to_other_slot_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tactical",
+			"formatValues": {
+				"damage": "+25%",
+				"duration": "6"
+			},
+			"buffs": [
+				{
+					"name": "veteran_melee_kills_grant_range_damage",
+					"via": "passive",
+					"procStats": {
+						"ranged_damage": 0.25
+					},
+					"duration": 6,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				},
+				{
+					"name": "veteran_ranged_kills_grant_melee_damage",
+					"via": "passive",
+					"procStats": {
+						"melee_damage": 0.25
+					},
+					"duration": 6,
+					"procEvents": [
+						"on_kill"
+					],
+					"conditional": true
+				},
+				{
+					"name": "veteran_melee_crits_increase_damage",
+					"via": "related_talents",
+					"procStats": {
+						"damage": 0.2
+					},
+					"duration": 6,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"veteran_ranged_power_out_of_melee": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_ranged_power_out_of_melee",
+			"descKey": "loc_talent_veteran_ranged_power_out_of_melee_new_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tactical",
+			"formatValues": {
+				"cooldown": "8",
+				"radius": "8",
+				"ranged_damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_ranged_power_out_of_melee",
+					"via": "passive",
+					"conditionalStats": {
+						"ranged_damage": 0.15
+					},
+					"procEvents": [
+						"on_player_hit_received"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"veteran_rending_bonus": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_rending_bonus",
+			"descKey": "loc_talent_veteran_rending_bonus_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"rending_multiplier": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_rending_bonus",
+					"via": "passive",
+					"stats": {
+						"rending_multiplier": 0.1
+					}
+				}
+			]
+		},
+		"veteran_replenish_toughness_and_boost_allies": {
+			"archetype": "veteran",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_replenish_toughness_and_boost_allies",
+			"descKey": "loc_talent_veteran_replenish_toughness_and_boost_allies_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_4_3",
+			"formatValues": {
+				"base_damage": "+15%",
+				"duration": "6",
+				"radius": "8",
+				"toughness": "15%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_replenish_toughness_of_ally_close_to_victim_damage_buff",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 6
+				}
+			]
+		},
+		"veteran_snipers_focus": {
+			"archetype": "veteran",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_snipers_focus",
+			"descKey": "loc_talent_veteran_snipers_focus_duration_desc",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"duration": "5",
+				"grace_time": "6",
+				"grace_time_hit": "3",
+				"max_stacks": "10",
+				"power": "+7.5%",
+				"reload_speed": "+1%",
+				"stacks": "3"
+			},
+			"buffs": [
+				{
+					"name": "veteran_snipers_focus_stat_buff",
+					"via": "related_talents",
+					"stats": {
+						"ranged_finesse_modifier_bonus": 0.075
+					},
+					"maxStacks": 10,
+					"duration": 5,
+					"conditional": true
+				},
+				{
+					"name": "veteran_snipers_focus_stat_buff_increased_stacks",
+					"via": "related_talents",
+					"stats": {
+						"ranged_finesse_modifier_bonus": 0.075
+					},
+					"maxStacks": 15,
+					"duration": 5,
+					"conditional": true
+				},
+				{
+					"name": "veteran_snipers_focus_rending_buff",
+					"via": "veteran_snipers_focus_stat_buff",
+					"stats": {
+						"rending_multiplier": 0.15
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"veteran_snipers_focus_rending_bonus": {
+			"archetype": "veteran",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_snipers_focus_rending_bonus",
+			"descKey": "loc_talent_veteran_snipers_focus_rending_bonus_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"rending": "+15%",
+				"stacks": "10"
+			},
+			"specialRules": [
+				"veteran_snipers_focus_rending_bonus"
+			],
+			"buffs": [
+				{
+					"name": "veteran_snipers_focus_rending_buff",
+					"via": "description",
+					"stats": {
+						"rending_multiplier": 0.15
+					},
+					"maxStacks": 1
+				}
+			]
+		},
+		"veteran_weapon_switch_passive": {
+			"archetype": "veteran",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_veteran_weapon_switch",
+			"descKey": "loc_talent_veteran_weapon_switch_new_description",
+			"icon": "content/ui/textures/icons/talents/veteran_2/veteran_2_tier_1_2",
+			"formatValues": {
+				"dodge_modifier": "10%",
+				"melee_attack_speed": "+15%",
+				"melee_duration": "10",
+				"melee_stacks": "1",
+				"ranged_attack_speed": "+2%",
+				"ranged_crit_chance": "+33%",
+				"ranged_duration": "10",
+				"ranged_stacks": "10",
+				"reload_speed": "2%"
+			},
+			"buffs": [
+				{
+					"name": "veteran_weapon_switch_ranged_buff",
+					"via": "related_talents",
+					"stats": {
+						"ranged_attack_speed": 0.02
+					},
+					"conditionalStats": {
+						"ranged_critical_strike_chance": 0.33
+					},
+					"maxStacks": 10,
+					"duration": 10,
+					"procEvents": [
+						"on_kill",
+						"on_shoot"
+					],
+					"conditional": true
+				},
+				{
+					"name": "veteran_weapon_switch_melee_buff",
+					"via": "description",
+					"stats": {
+						"melee_attack_speed": 0.15
+					},
+					"maxStacks": 1,
+					"duration": 10,
+					"procEvents": [
+						"on_kill"
+					]
+				}
+			]
+		},
+		"base_melee_damage_node_buff_medium_4": {
+			"archetype": "zealot",
+			"node": "stat",
+			"maxPoints": 1,
+			"locKey": "loc_talent_melee_damage_boost_medium",
+			"descKey": "loc_talent_melee_damage_boost_medium_desc",
+			"formatValues": {
+				"melee_damage": "+10%"
+			},
+			"buffs": [
+				{
+					"name": "player_melee_damage_node_buff_medium_4",
+					"via": "passive",
+					"stats": {
+						"melee_damage": 0.1
+					},
+					"tiers": [
+						{
+							"stats": {
+								"melee_damage": 0.1
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.2
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.3
+							}
+						},
+						{
+							"stats": {
+								"melee_damage": 0.4
+							}
+						}
+					]
+				}
+			]
+		},
+		"zealot_attack_speed": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_attack_speed",
+			"descKey": "loc_talent_zealot_speed_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_base_4",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"movement_speed": "+5%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_increased_melee_attack_speed",
+					"via": "passive",
+					"stats": {
+						"melee_attack_speed": 0.1
+					}
+				}
+			]
+		},
+		"zealot_attack_speed_post_ability": {
+			"archetype": "zealot",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_talent_maniac_attack_speed_after_dash",
+			"descKey": "loc_talent_zealot_attack_speed_after_dash_new_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_tier_6_2",
+			"formatValues": {
+				"attack_speed": "+20%",
+				"cooldown": "30",
+				"damage": "+25%",
+				"rending": "+100%",
+				"talent_name": {
+					"loc": "loc_talent_zealot_2_combat"
+				},
+				"time": "10",
+				"toughness": "50%"
+			},
+			"specialRules": [
+				"zealot_combat_ability_dash"
+			],
+			"buffs": [
+				{
+					"name": "zealot_combat_ability_attack_speed_increase",
+					"via": "related_talents",
+					"stats": {
+						"attack_speed": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 11
+				},
+				{
+					"name": "zealot_combat_ability_attack_speed_increased_duration",
+					"via": "related_talents",
+					"stats": {
+						"attack_speed": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 21
+				}
+			]
+		},
+		"zealot_backstab_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_increased_backstab_damage",
+			"descKey": "loc_talent_zealot_backstab_flanking_damage_all_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_1/zealot_1_base_1",
+			"formatValues": {
+				"damage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_backstab_damage",
+					"via": "passive",
+					"stats": {
+						"backstab_damage": 0.25,
+						"flanking_damage": 0.25
+					},
+					"keywords": [
+						"allow_backstabbing",
+						"allow_flanking"
+					]
+				}
+			]
+		},
+		"zealot_backstab_periodic_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_backstab_periodic_damage",
+			"descKey": "loc_talent_zealot_backstab_periodic_damage_desc",
+			"formatValues": {
+				"cooldown": "8",
+				"damage": "+50%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_backstab_periodic_damage",
+					"via": "passive",
+					"conditionalStats": {
+						"backstab_damage": 0.5
+					},
+					"keywords": [
+						"allow_backstabbing"
+					],
+					"cooldown": 8,
+					"procEvents": [
+						"on_hit"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"zealot_bled_enemies_take_more_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_bled_enemies_take_more_damage",
+			"descKey": "loc_talent_zealot_bled_enemies_take_more_damage_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_2_3",
+			"formatValues": {
+				"damage_taken": "+15%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "zealot_bled_enemies_take_more_damage_effect",
+					"via": "related_talents",
+					"stats": {
+						"damage_taken_multiplier": 1.15
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"zealot_channel_grants_damage": {
+			"archetype": "zealot",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_zealot_channel_grants_offensive_buff",
+			"descKey": "loc_talent_zealot_zealot_channel_offensive_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_base_3",
+			"formatValues": {
+				"damage": "+6%",
+				"duration": "10",
+				"max_stacks": "5",
+				"stacks": "5",
+				"talent_name": {
+					"loc": "loc_talent_zealot_bolstering_prayer"
+				}
+			},
+			"specialRules": [
+				"zealot_channel_grants_offensive_buff"
+			],
+			"buffs": [
+				{
+					"name": "zealot_channel_damage",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.06
+					},
+					"maxStacks": 5,
+					"duration": 10
+				}
+			]
+		},
+		"zealot_crits_apply_bleed": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_bleed_melee_crit_chance",
+			"descKey": "loc_talent_zealot_bleed_melee_crit_chance_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_tier_2_1",
+			"formatValues": {
+				"crit_chance": "+10%",
+				"duration": "3",
+				"max_stacks": "3"
+			},
+			"buffs": [
+				{
+					"name": "zealot_bleeding_crits_effect",
+					"via": "related_talents",
+					"stats": {
+						"melee_critical_strike_chance": 0.1
+					},
+					"maxStacks": 3,
+					"duration": 3
+				}
+			]
+		},
+		"zealot_damage_vs_elites": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_damage_vs_elites",
+			"descKey": "loc_talent_zealot_damage_vs_elites_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_2_3",
+			"formatValues": {
+				"damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_damage_vs_elites",
+					"via": "passive",
+					"stats": {
+						"damage_vs_elites": 0.15
+					}
+				}
+			]
+		},
+		"zealot_damage_vs_nonthreat": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_damage_vs_nonthreat",
+			"descKey": "loc_talent_zealot_damage_vs_nonthreat_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_2_3",
+			"formatValues": {
+				"damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_damage_vs_nonthreat",
+					"via": "passive",
+					"stats": {
+						"damage_vs_nonthreat": 0.2
+					}
+				}
+			]
+		},
+		"zealot_dmg_vs_burning_electrocuted": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_dmg_vs_burning_electrocuted",
+			"descKey": "loc_talent_zealot_dmg_vs_burning_electrocuted_desc",
+			"formatValues": {
+				"damage": "+15%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_dmg_vs_burning_electrocuted",
+					"via": "passive",
+					"stats": {
+						"damage_vs_burning": 0.15,
+						"damage_vs_electrocuted": 0.15
+					}
+				}
+			]
+		},
+		"zealot_elite_kills_empowers": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_elite_kills_empowers",
+			"descKey": "loc_talent_zealot_elite_kills_empowers_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_2_3",
+			"formatValues": {
+				"damage": "+10%",
+				"duration": "5",
+				"toughness": "15%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_elite_kills_empowers_effect",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"zealot_fanatic_rage": {
+			"archetype": "zealot",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_fanatic_rage",
+			"descKey": "loc_talent_zealot_fanatic_rage_crit_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_base_1",
+			"formatValues": {
+				"crit_chance": "+15%",
+				"duration": "8",
+				"max_stacks": "25",
+				"radius": "25",
+				"talent_name": {
+					"loc": "loc_talent_zealot_fanatic_rage"
+				}
+			},
+			"specialRules": [
+				"zealot_preacher_crits_grants_stack"
+			],
+			"buffs": [
+				{
+					"name": "zealot_fanatic_rage_minor",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8
+				},
+				{
+					"name": "zealot_fanatic_rage_shared",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8
+				},
+				{
+					"name": "zealot_fanatic_rage_buff",
+					"via": "zealot_fanatic_rage",
+					"stats": {
+						"critical_strike_chance": 0.15
+					},
+					"conditionalStats": {
+						"critical_strike_chance": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8,
+					"conditional": true
+				}
+			]
+		},
+		"zealot_fanatic_rage_improved": {
+			"archetype": "zealot",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_fanatic_rage_improved",
+			"descKey": "loc_talent_zealot_fanatic_rage_improved_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_5_2",
+			"formatValues": {
+				"crit_chance": "+10%",
+				"talent_name": {
+					"loc": "loc_talent_zealot_fanatic_rage"
+				}
+			},
+			"specialRules": [
+				"zealot_preacher_increased_crit_chance"
+			],
+			"buffs": [
+				{
+					"name": "zealot_fanatic_rage_major",
+					"via": "related_talents",
+					"stats": {
+						"critical_strike_chance": 0.066666666666667
+					},
+					"maxStacks": 1,
+					"duration": 8
+				},
+				{
+					"name": "zealot_fanatic_rage_buff",
+					"via": "special_rule:zealot_preacher_increased_crit_chance",
+					"conditionalStats": {
+						"critical_strike_chance": 0.1
+					},
+					"maxStacks": 1,
+					"duration": 8,
+					"conditional": true
+				}
+			]
+		},
+		"zealot_hits_grant_stacking_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_increased_damage_stacks_on_hit",
+			"descKey": "loc_talent_zealot_increased_damage_stacks_on_hit_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_tier_5_1",
+			"formatValues": {
+				"amount": "5",
+				"damage": "+4%",
+				"time": "5"
+			},
+			"buffs": [
+				{
+					"name": "zealot_stacking_melee_damage_effect",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.04
+					},
+					"maxStacks": 5,
+					"duration": 5
+				}
+			]
+		},
+		"zealot_increase_ranged_close_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_ranged_damage_increased_to_close",
+			"descKey": "loc_talent_zealot_ranged_damage_increased_to_close_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_tier_5_1_b",
+			"formatValues": {
+				"damage": "+25%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_close_ranged_damage",
+					"via": "passive",
+					"conditionalStats": {
+						"damage_near": 0.25
+					},
+					"conditional": true
+				}
+			]
+		},
+		"zealot_increased_crit_and_weakspot_damage_after_dodge": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_increased_finesse_post_dodge",
+			"descKey": "loc_talent_zealot_duelist_new_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_1/zealot_1_tier_1_1",
+			"formatValues": {
+				"damage": "+50%",
+				"duration": "3"
+			},
+			"buffs": [
+				{
+					"name": "zealot_critstrike_damage_on_dodge",
+					"via": "passive",
+					"procStats": {
+						"finesse_modifier_bonus": 0.5
+					},
+					"duration": 3,
+					"procEvents": [
+						"on_successful_dodge"
+					]
+				}
+			]
+		},
+		"zealot_increased_damage_vs_resilient": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_3_passive_2",
+			"descKey": "loc_talent_zealot_3_passive_2_description",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_base_2",
+			"formatValues": {
+				"damage": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_preacher_damage_vs_disgusting",
+					"via": "passive",
+					"stats": {
+						"disgustingly_resilient_damage": 0.2,
+						"resistant_damage": 0.2
+					}
+				}
+			]
+		},
+		"zealot_increased_duration": {
+			"archetype": "zealot",
+			"node": "ability_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_increased_stealth_duration",
+			"descKey": "loc_talent_zealot_stealth_duration_threat_damage_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_1/zealot_1_tier_5_1",
+			"formatValues": {
+				"buff_duration": "5",
+				"damage": "50%",
+				"duration": "2",
+				"talent_name": {
+					"loc": "loc_ability_zealot_stealth"
+				},
+				"threat": "-75%"
+			},
+			"specialRules": [
+				"zealot_increased_duration",
+				"zealot_combat_ability_stealth"
+			],
+			"buffs": [
+				{
+					"name": "zealot_decrease_threat_increase_backstab_damage",
+					"via": "related_talents",
+					"stats": {
+						"backstab_damage": 0.5
+					},
+					"maxStacks": 1,
+					"duration": 5
+				}
+			]
+		},
+		"zealot_martyrdom": {
+			"archetype": "zealot",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_martyrdom",
+			"descKey": "loc_talent_zealot_martyrdom_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_base_3",
+			"formatValues": {
+				"damage": "+10%",
+				"max_wounds": "5"
+			},
+			"specialRules": [
+				"zealot_martyrdom"
+			],
+			"buffs": [
+				{
+					"name": "zealot_martyrdom_base",
+					"via": "passive",
+					"lerpedStats": {
+						"melee_damage": {
+							"max": 0.5,
+							"min": 0
+						}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"zealot_martyrdom_grants_attack_speed": {
+			"archetype": "zealot",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_attack_speed_per_martyrdom",
+			"descKey": "loc_talent_zealot_attack_speed_per_martyrdom_upd_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_tier_2_3",
+			"formatValues": {
+				"attack_speed": "+6%",
+				"talent_name": {
+					"loc": "loc_talent_zealot_martyrdom"
+				}
+			},
+			"buffs": [
+				{
+					"name": "zealot_martyrdom_attack_speed",
+					"via": "passive",
+					"lerpedStats": {
+						"melee_attack_speed": {
+							"max": 0.3,
+							"min": 0
+						}
+					},
+					"maxStacks": 1,
+					"conditional": true
+				}
+			]
+		},
+		"zealot_more_damage_when_low_on_stamina": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_increased_damage_on_low_stamina",
+			"descKey": "loc_talent_zealot_damage_based_on_stamina_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_1/zealot_1_tier_1_2",
+			"formatValues": {
+				"damage": "+20%",
+				"duration": "5",
+				"strength": "+20%"
+			},
+			"buffs": [
+				{
+					"name": "zealot_more_power_when_low_on_stamina",
+					"via": "passive",
+					"lerpedStats": {
+						"melee_damage": {
+							"max": 0.2,
+							"min": 0
+						}
+					},
+					"conditional": true
+				},
+				{
+					"name": "zealot_melee_damage_on_stamina_depleted",
+					"via": "talent",
+					"procStats": {
+						"melee_damage": 0.2
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_stamina_depleted"
+					]
+				}
+			]
+		},
+		"zealot_multi_hits_increase_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_3_tier_2_ability_1",
+			"descKey": "loc_talent_zealot_3_tier_2_ability_1_description",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_2_1",
+			"formatValues": {
+				"damage": "+5%",
+				"max_stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "zealot_preacher_melee_increase_next_melee_proc",
+					"via": "passive",
+					"lerpedStats": {
+						"melee_damage": {
+							"max": 0.25,
+							"min": 0
+						}
+					},
+					"procEvents": [
+						"on_sweep_finish"
+					],
+					"conditional": true
+				}
+			]
+		},
+		"zealot_offensive_vs_many": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_offensive_vs_many",
+			"descKey": "loc_talent_zealot_offensive_vs_many_desc",
+			"formatValues": {
+				"cleave": "+10%",
+				"damage": "+2%",
+				"num_enemies": "2",
+				"range": "5",
+				"stacks": "5"
+			},
+			"buffs": [
+				{
+					"name": "zealot_offensive_vs_many",
+					"via": "passive",
+					"lerpedStats": {
+						"damage": {
+							"max": 0.1,
+							"min": 0
+						}
+					},
+					"conditional": true
+				}
+			]
+		},
+		"zealot_push_attacks_attack_speed": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_damage_after_heavy_attack",
+			"descKey": "loc_talent_zealot_push_attacks_attack_speed_desc",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "zealot_push_attacks_attack_speed",
+					"via": "passive",
+					"procStats": {
+						"melee_attack_speed": 0.1
+					},
+					"duration": 5,
+					"procEvents": [
+						"on_action_finish",
+						"on_hit",
+						"on_push_finish",
+						"on_sweep_finish",
+						"on_sweep_start"
+					]
+				}
+			]
+		},
+		"zealot_quickness_passive": {
+			"archetype": "zealot",
+			"node": "keystone",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_quickness",
+			"descKey": "loc_talent_zealot_quickness_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_2/zealot_2_base_3",
+			"formatValues": {
+				"damage_modifier": "+1%",
+				"duration": "6",
+				"max_stacks": "20",
+				"melee_attack_speed": "+1%",
+				"ranged_attack_speed": "+1%",
+				"talent_name": {
+					"loc": "loc_talent_zealot_quickness"
+				}
+			},
+			"buffs": [
+				{
+					"name": "zealot_quickness_active",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.01,
+						"melee_attack_speed": 0.01,
+						"ranged_attack_speed": 0.01
+					},
+					"maxStacks": 20,
+					"duration": 6
+				},
+				{
+					"name": "zealot_quickness_active_increased_duration",
+					"via": "related_talents",
+					"stats": {
+						"damage": 0.01,
+						"melee_attack_speed": 0.01,
+						"ranged_attack_speed": 0.01
+					},
+					"maxStacks": 20,
+					"duration": 10
+				}
+			]
+		},
+		"zealot_resist_death_ability": {
+			"archetype": "zealot",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_resist_death_ability",
+			"descKey": "loc_talent_zealot_resist_death_ability_offensive_desc",
+			"formatValues": {
+				"attack_speed": "+10%",
+				"damage": "+10%",
+				"duration": "4",
+				"relic_name": {
+					"loc": "loc_talent_zealot_bolstering_prayer"
+				},
+				"stealth_name": {
+					"loc": "loc_ability_zealot_stealth"
+				}
+			},
+			"specialRules": [
+				"zealot_resist_death_ability"
+			],
+			"buffs": [
+				{
+					"name": "zealot_resist_death_offensive",
+					"via": "passive",
+					"conditionalStats": {
+						"attack_speed": 0.1,
+						"damage": 0.1
+					},
+					"conditional": true
+				}
+			]
+		},
+		"zealot_stacking_melee_damage_after_dodge": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_stacking_melee_damage_after_dodge",
+			"descKey": "loc_talent_zealot_stacking_melee_damage_after_dodge_desc",
+			"icon": "content/ui/textures/icons/talents/zealot_3/zealot_3_tier_2_3",
+			"formatValues": {
+				"damage": "+5%",
+				"duration": "8",
+				"stacks": "3"
+			},
+			"buffs": [
+				{
+					"name": "zealot_stacking_melee_damage_after_dodge_effect",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.05
+					},
+					"maxStacks": 3,
+					"duration": 8
+				}
+			]
+		},
+		"zealot_stealth": {
+			"archetype": "zealot",
+			"node": "ability",
+			"maxPoints": 1,
+			"locKey": "loc_ability_zealot_stealth",
+			"descKey": "loc_ability_zealot_stealth_rending_description",
+			"formatValues": {
+				"backstab_damage": "+150%",
+				"cooldown": "30",
+				"crit_chance": "+100%",
+				"duration": "3",
+				"finesse_damage": "+150%",
+				"movement_speed": "+20%",
+				"rending": "+100%",
+				"talent_name": {
+					"loc": "loc_ability_zealot_stealth"
+				}
+			},
+			"specialRules": [
+				"zealot_combat_ability_stealth"
+			],
+			"buffs": [
+				{
+					"name": "zealot_invisibility",
+					"via": "talent",
+					"stats": {
+						"backstab_damage": 1.5,
+						"critical_strike_chance": 1,
+						"finesse_modifier_bonus": 1.5,
+						"flanking_damage": 1.5,
+						"melee_rending_multiplier": 1
+					},
+					"keywords": [
+						"allow_backstabbing",
+						"allow_flanking"
+					],
+					"duration": 3,
+					"procEvents": [
+						"on_action_start",
+						"on_hit",
+						"on_pull_up",
+						"on_remove_net",
+						"on_rescue",
+						"on_revive",
+						"on_shoot"
+					]
+				},
+				{
+					"name": "zealot_invisibility_increased_duration",
+					"via": "related_talents",
+					"stats": {
+						"backstab_damage": 1.5,
+						"critical_strike_chance": 1,
+						"finesse_modifier_bonus": 1.5,
+						"flanking_damage": 1.5,
+						"melee_rending_multiplier": 1
+					},
+					"keywords": [
+						"allow_backstabbing",
+						"allow_flanking"
+					],
+					"duration": 5,
+					"procEvents": [
+						"on_action_start",
+						"on_hit",
+						"on_pull_up",
+						"on_remove_net",
+						"on_rescue",
+						"on_revive",
+						"on_shoot"
+					]
+				}
+			]
+		},
+		"zealot_weapon_special_damage": {
+			"archetype": "zealot",
+			"node": "default",
+			"maxPoints": 1,
+			"locKey": "loc_talent_zealot_weapon_special_damage",
+			"descKey": "loc_talent_zealot_weapon_special_damage_desc",
+			"formatValues": {
+				"damage": "+20%",
+				"duration": "5"
+			},
+			"buffs": [
+				{
+					"name": "zealot_weapon_special_damage_effect",
+					"via": "related_talents",
+					"stats": {
+						"melee_damage": 0.2
+					},
+					"maxStacks": 1,
+					"duration": 5,
+					"procEvents": [
+						"on_sweep_finish"
+					]
+				}
+			]
+		}
+	}
+}
