@@ -9,12 +9,12 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build && wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc --check",
+		"build": "vite build && wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc --include-main-module=false --check",
 		"preview": "wrangler dev .svelte-kit/cloudflare/_worker.js --port 4173",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"gen": "vite build && wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc && cd workers/board && wrangler types",
+		"gen": "vite build && wrangler types -c wrangler.jsonc -c workers/board/wrangler.jsonc --include-main-module=false && cd workers/board && wrangler types",
 		"dev:board": "wrangler dev -c workers/board/wrangler.jsonc",
 		"deploy:board": "wrangler deploy -c workers/board/wrangler.jsonc"
 	},
