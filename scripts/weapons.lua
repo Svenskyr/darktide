@@ -58,6 +58,7 @@ local DamageProfileSettings = require("scripts/settings/damage/damage_profile_se
 local PowerLevelSettings = require("scripts/settings/damage/power_level_settings")
 local Action = require("scripts/utilities/action/action")
 local WeaponTraitTemplates = require("scripts/settings/equipment/weapon_templates/weapon_trait_templates/weapon_trait_templates")
+local WeaponHandlingTemplates = require("scripts/settings/equipment/weapon_handling_templates/weapon_handling_templates")
 
 -- Shared tables, by identity, to write as names.
 local profile_names, explosion_names = {}, {}
@@ -74,7 +75,8 @@ end
 
 -- Stat trait templates (the tweaks a stat makes to an action's profile), by
 -- type. Weapons share them, so they are written once each.
-local TWEAK_TYPES = { "damage", "explosion" }
+-- weapon_handling is kept for its crit chance (critical_strike.chance_modifier).
+local TWEAK_TYPES = { "damage", "explosion", "weapon_handling" }
 local tweak_names, used_tweaks = {}, {}
 for _, type_name in ipairs(TWEAK_TYPES) do
 	tweak_names[type_name] = {}
@@ -202,6 +204,15 @@ for name, template in pairs(WeaponTemplates) do
 					end
 				end
 				local ok, explosion = pcall(Action.explosion_template, action)
+				-- The action's crit chance bonus: a number, or lerp_basic and
+				-- lerp_perfect for a stat to move it between.
+				-- The registry renames it to "<action>_<template>" (WeaponTweakTemplates.preparse_weapon_template).
+				local handling_name = type(action.weapon_handling_template) == "string" and action.weapon_handling_template or nil
+				if handling_name and not WeaponHandlingTemplates[handling_name] and handling_name:sub(1, #action_name + 1) == action_name .. "_" then
+					handling_name = handling_name:sub(#action_name + 2)
+				end
+				local handling = handling_name and WeaponHandlingTemplates[handling_name]
+				local crit = type(handling) == "table" and type(handling.critical_strike) == "table" and handling.critical_strike.chance_modifier or nil
 				actions[action_name] = {
 					kind = action.kind,
 					damage_type = type(action.damage_type) == "string" and action.damage_type or nil,
@@ -211,6 +222,7 @@ for name, template in pairs(WeaponTemplates) do
 					profiles = profiles,
 					explosions = explosions,
 					chain = chain,
+					crit_chance = crit,
 				}
 			end
 		end

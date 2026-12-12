@@ -63,8 +63,8 @@
 			color: var(--muted-foreground);
 		}
 		.ui-toggle-group-item[data-state='on'] {
-			background: var(--accent);
-			color: var(--accent-foreground);
+			background: oklch(0.82 0.13 210);
+			color: black;
 		}
 		.ui-toggle-group-item:focus-visible {
 			position: relative;

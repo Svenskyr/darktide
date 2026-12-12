@@ -39,6 +39,7 @@ interface RawAction {
 	profiles?: { path: string; profile: string }[];
 	explosions?: { path: string; template: string }[];
 	chain?: Record<string, string>;
+	crit_chance?: number | { lerp_basic: number; lerp_perfect: number };
 }
 
 interface RawWeapon {
@@ -48,7 +49,7 @@ interface RawWeapon {
 	base_stats: Record<string, Partial<Record<TweakType, Record<string, RawTweakRef>>>>;
 }
 
-type TweakType = 'damage' | 'explosion';
+type TweakType = 'damage' | 'explosion' | 'weapon_handling';
 /** Trait template names a stat applies to an action, and to single profiles of it. */
 interface RawTweakRef {
 	templates?: string[] | Record<string, never>;
@@ -79,10 +80,13 @@ const raw: Raw = JSON.parse(await $`luajit ${root}scripts/weapons.lua ${source} 
 const version = (await $`git -C ${source} log -1 --format=%s`.text()).trim();
 
 /** A stat's trait templates for one action, or nothing if it has none. */
-function tweakRef(ref: RawTweakRef | undefined) {
-	const templates = list(ref?.templates);
-	const overrides = ref?.overrides && Object.fromEntries(Object.entries(ref.overrides).map(([p, t]) => [p, list(t)]));
-	if (!templates.length && !overrides) return undefined;
+function tweakRef(type: TweakType, ref: RawTweakRef | undefined) {
+	const known = (names: string[] | Record<string, never> | undefined) => list(names).filter((n) => n in (raw.tweaks[type] ?? {}));
+	const templates = known(ref?.templates);
+	const overrides =
+		ref?.overrides &&
+		Object.fromEntries(Object.entries(ref.overrides).map(([p, t]) => [p, known(t)] as const).filter(([, t]) => t.length));
+	if (!templates.length && !(overrides && Object.keys(overrides).length)) return undefined;
 	return { templates, ...(overrides && { overrides }) };
 }
 
@@ -112,9 +116,19 @@ function damagingAction(actions: Record<string, RawAction>, start: string): stri
 
 const GROUPS = ['primary', 'secondary', 'special'] as const;
 
+// Weapon handling templates are kept only for crit chance; drop their other rows
+// (time scale, fire rate) and the templates left with none.
+const TWEAK_TYPES = ['damage', 'explosion', 'weapon_handling'] as const;
+const isCritRow = (row: unknown) => Array.isArray(row) && row[0] === 'critical_strike';
+for (const [name, rows] of Object.entries(raw.tweaks.weapon_handling ?? {})) {
+	const kept = (rows as unknown[]).filter(isCritRow) as TweakRow[];
+	if (kept.length) raw.tweaks.weapon_handling[name] = kept;
+	else delete raw.tweaks.weapon_handling[name];
+}
+
 const usedProfiles = new Set<string>();
 const usedExplosions = new Set<string>();
-const usedTweaks = { damage: new Set<string>(), explosion: new Set<string>() };
+const usedTweaks = { damage: new Set<string>(), explosion: new Set<string>(), weapon_handling: new Set<string>() };
 const weapons: Record<string, unknown> = {};
 const missing: string[] = [];
 
@@ -144,7 +158,10 @@ for (const mark of Object.keys(WEAPONS).sort()) {
 			main: main.length ? main : undefined,
 			explosion: a.explosion,
 			profiles,
-			explosions: explosions.length ? explosions : undefined
+			explosions: explosions.length ? explosions : undefined,
+			// A number, or [basic, perfect] for a stat to lerp between, as profiles store lerped values.
+			critChance:
+				typeof a.crit_chance === 'object' ? [a.crit_chance.lerp_basic, a.crit_chance.lerp_perfect] : a.crit_chance || undefined
 		};
 	}
 
@@ -168,7 +185,7 @@ for (const mark of Object.keys(WEAPONS).sort()) {
 	const stats: Record<string, unknown> = {};
 	for (const [stat, def] of Object.entries(w.base_stats).sort(([x], [y]) => x.localeCompare(y))) {
 		const entry: Record<string, unknown> = {};
-		for (const type of ['damage', 'explosion'] as const) {
+		for (const type of TWEAK_TYPES) {
 			const byAction = def[type];
 			if (!byAction || Array.isArray(byAction)) continue;
 			// Only for actions that deal damage: some stats also name actions
@@ -177,7 +194,7 @@ for (const mark of Object.keys(WEAPONS).sort()) {
 			const resolved = Object.fromEntries(
 				Object.entries(byAction)
 					.filter(([action]) => action in actions)
-					.map(([action, ref]) => [action, tweakRef(ref)] as const)
+					.map(([action, ref]) => [action, tweakRef(type, ref)] as const)
 					.filter(([, t]) => t)
 			);
 			for (const t of Object.values(resolved)) {
@@ -229,7 +246,8 @@ const data = {
 	// range the stat moves that value's lerp position through.
 	tweaks: {
 		damage: pick(raw.tweaks.damage, usedTweaks.damage),
-		explosion: pick(raw.tweaks.explosion, usedTweaks.explosion)
+		explosion: pick(raw.tweaks.explosion, usedTweaks.explosion),
+		weapon_handling: pick(raw.tweaks.weapon_handling, usedTweaks.weapon_handling)
 	},
 	profiles: Object.fromEntries(Object.entries(pick(raw.profiles, usedProfiles)).map(([n, p]) => [n, cleanProfile(p)])),
 	explosions: pick(raw.explosions, usedExplosions)

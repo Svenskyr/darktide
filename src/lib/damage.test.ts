@@ -199,6 +199,19 @@ describe('hits to kill and cleave', () => {
 		expect(hitsToKill([health / 2, health / 4], mauler, 'damnation')).toBe(3);
 	});
 
+	test('instakill: a hit leaving less health than its damage kills', () => {
+		const health = enemyHealth(mauler, 'damnation');
+		const instakill = { instakill: true };
+		// Over half: one hit. Exactly half leaves health equal to the damage: no.
+		expect(hitsToKill(health * 0.51, mauler, 'damnation', instakill)).toBe(1);
+		expect(hitsToKill(health / 2, mauler, 'damnation', instakill)).toBe(2);
+		// A quarter: after 3 hits a quarter is left, equal to the hit, so still 4.
+		expect(hitsToKill(health / 4, mauler, 'damnation', instakill)).toBe(4);
+		// 30%: 4 hits plain; after 3, 10% is left, less than 30%: 3.
+		expect(hitsToKill(health * 0.3, mauler, 'damnation')).toBe(4);
+		expect(hitsToKill(health * 0.3, mauler, 'damnation', instakill)).toBe(3);
+	});
+
 	test('a breed’s max hit clamps damage per hit', () => {
 		const captain = ENEMIES.renegade_twin_captain;
 		expect(captain.maxHitPercent).toBe(0.2);

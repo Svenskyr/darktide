@@ -63,11 +63,23 @@ interface RawTalent {
 	buffs: { name: string; via: string; gate?: Gate }[] | Record<string, never>;
 }
 
+interface RawNode {
+	/** The node's widget name, which parents refer to. */
+	id: string;
+	talent: string;
+	type: string;
+	cost: number;
+	max_points: number;
+	x: number;
+	y: number;
+	parents: string[] | Record<string, never>;
+}
+
 interface Raw {
 	archetypes: Record<
 		string,
 		{
-			nodes: { talent: string; type: string; cost: number; max_points: number }[];
+			nodes: RawNode[];
 			talents: Record<string, RawTalent>;
 		}
 	>;
@@ -116,6 +128,15 @@ const DAMAGE_KEYWORDS = new Set([
 	'guaranteed_wind_slash_critical_strike',
 	'weakspot_hit_gains_armor_penetration'
 ]);
+
+// Buffs that change damage through a proc_func rather than a stat or keyword,
+// kept with a made-up keyword (not one of the game's) the calculator acts on.
+// They apply on every qualifying hit, so their proc events are left out.
+const EFFECT_BUFFS: Record<string, string> = {
+	// Hyper-Critical: a melee crit kills a human-sized enemy left with less
+	// health than the hit's damage.
+	broker_passive_melee_crit_instakill: 'melee_crit_instakill'
+};
 
 // Talents tied to all of a buff by a link talents.lua can only see part of.
 const WHOLE_BUFFS: Record<string, string[]> = {
@@ -191,6 +212,9 @@ function pickBuff(name: string, via: string, gate: Gate | undefined) {
 			: [...list(b.keywords), ...list(b.conditional_keywords), ...list(b.proc_keywords)]
 	).filter((k) => DAMAGE_KEYWORDS.has(k));
 
+	const effect = EFFECT_BUFFS[name];
+	if (effect) return { name, via, keywords: [effect] };
+
 	if (!Object.keys(fields).length && !tiers.length && !multiplied.length && !keywords.length) return undefined;
 
 	for (const stats of [...Object.values(fields), ...tiers.flatMap((t) => Object.values(t))])
@@ -238,8 +262,42 @@ function talentText(archetype: string, name: string) {
 	return { name: t.title, description: description.replace(/ {2,}/g, ' ').trim() };
 }
 
+// The node types a modifier hangs from: the nearest ancestor of that type is
+// the talent it modifies (Rampage! for Channelled Aggression).
+const MODIFIES: Record<string, string[]> = {
+	ability_modifier: ['ability'],
+	// The Sister Novitiate's choice modifiers hang from an ability_choice node.
+	ability_choice_modifier: ['ability_choice', 'ability'],
+	keystone_modifier: ['keystone'],
+	tactical_modifier: ['tactical']
+};
+
+/** The talent a modifier node modifies, by walking up its parents breadth first. */
+function modifiedTalent(nodes: RawNode[], node: RawNode): string | undefined {
+	const want = MODIFIES[node.type];
+	if (!want) return undefined;
+	const byId = new Map(nodes.map((n) => [n.id, n]));
+	const seen = new Set<string>();
+	let frontier = list(node.parents);
+	while (frontier.length) {
+		const next: string[] = [];
+		for (const id of frontier) {
+			if (seen.has(id)) continue;
+			seen.add(id);
+			const n = byId.get(id);
+			if (!n) continue;
+			if (want.includes(n.type)) return n.talent;
+			next.push(...list(n.parents));
+		}
+		frontier = next;
+	}
+	return undefined;
+}
+
 const missingText: string[] = [];
 const talents: Record<string, unknown> = {};
+// How many times each base stat node sits on each archetype's tree.
+const statNodeCounts: Record<string, Record<string, number>> = {};
 const counts: Record<string, number> = {};
 for (const [archetype, { nodes, talents: defs }] of Object.entries(raw.archetypes)) {
 	for (const [name, t] of Object.entries(defs)) {
@@ -259,10 +317,18 @@ for (const [archetype, { nodes, talents: defs }] of Object.entries(raw.archetype
 		const specialRules = list(t.special_rules);
 		const loc = talentText(archetype, name);
 		if (!loc) missingText.push(`${archetype}/${name}`);
+		if (node.type === 'stat') {
+			(statNodeCounts[name] ??= {})[archetype] = nodes.filter((n) => n.talent === name).length;
+		}
+		const parentId = modifiedTalent(nodes, node);
 		talents[name] = {
 			archetype,
 			node: node.type,
 			maxPoints: node.max_points,
+			// The talent this modifies, which may have no damage buffs of its own
+			// (and so no entry here): its name comes along.
+			parent: parentId ? { id: parentId, name: talentText(archetype, parentId)?.name ?? parentId } : undefined,
+			treeCounts: node.type === 'stat' ? statNodeCounts[name] : undefined,
 			name: loc?.name,
 			description: loc?.description,
 			locKey: t.display_name,

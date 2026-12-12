@@ -116,6 +116,12 @@ export interface WeaponAction {
 	/** Every profile the action can use, with where it sits in the action (sticky hits, push inner and outer, ...). */
 	profiles: { path: string; profile: string }[];
 	explosions?: { path: string; template: string }[];
+	/**
+	 * The crit chance the action adds (its weapon handling template's
+	 * critical_strike.chance_modifier); a pair is lerped by the weapon_handling
+	 * stat tweaks at critical_strike.chance_modifier.
+	 */
+	critChance?: Lerpable;
 }
 
 /** The trait templates a stat applies to an action, by name; overrides apply to one profile of the action only. */
@@ -132,7 +138,7 @@ export interface WeaponAttacks {
 	stats: Record<string, Partial<Record<TweakType, Record<string, StatTweaks>>>>;
 }
 
-export type TweakType = 'damage' | 'explosion';
+export type TweakType = 'damage' | 'explosion' | 'weapon_handling';
 type TweakValue = number | { min: number; max: number };
 /** A path into a profile, then how far the stat moves that value's lerp position. */
 type TweakRow = (string | number | TweakValue)[];
@@ -239,6 +245,15 @@ export function lerpValues(mark: string, stats: BaseStat[], type: TweakType = 'd
 		}
 	}
 	return out;
+}
+
+/** The crit chance an action adds, for the weapon's stats (CriticalStrike.chance's chance_modifier). */
+export function actionCritChance(mark: string, action: string, stats: BaseStat[]): number {
+	const value = DATA.weapons[mark]?.actions[action]?.critChance;
+	if (value === undefined) return 0;
+	if (!isLerpPair(value)) return value;
+	const lerps = lerpValues(mark, stats, 'weapon_handling')[action] ?? {};
+	return lerp(value[0], value[1], lerpValueFromPath(lerps, 'critical_strike', 'chance_modifier'));
 }
 
 /** The lerp positions for one profile of an action: its own subtree if the stats name it, else the action's. */

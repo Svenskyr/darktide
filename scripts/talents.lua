@@ -572,10 +572,14 @@ for _, archetype in ipairs(sorted_keys(ArchetypeTalents)) do
 		for _, node in ipairs(tree.nodes) do
 			if type(node.talent) == "string" and node.talent ~= "not_selected" then
 				nodes[#nodes + 1] = {
+					id = node.widget_name,
 					talent = node.talent,
 					type = node.type,
 					cost = node.cost,
 					max_points = node.max_points,
+					x = node.x,
+					y = node.y,
+					parents = node.parents or {},
 				}
 				on_tree[node.talent] = true
 			end

@@ -50,8 +50,17 @@ export const healthDamage = (damage: number, enemy: Enemy | undefined, maxHealth
  * a max health). The game kills when health - damage <= 0
  * (DamageTakenCalculation._calculate_health_damage_minion); there's no
  * rounding. Infinity if the hit does no damage.
+ *
+ * With `instakill`, a hit that leaves the enemy alive with less health than
+ * its own damage kills it (Hyper-Critical's proc_func: current health after
+ * the hit < damage dealt, so the hit took more than half what was left).
  */
-export function hitsToKill(damage: number | readonly number[], enemy: Enemy | undefined, difficulty: DifficultyName | number | { maxHealth: number }): number {
+export function hitsToKill(
+	damage: number | readonly number[],
+	enemy: Enemy | undefined,
+	difficulty: DifficultyName | number | { maxHealth: number },
+	{ instakill = false } = {}
+): number {
 	const maxHealth = typeof difficulty === 'object' ? difficulty.maxHealth : enemyHealth(enemy!, difficulty);
 	const hits = typeof damage === 'number' ? [damage] : damage;
 	if (!hits.length || hits.every((d) => healthDamage(d, enemy, maxHealth) <= 0)) return Infinity;
@@ -66,6 +75,7 @@ export function hitsToKill(damage: number | readonly number[], enemy: Enemy | un
 		if (n >= hits.length - 1 && d <= 0) return Infinity;
 		health -= d;
 		n++;
+		if (instakill && health < d) return n;
 		if (n > 1e6) return Infinity;
 	}
 	return n;

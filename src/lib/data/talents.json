@@ -447,6 +447,10 @@
 			"archetype": "adamant",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_charge",
+				"name": "Break the Line"
+			},
 			"name": "Kill Order",
 			"description": "After using your Combat Ability your Cyber-Mastiff gain for 12 seconds:\n• +50% Damage.",
 			"locKey": "loc_talent_adamant_dog_damage_after_ability",
@@ -546,6 +550,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_execution_order",
+				"name": "Execution Order"
+			},
 			"name": "Efficient Killer",
 			"description": "On killing a Marked Enemy, you gain:\n• +10% Crit Chance and\n• +25% Crit Damage.\n• Lasts 8 seconds.",
 			"locKey": "loc_talent_adamant_exterminator_toughness",
@@ -575,6 +583,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_execution_order",
+				"name": "Execution Order"
+			},
 			"name": "Keeping Protocol",
 			"description": "Killing a Marked Enemy grants:\n• +1% Damage vs Monstrosities and\n• +1% Damage Resistance vs Monstrosities.\n• Stacks 30 times.\n• Lasts until the end of the Mission.",
 			"locKey": "loc_talent_execution_order_perma_buff",
@@ -602,6 +614,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_execution_order",
+				"name": "Execution Order"
+			},
 			"name": "No Lenience",
 			"description": "• +10% Rending for 8 seconds after killing a Marked Enemy.",
 			"locKey": "loc_talent_adamant_exterminator_stack_during_activation",
@@ -698,6 +714,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_forceful",
+				"name": "Forceful"
+			},
 			"name": "Arbites Vigilant",
 			"description": "On Combat Ability use, you spend all Stacks and gain per Stack:\n• +2.5% Strength.\n• Lasts 12 seconds.",
 			"locKey": "loc_talent_adamant_forceful_refresh_on_ability",
@@ -725,6 +745,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_forceful",
+				"name": "Forceful"
+			},
 			"name": "Targets Acquired",
 			"description": "While having 10 Stacks of Forceful and for 3 seconds after dropping below 10 Stacks you gain:\n• +10% Attack Speed and\n• +50% Cleave.",
 			"locKey": "loc_talent_adamant_forceful_ranged",
@@ -759,6 +783,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_forceful",
+				"name": "Forceful"
+			},
 			"name": "Judicial Force",
 			"description": "Stagger nearby Enemies upon reaching 0 Stacks or 10 Stacks of Forceful.\n• Cooldown 5 seconds.\n• Cooldown is separate for 0 Stacks and for 10 Stacks.",
 			"locKey": "loc_talent_adamant_forceful_melee",
@@ -943,6 +971,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_execution_order",
+				"name": "Execution Order"
+			},
 			"name": "Not Far Behind",
 			"description": "After Pounce you gain for 5 seconds:\n• +10% Damage and\n• +10% Movement Speed.",
 			"locKey": "loc_talent_adamant_pinning_dog_bonus_moving_towards",
@@ -1156,6 +1188,10 @@
 			"archetype": "adamant",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_stance",
+				"name": "Castigator's Stance"
+			},
 			"name": "Bloodlust",
 			"description": "During Castigator's Stance your Cyber-Mastiff has:\n• +75% Damage.",
 			"locKey": "loc_talent_adamant_stance_bloodlust",
@@ -1185,6 +1221,10 @@
 			"archetype": "adamant",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_stance",
+				"name": "Castigator's Stance"
+			},
 			"name": "Writ of Execution",
 			"description": "During Castigator's Stance, each Elite or Specialist Kill grants:\n• +7.5% Damage.\n• Maximum 6 Stacks.\n• Lasts 12 seconds.",
 			"locKey": "loc_talent_adamant_stance_elite_kills_stack_damage",
@@ -1305,6 +1345,10 @@
 			"archetype": "adamant",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "adamant_terminus_warrant",
+				"name": "Terminus Warrant"
+			},
 			"name": "Writ of Judgement",
 			"description": "Spending 20 Stacks grants you for 12 seconds:\n• +10% Attack Speed and\n• +10% Critical Hit Chance.",
 			"locKey": "loc_talent_adamant_bullet_rain_ability",
@@ -1340,6 +1384,11 @@
 			"archetype": "zealot",
 			"node": "stat",
 			"maxPoints": 1,
+			"treeCounts": {
+				"adamant": 1,
+				"broker": 1,
+				"zealot": 1
+			},
 			"name": "Melee Damage Boost",
 			"description": "• +10% Melee Damage.",
 			"locKey": "loc_talent_melee_damage_boost_medium",
@@ -1383,6 +1432,9 @@
 			"archetype": "adamant",
 			"node": "stat",
 			"maxPoints": 1,
+			"treeCounts": {
+				"adamant": 1
+			},
 			"name": "Ranged Damage Boost",
 			"description": "• +10% Ranged Damage.",
 			"locKey": "loc_talent_ranged_damage_medium",
@@ -1426,6 +1478,9 @@
 			"archetype": "broker",
 			"node": "stat",
 			"maxPoints": 1,
+			"treeCounts": {
+				"broker": 1
+			},
 			"name": "Critical Chance Boost",
 			"description": "• +5% Critical Hit Chance.",
 			"locKey": "loc_talent_crit_chance_low",
@@ -1469,6 +1524,9 @@
 			"archetype": "broker",
 			"node": "stat",
 			"maxPoints": 1,
+			"treeCounts": {
+				"broker": 1
+			},
 			"name": "Potent Tox",
 			"description": "• +10% Chem Toxin power.",
 			"locKey": "loc_talent_toxin_damage_boost",
@@ -1579,6 +1637,10 @@
 			"archetype": "broker",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "broker_ability_focus_improved",
+				"name": "Enhanced Desperado"
+			},
 			"name": "Pick Your Targets",
 			"description": "While Enhanced Desperado is active, you gain:\n• +15% Ranged Rending.\n\nAdditionally, killing highlighted enemies also grants Stacks.\n• Stacks 5 times.\n• Stacks lasts 3 seconds.\n• Stacks can be refreshed during active duration, and are dropped one by one.\n\nPer Stack you gain:\n• +3% Ranged Damage, up to +15%.\n\n• Rending increases your own Damage.",
 			"locKey": "loc_talent_broker_ability_focus_sub_2",
@@ -1709,6 +1771,10 @@
 			"archetype": "broker",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "broker_ability_punk_rage",
+				"name": "Rampage!"
+			},
 			"name": "Channelled Aggression",
 			"description": "While Rampage! is active Heavy Attacks gain:\n• +25% Rending.\n\n• Rending increases your own Damage.",
 			"locKey": "loc_talent_broker_ability_punk_rage_sub_1",
@@ -1743,6 +1809,10 @@
 			"archetype": "broker",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "broker_ability_punk_rage",
+				"name": "Rampage!"
+			},
 			"name": "Pulverising Strikes",
 			"description": "While Rampage! is active:\n• +50% Cleave.\n\nEvery second while Rampage! is active grants Stacks, up to 10.\n\nPer stack, you gain:\n• +2.5% Melee Strength, up to +25%.",
 			"locKey": "loc_talent_broker_ability_punk_rage_sub_2",
@@ -1900,6 +1970,10 @@
 			"archetype": "broker",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "broker_keystone_chemical_dependency",
+				"name": "Chemical Dependency"
+			},
 			"name": "Chem Enhanced",
 			"description": "• +5% Critical Hit Chance per Stack of Dependency.",
 			"locKey": "loc_talent_broker_keystone_chemical_dependency_sub_1",
@@ -2202,6 +2276,27 @@
 				}
 			]
 		},
+		"broker_passive_melee_crit_instakill": {
+			"archetype": "broker",
+			"node": "default",
+			"maxPoints": 1,
+			"name": "Hyper-Critical",
+			"description": "Critical Melee Attacks instantly kill Human Sized Enemies if their current Health is less than 2 times the amount of Damage of the Critical Strikes.\n\n• [Crit Damage] x 2] > [Health]\n\n• Breeds that are NOT considered 'human-sized': Beast of Nurgle, Bulwark, Captains/Twins, Chaos Spawn, Crusher, Daemonhost, Pack Master, Plague Ogryn, Reaper.",
+			"locKey": "loc_talent_broker_passive_melee_crit_instakill",
+			"descKey": "loc_talent_broker_passive_melee_crit_instakill_desc",
+			"formatValues": {
+				"threshold": "2"
+			},
+			"buffs": [
+				{
+					"name": "broker_passive_melee_crit_instakill",
+					"via": "passive",
+					"keywords": [
+						"melee_crit_instakill"
+					]
+				}
+			]
+		},
 		"broker_passive_melee_damage_carry_over": {
 			"archetype": "broker",
 			"node": "default",
@@ -2473,6 +2568,10 @@
 			"archetype": "cryptic",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_chordclaw",
+				"name": "Chordclaw Strike"
+			},
 			"name": "Slice and Dice",
 			"description": "Using the Chordclaw Ability grants Stacks.\n• Stacks 3 times.\n• Stacks last 5 seconds.\n\nPer Stack you gain:\n• +20% Damage to your Chordclaw.\n\n• Cannot be refreshed during active duration.",
 			"locKey": "loc_talent_cryptic_chordclaw_consecutive_bonus",
@@ -2579,6 +2678,10 @@
 			"archetype": "cryptic",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_discharge",
+				"name": "Voltaic Emitter"
+			},
 			"name": "Voltaic Motivator",
 			"description": "When using Voltaic Emitter gain +5% Attack Speed plus an additional +5% per Charge spent for 15s.",
 			"locKey": "loc_talent_cryptic_discharge_two_charge_bonus",
@@ -2652,6 +2755,10 @@
 			"archetype": "cryptic",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_dissector",
+				"name": "Flensing Protocols"
+			},
 			"name": "Servo-Sinew Surge",
 			"description": "Each Stack also grants:\n• +1.5% Critical Hit Chance and\n• +1.5% Melee Attack Speed.",
 			"locKey": "loc_talent_cryptic_dissector_finesse",
@@ -2728,6 +2835,10 @@
 			"archetype": "cryptic",
 			"node": "tactical_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_servo_skull_improved",
+				"name": "Artificer Servo-Skull"
+			},
 			"name": "Purgator Servo-Skull",
 			"description": "You have an additional Servo-Skull equipped with a Flamer. Target an Area to deploy it. Use your Primary Action to switch between Dispersed or Focused Fire Mode.\n\nIf Purgator Servo-Skull and Medicae Servo-Skull are both selected, you gain +2 Charges.",
 			"locKey": "loc_talent_cryptic_servo_skull_flamethrower",
@@ -2885,6 +2996,10 @@
 			"archetype": "cryptic",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_precision_stance",
+				"name": "Advanced Combat Doctrines"
+			},
 			"name": "Piercing Sight",
 			"description": "While Advanced Combat Doctrines is active you gain:\n• +30% Ranged Cleave and\n• +15% Ranged Critical Strike Chance.\n\nAfter 4 seconds, these increase to:\n• +60% Ranged Cleave and\n• +30% Ranged Critical Strike Chance.",
 			"locKey": "loc_talent_cryptic_precision_stance_crit_cleave",
@@ -2922,6 +3037,10 @@
 			"archetype": "cryptic",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_precision_stance",
+				"name": "Advanced Combat Doctrines"
+			},
 			"name": "Calculated Priority",
 			"description": "While Advanced Combat Doctrines is active, Elite Kills grant per Stack:\n• +5% Damage.\n• Up to +25% Damage.\n\n• Stacks 5 times.\n• Stacks last 10 seconds.\n\n• Can be refreshed during active duration. \n• Can proc multiple times when Cleaving.",
 			"locKey": "loc_talent_cryptic_precision_stance_damage_on_elite_kill",
@@ -2953,6 +3072,10 @@
 			"archetype": "cryptic",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_precision_stance",
+				"name": "Advanced Combat Doctrines"
+			},
 			"name": "Writ of Ammunition Enumeration",
 			"description": "While Advanced Combat Doctrines is active you gain:\n• +15% Fire Rate.\n\nAfter 4 seconds, this increases to:\n• +30% Fire rate.",
 			"locKey": "loc_talent_cryptic_precision_stance_fire_rate_increased",
@@ -3044,6 +3167,10 @@
 			"archetype": "cryptic",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_redline",
+				"name": "Redline Capacitors"
+			},
 			"name": "Capacitory Limit Override",
 			"description": "While at 3 Redline Capacitors Stacks or above you gain:\n• +15% Rending.",
 			"locKey": "loc_talent_cryptic_power_generation_capacitance_bonuses",
@@ -3077,6 +3204,10 @@
 			"archetype": "cryptic",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_redline",
+				"name": "Redline Capacitors"
+			},
 			"name": "Advanced Power Management",
 			"description": "On Combat Ability use, you gain for 10 seconds:\n• 5% Strength per Combat Ability charge you had on use.",
 			"locKey": "loc_talent_cryptic_power_generation_toughness",
@@ -3131,6 +3262,10 @@
 			"archetype": "cryptic",
 			"node": "tactical_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_servo_skull_improved",
+				"name": "Artificer Servo-Skull"
+			},
 			"name": "Medicae Servo-Skull",
 			"description": "You have an additional Servo-Skull equipped with Adapted Medicae Syringes. Target a Knocked Down, Hogtied, or Netted Ally to inject them.\n\nThe injection Revives them, as well as granting them +75% Toughness Damage Reduction and 20% Toughness per second. Lasts for 5s.\n\nIf Purgator Servo-Skull and Medicae Servo-Skull are both selected, you gain +2 Charges.",
 			"locKey": "loc_talent_cryptic_servo_skull_inject_ally",
@@ -3303,6 +3438,10 @@
 			"archetype": "dauntless",
 			"node": "ability_choice_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "dauntless_ability_holy_grenade",
+				"name": "Sanctification Grenade"
+			},
 			"name": "Sanctification Blast",
 			"description": "Sanctification Grenade deals +100% Damage and +75% Stagger against Infested and Unyielding Enemies when exploding.",
 			"locKey": "loc_dauntless_ability_holy_grenade_condemning_name",
@@ -3328,6 +3467,10 @@
 			"archetype": "dauntless",
 			"node": "ability_choice_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "dauntless_ability_whip",
+				"name": "Neural Whip"
+			},
 			"name": "Whip Into Frenzy",
 			"description": "Allies hit by your Neural Whip are gently encouraged, gaining +5% Attack Speed and +10% Stamina Regeneration Speed, as well as becoming Stun- and Suppression-immune for 10s. Stacks 3 times. Stacks drop off one at a time.",
 			"locKey": "loc_dauntless_ability_whip_allies_name",
@@ -3388,6 +3531,10 @@
 			"archetype": "dauntless",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "dauntless_keystone_auto_chastise",
+				"name": "Auto-Chastise"
+			},
 			"name": "Catechism of Rivening",
 			"description": "+10% Melee Rending while at or above 8 stacks.",
 			"locKey": "loc_dauntless_keystone_auto_chastise_rending_name",
@@ -3447,6 +3594,10 @@
 			"archetype": "dauntless",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "dauntless_keystone_radiance",
+				"name": "God Emperor's Beacon"
+			},
 			"name": "God Emperor Guide Me",
 			"description": "Radiating also grants you +10% Attack Speed for 8s",
 			"locKey": "loc_dauntless_keystone_radiance_impact_cleave_name",
@@ -3475,6 +3626,10 @@
 			"archetype": "dauntless",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "dauntless_keystone_radiance",
+				"name": "God Emperor's Beacon"
+			},
 			"name": "Divine Weapon",
 			"description": "+10% Damage vs enemies affected by Burning or Sanctification. Increased by 0.5% per stack of Radiance.",
 			"locKey": "loc_dauntless_keystone_radiance_melee_buff_name",
@@ -3543,6 +3698,10 @@
 			"archetype": "dauntless",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "dauntless_keystone_spell_slinger",
+				"name": "Sainted Reliquae"
+			},
 			"name": "Sainted Fury",
 			"description": "While in Attack Mode, you and Allies in Coherency deal +15% Damage to Captains and Monstrosities.\n\nWhile in Defence Mode, you and Allies in Coherency take -33% Damage from Captains and Monstrosities.",
 			"locKey": "loc_dauntless_keystone_spell_slinger_improved_attack_mode_name",
@@ -3986,6 +4145,10 @@
 			"archetype": "ogryn",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "ogryn_leadbelcher_no_ammo_chance",
+				"name": "Burst Limiter Override"
+			},
 			"name": "Bulletstorm",
 			"description": "+15% Ranged Damage to you and Allies in Coherency on Lucky Bullet.\n• Lasts 8 seconds.\n\n• Can be refreshed during active duration. \n\n• Does not Stack with the same talent from another Ogryn.",
 			"locKey": "loc_talent_ogryn_blo_ally_ranged_buffs",
@@ -4010,6 +4173,10 @@
 			"archetype": "ogryn",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "ogryn_leadbelcher_no_ammo_chance",
+				"name": "Burst Limiter Override"
+			},
 			"name": "Heat of Battle",
 			"description": "Burst Limiter Override also grants, per Stack:\n• +1.5% Fire Rate.",
 			"locKey": "loc_talent_ogryn_blo_wield_speed",
@@ -4065,6 +4232,10 @@
 			"archetype": "ogryn",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "ogryn_longer_charge",
+				"name": "Indomitable"
+			},
 			"name": "Trample",
 			"description": "For each Enemy hit by Bull Rush you gain a Stack of Trample.\n\nEach Stack provides for 10 seconds:\n• +2.5% Base Damage.\n• Maximum 20 Stacks.",
 			"locKey": "loc_talent_ogryn_ability_charge_trample",
@@ -4204,6 +4375,10 @@
 			"archetype": "ogryn",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "ogryn_passive_heavy_hitter",
+				"name": "Heavy Hitter"
+			},
 			"name": "Just Getting Started!",
 			"description": "While Heavy Hitter is at 8 Stacks, gain for 7.5 seconds:\n• +10% Attack Speed.\n\n• Can be refreshed during active duration.",
 			"locKey": "loc_talent_ogryn_heavy_hitter_max_stacks_improves_attack_speed",
@@ -4654,6 +4829,10 @@
 			"archetype": "ogryn",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "ogryn_special_ammo",
+				"name": "Point-Blank Barrage"
+			},
 			"name": "Hail of Fire",
 			"description": "While Point-Blank Barrage is active your Ranged attacks gain:\n• +15% Damage and\n• +15% Rending.\n\n• Rending increases your own Damage.",
 			"locKey": "loc_talent_ogryn_special_ammo_armor_pen",
@@ -4770,6 +4949,10 @@
 			"archetype": "ogryn",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "ogryn_taunt_shout",
+				"name": "Loyal Protector"
+			},
 			"name": "Valuable Distraction",
 			"description": "Enemies affected by Loyal Protector are debuffed for 15 seconds:\n• +20% Base Damage Taken from all sources.\n\n• Enemies Taunted by the means of Attention Seeker do not get this debuff.",
 			"locKey": "loc_talent_ogryn_taunt_damage_taken_increase",
@@ -4821,6 +5004,10 @@
 			"archetype": "psyker",
 			"node": "tactical_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "psyker_brain_burst_improved",
+				"name": "Brain Rupture"
+			},
 			"name": "Kinetic Resonance",
 			"description": "Using your Combat Ability buffs your Brain Rupture for 10 seconds:\n• +75% charge speed,\n• -50% Peril generation.\n\n• Affects both Primary and Secondary attacks.",
 			"locKey": "loc_talent_psyker_ability_increase_brain_burst_speed",
@@ -4922,6 +5109,10 @@
 			"archetype": "psyker",
 			"node": "tactical_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "psyker_grenade_chain_lightning",
+				"name": "Smite"
+			},
 			"name": "Charged Strike",
 			"description": "Your Heavy Melee Attacks Electrocute enemies, damaging them over time.\n\n• Deals up to 64 base Damage per tick at max charge.\n• The Damage window lasts up to 2 seconds.\n• The Electrocuted state persists for 2 seconds after the last Damage tick.\n\n• With Enfeeble selected, Electrocution deals Damage twice as long and reaches max charge faster.",
 			"locKey": "loc_talent_psyker_chain_lightning_heavy_attacks",
@@ -4944,6 +5135,10 @@
 			"archetype": "psyker",
 			"node": "tactical_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "psyker_grenade_chain_lightning",
+				"name": "Smite"
+			},
 			"name": "Enfeeble",
 			"description": "• +10% Damage Taken from all sources for enemies under your Smite's Electrocution.\n\n• Does not Stack with the same debuff from another Psyker.",
 			"locKey": "loc_talent_psyker_chain_lightning_improved_target_buff",
@@ -5121,6 +5316,10 @@
 			"archetype": "psyker",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "psyker_shout_vent_warp_charge",
+				"name": "Venting Shriek"
+			},
 			"name": "Warp Rupture",
 			"description": "Venting Shriek applies a debuff to Enemies for 8 seconds:\n• -10% Damage Dealt,\n• +10% Damage Taken.\n\n• Does not Stack with the same debuff from another Psyker.",
 			"locKey": "loc_talent_psyker_shout_damage_per_warp_charge",
@@ -5464,6 +5663,10 @@
 			"archetype": "psyker",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "psyker_new_mark_passive",
+				"name": "Disrupt Destiny"
+			},
 			"name": "Perfectionism",
 			"description": "• +10 to Maximum Precision Bonus Stacks. Increases from 15 to 25.",
 			"locKey": "loc_talent_psyker_mark_increased_max_stacks",
@@ -5574,6 +5777,10 @@
 			"archetype": "psyker",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "psyker_combat_ability_stance",
+				"name": "Scrier's Gaze"
+			},
 			"name": "Precognition",
 			"description": "Weakspot kills generate 1 additional Stack while Scrier's Gaze overcharging.\n• Can proc multiple times per attack when Cleaving.\n\nFor each second spent in Scrier's Gaze, you now also gain:\n• +1% Finesse Damage, up to +30% Max, which lingers for 10 seconds after leaving Scrier's Gaze.\n\n• Finesse increases Weakspot Damage and Critical Damage.",
 			"locKey": "loc_ability_psyker_overcharge_weakspot",
@@ -5679,6 +5886,9 @@
 			"archetype": "veteran",
 			"node": "stat",
 			"maxPoints": 1,
+			"treeCounts": {
+				"veteran": 1
+			},
 			"name": "Melee Damage Boost",
 			"description": "• +15% Melee Damage.",
 			"locKey": "loc_talent_melee_damage_boost_medium",
@@ -5999,6 +6209,10 @@
 			"archetype": "veteran",
 			"node": "tactical_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "veteran_smoke_grenade",
+				"name": "Smoke Grenade"
+			},
 			"name": "Grenade Tinkerer",
 			"description": "Krak Grenade:\n• +75% explosion Damage.\n\nFrag Grenade:\n• +25% explosion Damage,\n• +25% Radius.\n• Does not affect Bleeds applied by the explosion.\n\nSmoke Grenade:\n• +100% Duration. Increases from 15 to 30 seconds.",
 			"locKey": "loc_talent_veteran_improved_grenades",
@@ -6062,6 +6276,10 @@
 			"archetype": "veteran",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "veteran_improved_tag",
+				"name": "Focus Target!"
+			},
 			"name": "Redirect Fire!",
 			"description": "When an enemy tagged with Focus Target dies, you and Allies in Coherency gain per Stack:\n• +2.5% Damage.\n• Lasts 10 seconds.",
 			"locKey": "loc_talent_veteran_improved_tag_dead_coherency_bonus",
@@ -6099,6 +6317,10 @@
 			"archetype": "veteran",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "veteran_improved_tag",
+				"name": "Focus Target!"
+			},
 			"name": "Focused Fire",
 			"description": "• +2 Maximum Focus Target Stacks. Increases from 4 to 6.",
 			"locKey": "loc_talent_veteran_improved_tag_more_damage",
@@ -6174,6 +6396,10 @@
 			"archetype": "veteran",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "veteran_invisibility_on_combat_ability",
+				"name": "Infiltrate"
+			},
 			"name": "Close Quarters Killzone",
 			"description": "• +15% Damage for 10 seconds to enemies within 12.5 meters on Combat Ability use.\nBeyond 12.5 meters, the Damage buff decreases linearly until it loses its effect at 30 meters:\n_______________________________\nDistance (m) 1 | 12.5 | 15 | 20 | 25 | 30\nDamage(%): 15 | 15 | ~13 | ~9 | ~4 | 0\n_______________________________\n• This also increases the Damage of explosions and DoTs as long as Veteran stays within 30 meters to the enemy.\n\n• When using Infiltrate, this begins on leaving Stealth.",
 			"locKey": "loc_talent_veteran_ability_assault",
@@ -6325,6 +6551,10 @@
 			"archetype": "veteran",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "veteran_combat_ability_elite_and_special_outlines",
+				"name": "Executioner's Stance"
+			},
 			"name": "Marksman",
 			"description": "+20% Strength to Weakspot Hits for 10 seconds on Combat Ability use.\n\n• When using Infiltrate, this is applied after leaving Stealth.\n\n• Strength increases Damage, Stagger and Cleave.",
 			"locKey": "loc_talent_veteran_ability_marksman",
@@ -6567,6 +6797,10 @@
 			"archetype": "veteran",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "veteran_snipers_focus",
+				"name": "Marksman's Focus"
+			},
 			"name": "Chink in their Armour",
 			"description": "• +15% Rending when at, or over, 10 Stacks of Focus.\n\n• Rending increases your own Damage.",
 			"locKey": "loc_talent_veteran_snipers_focus_rending_bonus",
@@ -6646,6 +6880,9 @@
 			"archetype": "zealot",
 			"node": "stat",
 			"maxPoints": 1,
+			"treeCounts": {
+				"zealot": 1
+			},
 			"name": "Melee Damage Boost",
 			"description": "• +10% Melee Damage.",
 			"locKey": "loc_talent_melee_damage_boost_medium",
@@ -6838,6 +7075,10 @@
 			"archetype": "zealot",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "zealot_bolstering_prayer",
+				"name": "Chorus of Spiritual Fortitude"
+			},
 			"name": "Ecclesiarch's Call",
 			"description": "Each pulse grants +6% Damage to you and Allies in Coherency. Stacking 5 times. Lasts 10s.",
 			"locKey": "loc_talent_zealot_zealot_channel_grants_offensive_buff",
@@ -7044,6 +7285,10 @@
 			"archetype": "zealot",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "zealot_fanatic_rage",
+				"name": "Blazing Piety"
+			},
 			"name": "Righteous Warrior",
 			"description": "• +10% Critical Hit Chance from Blazing Piety.",
 			"locKey": "loc_talent_zealot_fanatic_rage_improved",
@@ -7183,6 +7428,10 @@
 			"archetype": "zealot",
 			"node": "ability_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "zealot_stealth",
+				"name": "Shroudfield"
+			},
 			"name": "Master-Crafted Shroudfield",
 			"description": "• Shroudfield duration increased by 2 seconds.\n\nUpon leaving Stealth, gain for 5 seconds:\n• +50% Backstab Damage and\n• -75% Threat.",
 			"locKey": "loc_talent_zealot_increased_stealth_duration",
@@ -7247,6 +7496,10 @@
 			"archetype": "zealot",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "zealot_martyrdom",
+				"name": "Martyrdom"
+			},
 			"name": "Maniac",
 			"description": "• +6% Attack Speed per Stack of Martyrdom.",
 			"locKey": "loc_talent_zealot_attack_speed_per_martyrdom",
@@ -7449,6 +7702,10 @@
 			"archetype": "zealot",
 			"node": "keystone_modifier",
 			"maxPoints": 1,
+			"parent": {
+				"id": "zealot_resist_death",
+				"name": "Until Death"
+			},
 			"name": "Zealous Pilgrim",
 			"description": "Using your Ability grants Unkillable for 4s. When using Shroudfield, this begins when exiting Stealth. When using Chorus of Spiritual Fortitude, this begins upon unwielding the relic.\n\nIn addition, while Unkillable, you have +10% Attack Speed and +10% Damage.",
 			"locKey": "loc_talent_zealot_resist_death_ability",
