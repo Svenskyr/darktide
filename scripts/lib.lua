@@ -285,6 +285,34 @@ function lib.init(source_root, real)
 	root, is_real = source_root, real
 end
 
+-- buff_settings adds damage_vs_<breed> and damage_taken_by_<breed>_multiplier
+-- stats for every minion breed, from BreedQueries, which needs the engine.
+-- Patch in the breed names from the breed files instead. Call after
+-- lib.init; the caller should stub scripts/settings/breed/breeds. Returns
+-- buff_settings' path.
+lib.BUFF_SETTINGS = "scripts/settings/buff/buff_settings"
+function lib.patch_buff_settings_breeds()
+	local breed_names = {}
+	for path in lib.read_source("scripts/settings/breed/breeds"):gmatch('_create_breed_entry%("([^"]+)"%)') do
+		-- A variant (chaos_hound_mutator) keeps its base's breed_name and sets
+		-- its own name in the breed data.
+		local src = lib.read_source(path)
+		local name = src:match('\n\tname = "([^"]+)"') or src:match('local breed_name = "([^"]+)"')
+		if name then
+			breed_names[#breed_names + 1] = string.format("[%q] = true", name)
+		end
+	end
+	lib.patches[lib.BUFF_SETTINGS] = function(src)
+		local patched, n = src:gsub(
+			"BreedQueries%.minion_breeds_by_name%(%)",
+			"{" .. table.concat(breed_names, ",") .. "}"
+		)
+		assert(n == 1, "buff_settings.lua no longer calls BreedQueries.minion_breeds_by_name()")
+		return patched
+	end
+	return lib.BUFF_SETTINGS
+end
+
 -- JSON output. Stubs and functions become null; tables with only 1..n keys
 -- become arrays. names maps a table to a string to write in its place, so
 -- shared tables (such as damage profiles) can be written once and referenced

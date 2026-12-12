@@ -44,27 +44,8 @@ lib.init(root, function(path)
 		or path:find("^scripts/ui/views/talent_builder_view/layouts/") ~= nil
 end)
 
--- buff_settings adds damage_vs_<breed> and damage_taken_by_<breed>_multiplier
--- stats for every minion breed. Give it the breed names from the breed files.
-local breed_names = {}
-for path in read_source("scripts/settings/breed/breeds"):gmatch('_create_breed_entry%("([^"]+)"%)') do
-	-- A variant (chaos_hound_mutator) keeps its base's breed_name and sets
-	-- its own name in the breed data.
-	local src = read_source(path)
-	local name = src:match('\n\tname = "([^"]+)"') or src:match('local breed_name = "([^"]+)"')
-	if name then
-		breed_names[#breed_names + 1] = string.format("[%q] = true", name)
-	end
-end
-local BUFF_SETTINGS = "scripts/settings/buff/buff_settings"
-lib.patches[BUFF_SETTINGS] = function(src)
-	local patched, n = src:gsub(
-		"BreedQueries%.minion_breeds_by_name%(%)",
-		"{" .. table.concat(breed_names, ",") .. "}"
-	)
-	assert(n == 1, "buff_settings.lua no longer calls BreedQueries.minion_breeds_by_name()")
-	return patched
-end
+-- buff_settings gets breed names from the breed files (see lib.lua).
+local BUFF_SETTINGS = lib.patch_buff_settings_breeds()
 
 local ArchetypeTalents = require("scripts/settings/ability/archetype_talents/archetype_talents")
 local BuffTemplates = require("scripts/settings/buff/buff_templates")
