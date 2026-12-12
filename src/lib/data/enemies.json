@@ -1,0 +1,2937 @@
+{
+	"source": "Added Version 1.14.0 (Scripts) 12-07-26",
+	"difficulties": [
+		{
+			"name": "uprising",
+			"challenge": 2,
+			"resistance": 2,
+			"auric": false
+		},
+		{
+			"name": "malice",
+			"challenge": 3,
+			"resistance": 3,
+			"auric": false
+		},
+		{
+			"name": "heresy",
+			"challenge": 4,
+			"resistance": 4,
+			"auric": false
+		},
+		{
+			"name": "damnation",
+			"challenge": 5,
+			"resistance": 4,
+			"auric": false
+		},
+		{
+			"name": "auric",
+			"challenge": 5,
+			"resistance": 5,
+			"auric": true
+		}
+	],
+	"enemies": {
+		"chaos_armored_hound": {
+			"locKey": "loc_breed_display_name_chaos_armored_hound",
+			"faction": "chaos",
+			"tags": [
+				"disabler",
+				"special"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "super_armor",
+				"hound_tail": "disgustingly_resilient",
+				"lower_left_arm": "disgustingly_resilient",
+				"lower_left_leg": "disgustingly_resilient",
+				"lower_right_arm": "disgustingly_resilient",
+				"lower_right_leg": "disgustingly_resilient"
+			},
+			"weakspots": {
+				"hound_tail": "weakspot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 1.5,
+					"hound_tail": 5,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 1.5,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				}
+			},
+			"health": [
+				935,
+				1100,
+				1375,
+				1650,
+				2200
+			],
+			"hitMass": 8,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"hound_tail",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_armored_infected": {
+			"locKey": "loc_chaos_armored_infected_breed_name",
+			"faction": "chaos",
+			"tags": [
+				"horde",
+				"melee"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "unarmored",
+				"lower_left_arm": "unarmored",
+				"lower_left_leg": "unarmored",
+				"lower_right_arm": "unarmored",
+				"lower_right_leg": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.3,
+					"lower_left_leg": 0.2,
+					"lower_right_arm": 0.3,
+					"lower_right_leg": 0.2
+				}
+			},
+			"health": [
+				250,
+				312.5,
+				375,
+				500,
+				625
+			],
+			"hitMass": [
+				1.5,
+				1.5,
+				1.5,
+				1.5,
+				1.5,
+				2.5
+			],
+			"staggerResistance": 0.85,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_beast_of_nurgle": {
+			"locKey": "loc_breed_display_name_chaos_beast_of_nurgle",
+			"faction": "chaos",
+			"tags": [
+				"monster"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"weakspots": {
+				"tongue": "weakspot",
+				"weakspot": "weakspot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.7,
+					"head": 0.9,
+					"lower_left_arm": 0.7,
+					"lower_left_leg": 0.7,
+					"lower_right_arm": 0.7,
+					"lower_right_leg": 0.7,
+					"lower_tail": 0.2,
+					"upper_left_arm": 0.7,
+					"upper_left_leg": 0.7,
+					"upper_right_arm": 0.7,
+					"upper_right_leg": 0.7,
+					"upper_tail": 0.2,
+					"weakspot": 1.4
+				},
+				"ranged": {
+					"center_mass": 0.4,
+					"head": 0.5,
+					"lower_left_arm": 0.4,
+					"lower_left_leg": 0.4,
+					"lower_right_arm": 0.4,
+					"lower_right_leg": 0.4,
+					"lower_tail": 0.1,
+					"upper_left_arm": 0.4,
+					"upper_left_leg": 0.4,
+					"upper_right_arm": 0.4,
+					"upper_right_leg": 0.4,
+					"upper_tail": 0.1,
+					"weakspot": 1
+				}
+			},
+			"health": [
+				17500,
+				21875,
+				26250,
+				35000,
+				52500
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"center_mass",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_tail",
+				"lower_tail",
+				"tongue",
+				"afro",
+				"weakspot"
+			]
+		},
+		"chaos_daemonhost": {
+			"locKey": "loc_breed_display_name_chaos_daemonhost",
+			"faction": "chaos",
+			"tags": [
+				"monster",
+				"witch"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.7,
+					"head": 0.9,
+					"lower_left_arm": 0.7,
+					"lower_left_leg": 0.7,
+					"lower_right_arm": 0.7,
+					"lower_right_leg": 0.7,
+					"torso": 0.7,
+					"upper_left_arm": 0.7,
+					"upper_left_leg": 0.7,
+					"upper_right_arm": 0.7,
+					"upper_right_leg": 0.7
+				},
+				"ranged": {
+					"center_mass": 0.6,
+					"head": 0.7,
+					"lower_left_arm": 0.6,
+					"lower_left_leg": 0.6,
+					"lower_right_arm": 0.6,
+					"lower_right_leg": 0.6,
+					"torso": 0.6,
+					"upper_left_arm": 0.6,
+					"upper_left_leg": 0.6,
+					"upper_right_arm": 0.6,
+					"upper_right_leg": 0.6
+				}
+			},
+			"health": [
+				16000,
+				20000,
+				24000,
+				32000,
+				40000
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_daemonhost_torment": {
+			"locKey": "loc_torment_daemonhost_name",
+			"faction": "chaos",
+			"tags": [
+				"monster",
+				"witch"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.7,
+					"head": 0.9,
+					"lower_left_arm": 0.7,
+					"lower_left_leg": 0.7,
+					"lower_right_arm": 0.7,
+					"lower_right_leg": 0.7,
+					"torso": 0.7,
+					"upper_left_arm": 0.7,
+					"upper_left_leg": 0.7,
+					"upper_right_arm": 0.7,
+					"upper_right_leg": 0.7
+				},
+				"ranged": {
+					"center_mass": 0.6,
+					"head": 0.7,
+					"lower_left_arm": 0.6,
+					"lower_left_leg": 0.6,
+					"lower_right_arm": 0.6,
+					"lower_right_leg": 0.6,
+					"torso": 0.6,
+					"upper_left_arm": 0.6,
+					"upper_left_leg": 0.6,
+					"upper_right_arm": 0.6,
+					"upper_right_leg": 0.6
+				}
+			},
+			"health": [
+				50000,
+				62500,
+				75000,
+				107500,
+				131067
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_hound": {
+			"locKey": "loc_breed_display_name_chaos_hound",
+			"faction": "chaos",
+			"tags": [
+				"disabler",
+				"special"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 3,
+					"head": 3,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 3,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				}
+			},
+			"health": [
+				595,
+				700,
+				875,
+				1050,
+				1400
+			],
+			"hitMass": 4,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_hound_mutator": {
+			"locKey": "loc_breed_display_name_chaos_hound",
+			"faction": "chaos",
+			"tags": [
+				"disabler",
+				"mutator",
+				"special"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 3,
+					"head": 3,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 3,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				}
+			},
+			"health": [
+				127.5,
+				150,
+				187.5,
+				225,
+				300
+			],
+			"hitMass": 4,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_lesser_mutated_poxwalker": {
+			"locKey": "loc_breed_display_name_chaos_lesser_mutated_poxwalker",
+			"faction": "chaos",
+			"tags": [
+				"horde",
+				"melee",
+				"poxwalker"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				160,
+				200,
+				240,
+				320,
+				400
+			],
+			"hitMass": [
+				1.25,
+				1.25,
+				1.25,
+				1.5,
+				1.5,
+				1.5
+			],
+			"staggerResistance": 0.75,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_mutated_poxwalker": {
+			"locKey": "loc_breed_display_name_chaos_mutated_poxwalker",
+			"faction": "chaos",
+			"tags": [
+				"horde",
+				"melee",
+				"poxwalker"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				180,
+				225,
+				270,
+				360,
+				450
+			],
+			"hitMass": [
+				1.25,
+				1.25,
+				1.25,
+				1.5,
+				1.5,
+				1.5
+			],
+			"staggerResistance": 0.75,
+			"hitZones": [
+				"head",
+				"torso",
+				"tentacle",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_mutator_daemonhost": {
+			"locKey": "loc_breed_display_name_chaos_daemonhost",
+			"faction": "chaos",
+			"tags": [
+				"monster",
+				"mutator",
+				"witch"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.7,
+					"head": 0.9,
+					"lower_left_arm": 0.7,
+					"lower_left_leg": 0.7,
+					"lower_right_arm": 0.7,
+					"lower_right_leg": 0.7,
+					"torso": 0.7,
+					"upper_left_arm": 0.7,
+					"upper_left_leg": 0.7,
+					"upper_right_arm": 0.7,
+					"upper_right_leg": 0.7
+				},
+				"ranged": {
+					"center_mass": 0.6,
+					"head": 0.7,
+					"lower_left_arm": 0.6,
+					"lower_left_leg": 0.6,
+					"lower_right_arm": 0.6,
+					"lower_right_leg": 0.6,
+					"torso": 0.6,
+					"upper_left_arm": 0.6,
+					"upper_left_leg": 0.6,
+					"upper_right_arm": 0.6,
+					"upper_right_leg": 0.6
+				}
+			},
+			"health": [
+				16000,
+				20000,
+				24000,
+				32000,
+				40000
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_mutator_ritualist": {
+			"locKey": "loc_breed_display_name_cultist_ritualist",
+			"faction": "cultist",
+			"tags": [
+				"mutator",
+				"ritualist"
+			],
+			"armor": "unarmored",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				1000,
+				1250,
+				1500,
+				2000,
+				2500
+			],
+			"hitMass": [
+				2.5,
+				2.5,
+				2.5,
+				2.5,
+				2.5,
+				3
+			],
+			"staggerResistance": 5,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_newly_infected": {
+			"locKey": "loc_breed_display_name_chaos_newly_infected",
+			"faction": "chaos",
+			"tags": [
+				"horde",
+				"melee"
+			],
+			"armor": "unarmored",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				120,
+				150,
+				180,
+				240,
+				300
+			],
+			"hitMass": [
+				1,
+				1,
+				1,
+				1.25,
+				1.25,
+				1.25
+			],
+			"staggerResistance": 0.5,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_ogryn_bulwark": {
+			"locKey": "loc_breed_display_name_chaos_ogryn_bulwark",
+			"faction": "chaos",
+			"tags": [
+				"bulwark",
+				"elite",
+				"melee",
+				"ogryn"
+			],
+			"armor": "resistant",
+			"zoneArmor": {
+				"lower_left_arm": "super_armor",
+				"lower_left_leg": "super_armor",
+				"lower_right_arm": "super_armor",
+				"lower_right_leg": "super_armor",
+				"shield": "super_armor",
+				"upper_left_arm": "super_armor",
+				"upper_right_arm": "super_armor"
+			},
+			"weakspots": {
+				"head": "headshot",
+				"shield": "shield"
+			},
+			"zoneDamage": {
+				"default": {
+					"shield": 0
+				},
+				"melee": {
+					"head": 1,
+					"lower_left_arm": 1,
+					"lower_left_leg": 1,
+					"lower_right_arm": 1,
+					"lower_right_leg": 1
+				},
+				"ranged": {
+					"head": 1,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				1800,
+				2400,
+				3000,
+				3600,
+				4800
+			],
+			"hitMass": 12.5,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"shield",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_ogryn_executor": {
+			"locKey": "loc_breed_display_name_chaos_ogryn_executor",
+			"faction": "chaos",
+			"tags": [
+				"elite",
+				"melee",
+				"ogryn"
+			],
+			"armor": "super_armor",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				1350,
+				2250,
+				2700,
+				4875,
+				6500
+			],
+			"hitMass": 12.5,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_ogryn_gunner": {
+			"locKey": "loc_breed_display_name_chaos_ogryn_gunner",
+			"faction": "chaos",
+			"tags": [
+				"elite",
+				"far",
+				"ogryn"
+			],
+			"armor": "resistant",
+			"zoneArmor": {
+				"lower_left_arm": "super_armor",
+				"lower_right_arm": "super_armor",
+				"right_shoulderguard": "super_armor",
+				"torso": "armored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"health": [
+				1500,
+				2000,
+				2500,
+				3000,
+				4000
+			],
+			"hitMass": 12.5,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass",
+				"right_shoulderguard"
+			]
+		},
+		"chaos_ogryn_houndmaster": {
+			"locKey": "loc_breed_display_name_chaos_ogryn_houndmaster",
+			"faction": "chaos",
+			"tags": [
+				"melee",
+				"monster",
+				"ogryn"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"zoneArmor": {
+				"canister": "super_armor",
+				"head": "super_armor",
+				"lower_left_arm": "super_armor",
+				"lower_left_leg": "armored",
+				"lower_right_leg": "armored",
+				"upper_left_arm": "super_armor",
+				"upper_left_leg": "armored",
+				"upper_right_leg": "armored"
+			},
+			"weakspots": {
+				"canister": "weakspot",
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"default": {
+					"canister": 0.7
+				},
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"upper_left_arm": 0.5,
+					"upper_left_leg": 0.5,
+					"upper_right_arm": 0.5,
+					"upper_right_leg": 0.5
+				}
+			},
+			"health": [
+				22000,
+				27500,
+				33000,
+				44000,
+				66000
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"canister",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_plague_ogryn": {
+			"locKey": "loc_breed_display_name_chaos_plage_ogryn",
+			"faction": "chaos",
+			"tags": [
+				"monster"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.65,
+					"head": 1,
+					"lower_left_arm": 0.65,
+					"lower_left_leg": 0.65,
+					"lower_right_arm": 0.65,
+					"lower_right_leg": 0.65,
+					"torso": 0.85,
+					"upper_left_arm": 0.65,
+					"upper_left_leg": 0.65,
+					"upper_right_arm": 0.65,
+					"upper_right_leg": 0.65
+				},
+				"ranged": {
+					"center_mass": 0.5,
+					"head": 1,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"torso": 0.75,
+					"upper_left_arm": 0.5,
+					"upper_left_leg": 0.5,
+					"upper_right_arm": 0.5,
+					"upper_right_leg": 0.5
+				}
+			},
+			"health": [
+				20000,
+				25000,
+				30000,
+				40000,
+				60000
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_poxwalker": {
+			"locKey": "loc_breed_display_name_chaos_poxwalker",
+			"faction": "chaos",
+			"tags": [
+				"horde",
+				"melee",
+				"poxwalker"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				150,
+				187.5,
+				225,
+				300,
+				375
+			],
+			"hitMass": [
+				1.25,
+				1.25,
+				1.25,
+				1.5,
+				1.5,
+				1.5
+			],
+			"staggerResistance": 0.75,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_poxwalker_bomber": {
+			"locKey": "loc_breed_display_name_chaos_poxwalker_bomber",
+			"faction": "chaos",
+			"tags": [
+				"bomber",
+				"scrambler",
+				"special"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"explosion": {
+					"center_mass": 30,
+					"head": 30,
+					"lower_left_arm": 30,
+					"lower_left_leg": 30,
+					"lower_right_arm": 30,
+					"lower_right_leg": 30,
+					"torso": 30,
+					"upper_left_arm": 30,
+					"upper_left_leg": 30,
+					"upper_right_arm": 30,
+					"upper_right_leg": 30
+				},
+				"melee": {
+					"center_mass": 3,
+					"head": 3,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 3,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				}
+			},
+			"health": [
+				595,
+				700,
+				875,
+				1050,
+				1400
+			],
+			"hitMass": 5,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_poxwalker_spewer": {
+			"locKey": "loc_breed_display_name_poxwalker_spewer",
+			"faction": "chaos",
+			"tags": [
+				"scrambler",
+				"special"
+			],
+			"armor": "disgustingly_resilient",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"explosion": {
+					"center_mass": 30,
+					"head": 30,
+					"lower_left_arm": 30,
+					"lower_left_leg": 30,
+					"lower_right_arm": 30,
+					"lower_right_leg": 30,
+					"torso": 30,
+					"upper_left_arm": 30,
+					"upper_left_leg": 30,
+					"upper_right_arm": 30,
+					"upper_right_leg": 30
+				},
+				"melee": {
+					"center_mass": 3,
+					"head": 3,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 3,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				}
+			},
+			"health": [
+				680,
+				800,
+				1000,
+				1200,
+				1600
+			],
+			"hitMass": 2.5,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"chaos_spawn": {
+			"locKey": "loc_breed_display_name_chaos_spawn",
+			"faction": "chaos",
+			"tags": [
+				"monster"
+			],
+			"boss": true,
+			"armor": "resistant",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.65,
+					"head": 1,
+					"lower_left_arm": 0.65,
+					"lower_left_leg": 0.65,
+					"lower_right_arm": 0.65,
+					"lower_right_leg": 0.65,
+					"torso": 0.85,
+					"upper_left_arm": 0.65,
+					"upper_left_leg": 0.65,
+					"upper_right_arm": 0.65,
+					"upper_right_leg": 0.65
+				},
+				"ranged": {
+					"center_mass": 0.5,
+					"head": 1,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"torso": 0.75,
+					"upper_left_arm": 0.5,
+					"upper_left_leg": 0.5,
+					"upper_right_arm": 0.5,
+					"upper_right_leg": 0.5
+				}
+			},
+			"health": [
+				15750,
+				19687.5,
+				23625,
+				31500,
+				47250
+			],
+			"hitMass": 20,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_assault": {
+			"locKey": "loc_breed_display_name_cultist_assault",
+			"faction": "cultist",
+			"tags": [
+				"close",
+				"far",
+				"roamer"
+			],
+			"armor": "unarmored",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				200,
+				250,
+				300,
+				400,
+				500
+			],
+			"hitMass": [
+				1.75,
+				1.75,
+				1.75,
+				1.75,
+				1.75,
+				2.5
+			],
+			"staggerResistance": 1.5,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_berzerker": {
+			"locKey": "loc_breed_display_name_cultist_berzerker",
+			"faction": "cultist",
+			"tags": [
+				"elite",
+				"melee"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"head": 0.85,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				750,
+				1000,
+				1250,
+				1500,
+				2000
+			],
+			"hitMass": 4,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_captain": {
+			"locKey": "loc_breed_display_name_cultist_captain",
+			"faction": "cultist",
+			"tags": [
+				"cultist_captain"
+			],
+			"boss": true,
+			"armor": "armored",
+			"shieldArmor": "void_shield",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"captain_void_shield": 3,
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				},
+				"ranged": {
+					"captain_void_shield": 0.5,
+					"head": 0.75,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				14000,
+				17500,
+				21000,
+				40000,
+				50000
+			],
+			"hitMass": 20,
+			"staggerResistance": 5,
+			"hitZones": [
+				"captain_void_shield",
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_flamer": {
+			"locKey": "loc_breed_display_name_cultist_flamer",
+			"faction": "cultist",
+			"tags": [
+				"scrambler",
+				"special"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"backpack": "explosive_backpack",
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				},
+				"ranged": {
+					"backpack": 0.2,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				595,
+				700,
+				875,
+				1050,
+				1400
+			],
+			"hitMass": 2,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"backpack",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_grenadier": {
+			"locKey": "loc_breed_display_name_cultist_grenadier",
+			"faction": "cultist",
+			"tags": [
+				"scrambler",
+				"special"
+			],
+			"armor": "unarmored",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				}
+			},
+			"health": [
+				425,
+				500,
+				625,
+				750,
+				1000
+			],
+			"hitMass": 2,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_gunner": {
+			"locKey": "loc_breed_display_name_cultist_gunner",
+			"faction": "cultist",
+			"tags": [
+				"elite",
+				"far"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "unarmored",
+				"lower_left_arm": "unarmored",
+				"lower_right_arm": "unarmored",
+				"lower_right_leg": "unarmored",
+				"upper_left_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				525,
+				700,
+				875,
+				1050,
+				1400
+			],
+			"hitMass": 4,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_melee": {
+			"locKey": "loc_breed_display_name_cultist_melee",
+			"faction": "cultist",
+			"tags": [
+				"melee",
+				"roamer"
+			],
+			"armor": "unarmored",
+			"zoneArmor": {
+				"head": "armored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				275,
+				343.75,
+				412.5,
+				550,
+				687.5
+			],
+			"hitMass": [
+				2.5,
+				2.5,
+				2.5,
+				2.5,
+				2.5,
+				3
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_mutant": {
+			"locKey": "loc_breed_display_name_cultist_mutant",
+			"faction": "cultist",
+			"tags": [
+				"disabler",
+				"special"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 2.5,
+					"head": 2.5,
+					"lower_left_arm": 2.5,
+					"lower_left_leg": 2.5,
+					"lower_right_arm": 2.5,
+					"lower_right_leg": 2.5,
+					"torso": 2.5,
+					"upper_left_arm": 2.5,
+					"upper_left_leg": 2.5,
+					"upper_right_arm": 2.5,
+					"upper_right_leg": 2.5
+				}
+			},
+			"health": [
+				1700,
+				2000,
+				2500,
+				3000,
+				4000
+			],
+			"hitMass": 10,
+			"staggerResistance": 2000,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_mutant_mutator": {
+			"locKey": "loc_breed_display_name_cultist_mutant",
+			"faction": "cultist",
+			"tags": [
+				"disabler",
+				"mutator",
+				"special"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 3,
+					"head": 3,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 3,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				}
+			},
+			"health": [
+				850,
+				1000,
+				1250,
+				1500,
+				2000
+			],
+			"hitMass": 8,
+			"staggerResistance": 2000,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_ritualist": {
+			"locKey": "loc_breed_display_name_cultist_ritualist",
+			"faction": "cultist",
+			"tags": [
+				"ritualist"
+			],
+			"armor": "unarmored",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				1000,
+				1250,
+				1500,
+				2000,
+				2500
+			],
+			"hitMass": [
+				2.5,
+				2.5,
+				2.5,
+				2.5,
+				2.5,
+				3
+			],
+			"staggerResistance": 5,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_shocktrooper": {
+			"locKey": "loc_breed_display_name_cultist_shocktrooper",
+			"faction": "cultist",
+			"tags": [
+				"close",
+				"elite"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "unarmored",
+				"lower_left_arm": "unarmored",
+				"lower_right_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"upper_left_arm": 0.75,
+					"upper_left_leg": 0.75,
+					"upper_right_arm": 0.75,
+					"upper_right_leg": 0.75
+				}
+			},
+			"health": [
+				375,
+				500,
+				625,
+				750,
+				1000
+			],
+			"hitMass": [
+				4,
+				4,
+				4,
+				4,
+				4,
+				4
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"cultist_vanguard": {
+			"locKey": "loc_breed_display_name_cultist_vanguard",
+			"faction": "cultist",
+			"tags": [
+				"melee",
+				"roamer",
+				"vanguard"
+			],
+			"armor": "unarmored",
+			"zoneArmor": {
+				"head": "armored",
+				"shield": "super_armor"
+			},
+			"weakspots": {
+				"head": "headshot",
+				"shield": "shield"
+			},
+			"zoneDamage": {
+				"melee": {
+					"head": 0.75
+				},
+				"ranged": {
+					"head": 0.75,
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				350,
+				450,
+				650,
+				1000,
+				1450
+			],
+			"hitMass": 8,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"shield",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_assault": {
+			"locKey": "loc_breed_display_name_renegade_assault",
+			"faction": "renegade",
+			"tags": [
+				"close",
+				"roamer"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"lower_left_arm": "unarmored",
+				"lower_left_leg": "unarmored",
+				"lower_right_arm": "unarmored",
+				"lower_right_leg": "unarmored",
+				"upper_left_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				180,
+				225,
+				270,
+				500,
+				625
+			],
+			"hitMass": [
+				1.5,
+				1.5,
+				1.5,
+				1.5,
+				1.5,
+				2.5
+			],
+			"staggerResistance": 1.15,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_berzerker": {
+			"locKey": "loc_breed_display_name_renegade_berzerker",
+			"faction": "renegade",
+			"tags": [
+				"elite",
+				"melee"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"center_mass": "super_armor",
+				"torso": "super_armor"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				850,
+				1000,
+				1250,
+				1875,
+				2500
+			],
+			"hitMass": 10,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_captain": {
+			"locKey": "loc_breed_display_name_renegade_captain",
+			"faction": "renegade",
+			"tags": [
+				"captain"
+			],
+			"boss": true,
+			"armor": "armored",
+			"shieldArmor": "void_shield",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"captain_void_shield": 3,
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				},
+				"ranged": {
+					"captain_void_shield": 0.5,
+					"head": 0.75,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				16000,
+				20000,
+				24000,
+				40000,
+				50000
+			],
+			"hitMass": 20,
+			"staggerResistance": 5,
+			"hitZones": [
+				"captain_void_shield",
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_executor": {
+			"locKey": "loc_breed_display_name_renegade_executor",
+			"faction": "renegade",
+			"tags": [
+				"elite",
+				"melee"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "super_armor"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				1250,
+				1500,
+				1875,
+				2775,
+				3700
+			],
+			"hitMass": 10,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_flamer": {
+			"locKey": "loc_breed_display_name_renegade_flamer",
+			"faction": "renegade",
+			"tags": [
+				"scrambler",
+				"special"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"backpack": "explosive_backpack",
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				},
+				"ranged": {
+					"backpack": 0.2,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				595,
+				700,
+				875,
+				1050,
+				1400
+			],
+			"hitMass": 2,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"backpack",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_flamer_mutator": {
+			"locKey": "loc_breed_display_name_renegade_flamer",
+			"faction": "renegade",
+			"tags": [
+				"mutator",
+				"scrambler",
+				"special"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 3,
+					"head": 3,
+					"lower_left_arm": 3,
+					"lower_left_leg": 3,
+					"lower_right_arm": 3,
+					"lower_right_leg": 3,
+					"torso": 3,
+					"upper_left_arm": 3,
+					"upper_left_leg": 3,
+					"upper_right_arm": 3,
+					"upper_right_leg": 3
+				},
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				595,
+				700,
+				875,
+				1050,
+				1400
+			],
+			"hitMass": 2,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_grenadier": {
+			"locKey": "loc_breed_display_name_renegade_grenadier",
+			"faction": "renegade",
+			"tags": [
+				"scrambler",
+				"special"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "unarmored",
+				"lower_left_arm": "unarmored",
+				"lower_right_arm": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				}
+			},
+			"health": [
+				318.75,
+				375,
+				468.75,
+				562.5,
+				750
+			],
+			"hitMass": 2,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_gunner": {
+			"locKey": "loc_breed_display_name_renegade_gunner",
+			"faction": "renegade",
+			"tags": [
+				"elite",
+				"far"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"upper_left_leg": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				450,
+				600,
+				900,
+				1275,
+				1700
+			],
+			"hitMass": [
+				5,
+				5,
+				5,
+				5,
+				5,
+				8
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_melee": {
+			"locKey": "loc_breed_display_name_renegade_melee",
+			"faction": "renegade",
+			"tags": [
+				"melee",
+				"roamer"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				250,
+				313,
+				375,
+				650,
+				815
+			],
+			"hitMass": [
+				3.5,
+				3.5,
+				3.5,
+				3.5,
+				3.5,
+				4
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_netgunner": {
+			"locKey": "loc_breed_display_name_renegade_netgunner",
+			"faction": "renegade",
+			"tags": [
+				"disabler",
+				"special"
+			],
+			"armor": "berserker",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				382.5,
+				450,
+				562.5,
+				675,
+				900
+			],
+			"hitMass": 3,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_plasma_gunner": {
+			"locKey": "loc_breed_display_name_renegade_plasma_gunner",
+			"faction": "renegade",
+			"tags": [
+				"elite",
+				"exclude_for_havoc_speed_buff",
+				"far"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "super_armor",
+				"upper_left_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"upper_left_arm": 0.75,
+					"upper_left_leg": 0.75,
+					"upper_right_arm": 0.75,
+					"upper_right_leg": 0.75
+				}
+			},
+			"health": [
+				675,
+				900,
+				1125,
+				1350,
+				1800
+			],
+			"hitMass": 4,
+			"staggerResistance": 2,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_radio_operator": {
+			"locKey": "loc_breed_display_name_renegade_radio_operator",
+			"faction": "renegade",
+			"tags": [
+				"elite",
+				"far"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				750,
+				1000,
+				1250,
+				1500,
+				2000
+			],
+			"hitMass": [
+				5,
+				5,
+				5,
+				5,
+				5,
+				8
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_rifleman": {
+			"locKey": "loc_breed_display_name_renegade_rifleman",
+			"faction": "renegade",
+			"tags": [
+				"far",
+				"roamer"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"upper_left_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5
+				}
+			},
+			"health": [
+				150,
+				188,
+				225,
+				400,
+				500
+			],
+			"hitMass": [
+				1.5,
+				1.5,
+				1.5,
+				1.5,
+				1.5,
+				2
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_shocktrooper": {
+			"locKey": "loc_breed_display_name_renegade_shocktrooper",
+			"faction": "renegade",
+			"tags": [
+				"close",
+				"elite"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"lower_left_arm": "unarmored",
+				"lower_right_arm": "unarmored",
+				"upper_left_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"ranged": {
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"upper_left_arm": 0.75,
+					"upper_left_leg": 0.75,
+					"upper_right_arm": 0.75,
+					"upper_right_leg": 0.75
+				}
+			},
+			"health": [
+				350,
+				500,
+				625,
+				1125,
+				1500
+			],
+			"hitMass": [
+				5,
+				5,
+				5,
+				5,
+				5,
+				6
+			],
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_sniper": {
+			"locKey": "loc_breed_display_name_renegade_sniper",
+			"faction": "renegade",
+			"tags": [
+				"sniper",
+				"special"
+			],
+			"armor": "unarmored",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"health": [
+				212.5,
+				250,
+				312.5,
+				375,
+				500
+			],
+			"hitMass": 2,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_twin_captain": {
+			"locKey": "loc_breed_display_name_renegade_twin_captain",
+			"faction": "renegade",
+			"tags": [
+				"captain"
+			],
+			"boss": true,
+			"armor": "armored",
+			"zoneArmor": {
+				"center_mass": "unarmored",
+				"head": "super_armor",
+				"lower_left_leg": "unarmored",
+				"lower_right_leg": "unarmored",
+				"upper_left_arm": "super_armor",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"shieldArmor": "void_shield",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"captain_void_shield": 3,
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				},
+				"ranged": {
+					"captain_void_shield": 0.6
+				}
+			},
+			"health": [
+				24000,
+				30000,
+				36000,
+				48000,
+				72000
+			],
+			"hitMass": 4,
+			"staggerResistance": 1,
+			"maxHitPercent": 0.2,
+			"hitZones": [
+				"captain_void_shield",
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_twin_captain_two": {
+			"locKey": "loc_breed_display_name_renegade_twin_captain_two",
+			"faction": "renegade",
+			"tags": [
+				"captain"
+			],
+			"boss": true,
+			"armor": "armored",
+			"zoneArmor": {
+				"center_mass": "unarmored",
+				"head": "super_armor",
+				"lower_left_arm": "unarmored",
+				"lower_left_leg": "unarmored",
+				"lower_right_leg": "unarmored",
+				"upper_left_arm": "unarmored",
+				"upper_left_leg": "unarmored",
+				"upper_right_arm": "super_armor",
+				"upper_right_leg": "unarmored"
+			},
+			"shieldArmor": "void_shield",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"captain_void_shield": 2,
+					"center_mass": 2,
+					"head": 2,
+					"lower_left_arm": 2,
+					"lower_left_leg": 2,
+					"lower_right_arm": 2,
+					"lower_right_leg": 2,
+					"torso": 2,
+					"upper_left_arm": 2,
+					"upper_left_leg": 2,
+					"upper_right_arm": 2,
+					"upper_right_leg": 2
+				},
+				"ranged": {
+					"captain_void_shield": 1
+				}
+			},
+			"health": [
+				24000,
+				30000,
+				36000,
+				48000,
+				72000
+			],
+			"hitMass": 4,
+			"staggerResistance": 5,
+			"maxHitPercent": 0.2,
+			"hitZones": [
+				"captain_void_shield",
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_vanguard": {
+			"locKey": "loc_breed_display_name_renegade_vanguard",
+			"faction": "renegade",
+			"tags": [
+				"melee",
+				"roamer",
+				"vanguard"
+			],
+			"armor": "armored",
+			"zoneArmor": {
+				"shield": "super_armor",
+				"upper_left_leg": "unarmored",
+				"upper_right_leg": "unarmored"
+			},
+			"weakspots": {
+				"head": "headshot",
+				"shield": "shield"
+			},
+			"zoneDamage": {
+				"melee": {
+					"head": 0.65
+				},
+				"ranged": {
+					"head": 0.65,
+					"lower_left_arm": 0.75,
+					"lower_left_leg": 0.75,
+					"lower_right_arm": 0.75,
+					"lower_right_leg": 0.75
+				}
+			},
+			"health": [
+				450,
+				550,
+				750,
+				1250,
+				1675
+			],
+			"hitMass": 12,
+			"staggerResistance": 1,
+			"hitZones": [
+				"head",
+				"shield",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass"
+			]
+		},
+		"renegade_wizard": {
+			"faction": "renegade",
+			"tags": [
+				"lord",
+				"monster",
+				"psyker"
+			],
+			"boss": true,
+			"armor": "armored",
+			"zoneArmor": {
+				"head": "disgustingly_resilient",
+				"lower_left_arm": "disgustingly_resilient",
+				"lower_right_arm": "disgustingly_resilient"
+			},
+			"shieldArmor": "void_shield",
+			"weakspots": {
+				"head": "headshot"
+			},
+			"zoneDamage": {
+				"melee": {
+					"center_mass": 0.8,
+					"head": 0.8,
+					"lower_left_arm": 0.8,
+					"lower_left_leg": 0.8,
+					"lower_right_arm": 0.8,
+					"lower_right_leg": 0.8,
+					"torso": 0.8,
+					"upper_left_arm": 0.8,
+					"upper_left_leg": 0.8,
+					"upper_right_arm": 0.8,
+					"upper_right_leg": 0.8
+				},
+				"ranged": {
+					"center_mass": 0.5,
+					"head": 0.5,
+					"lower_left_arm": 0.5,
+					"lower_left_leg": 0.5,
+					"lower_right_arm": 0.5,
+					"lower_right_leg": 0.5,
+					"torso": 0.5,
+					"upper_left_arm": 0.5,
+					"upper_left_leg": 0.5,
+					"upper_right_arm": 0.5,
+					"upper_right_leg": 0.5
+				}
+			},
+			"health": [
+				45000,
+				55000,
+				75000,
+				100000,
+				150000
+			],
+			"hitMass": 4,
+			"staggerResistance": 1,
+			"maxHitPercent": 0.025,
+			"hitZones": [
+				"head",
+				"torso",
+				"upper_left_arm",
+				"lower_left_arm",
+				"upper_right_arm",
+				"lower_right_arm",
+				"upper_left_leg",
+				"lower_left_leg",
+				"upper_right_leg",
+				"lower_right_leg",
+				"afro",
+				"center_mass",
+				"captain_void_shield"
+			]
+		}
+	}
+}
