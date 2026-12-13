@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { ICON_SHARE, iconOutline, isSmallNode, nodeReach, nodeShape, type Shape } from '#lib/talent-tree-shapes.js';
 	import {
+		connected,
 		encodePicks,
 		freeChoices,
 		nodeStatus,
@@ -24,10 +26,18 @@
 		tree: string[];
 	} = $props();
 
-	// Screenshots of the in-game tree, cropped and laid out by scripts/talent-trees.ts.
+	// The in-game tree without its nodes, and each node cut out into an image of
+	// its own, by scripts/talent-trees.ts.
 	const images = import.meta.glob<string>('../../assets/talent-trees/*.webp', {
 		eager: true,
 		query: '?url',
+		import: 'default'
+	});
+	// Most are under Vite's 4 KB limit for inlining: kept as files, so the
+	// bundle doesn't carry every class's nodes.
+	const nodeImages = import.meta.glob<string>('../../assets/talent-trees/*/*.webp', {
+		eager: true,
+		query: '?no-inline',
 		import: 'default'
 	});
 
@@ -36,7 +46,10 @@
 	const picks = $derived(sanitizePicks(tree, entries));
 	const spent = $derived(pointsSpent(picks));
 	const orphaned = $derived(orphans(tree, picks));
-	const statuses = $derived(new Map(tree.nodes.map((n) => [n.id, nodeStatus(tree, picks, n.id)])));
+	const statuses = $derived.by(() => {
+		const reached = connected(tree, picks);
+		return new Map(tree.nodes.map((n) => [n.id, nodeStatus(tree, picks, n.id, reached)]));
+	});
 
 	const setPicks = (p: ReadonlyMap<string, number>) => (entries = encodePicks(p, tree));
 
@@ -87,17 +100,7 @@
 	};
 	const SLOT_NAMES: Record<string, string> = { slot_combat_ability: 'Combat ability', slot_grenade_ability: 'Blitz' };
 
-	// Frame shapes, to clip each node's tile to.
-	const shape = (type: string) =>
-		type.startsWith('ability')
-			? type.startsWith('ability_choice')
-				? 'round'
-				: 'hex'
-			: type.startsWith('tactical')
-				? 'square'
-				: type === 'broker_stimm'
-					? 'diamond'
-					: 'round';
+	const shape = nodeShape;
 
 	const nameOf = (id: string) => {
 		const n = tree.byId.get(id);
@@ -128,11 +131,8 @@
 		}
 	}
 
-	/** Stat nodes are drawn far smaller than their layout size. */
-	const isSmall = (n: TreeNode) => n.type === 'stat' || n.type === 'iconic';
-
-	/** How far a node's frame reaches from its centre, as a share of its size. */
-	const reach = (n: TreeNode) => (isSmall(n) ? 0.2 : 0.53);
+	const isSmall = (n: TreeNode) => isSmallNode(n.type);
+	const reach = (n: TreeNode) => nodeReach(n.type);
 
 	/**
 	 * The rings the game draws on a chosen node's frame, as shares of the
@@ -220,23 +220,26 @@
 		)
 	);
 
-	/**
-	 * Where a node's tile goes, and the part of the image it shows: the node's
-	 * square, a little larger than its frame.
-	 */
+	/** The icon's outline as a clip-path, in shares of the icon's box at the tile's centre. */
+	function iconClip(s: Shape) {
+		const o = iconOutline(s);
+		if ('circle' in o) return `circle(${(o.circle / ICON_SHARE) * 100}%)`;
+		const pc = (share: number) => `${((share - (1 - ICON_SHARE) / 2) / ICON_SHARE) * 100}%`;
+		return `polygon(${o.polygon.map(([x, y]) => `${pc(x)} ${pc(y)}`).join(', ')})`;
+	}
+	const ICON_CLIPS = Object.fromEntries((['round', 'hex', 'square', 'diamond'] as const).map((s) => [s, iconClip(s)]));
+
+	/** Where a node's tile goes, its image, and the clip of its icon. */
 	function tile(n: TreeNode) {
-		const s = n.size * reach(n) * 2.1;
+		const s = n.tile / tree.imageScale;
 		const { width: w, height: h } = tree;
 		const left = n.x - s / 2;
 		const top = n.y - s / 2;
-		return {
-			box: `left: ${(left / w) * 100}%; top: ${(top / h) * 100}%; width: ${(s / w) * 100}%; height: ${(s / h) * 100}%`,
-			image: [
-				`background-image: url(${image})`,
-				`background-size: ${(w / s) * 100}% ${(h / s) * 100}%`,
-				`background-position: ${(left / (w - s)) * 100}% ${(top / (h - s)) * 100}%`
-			].join('; ')
-		};
+		const url = nodeImages[`../../assets/talent-trees/${archetype}/${n.id}.webp`];
+		return [
+			`left: ${(left / w) * 100}%; top: ${(top / h) * 100}%; width: ${(s / w) * 100}%; height: ${(s / h) * 100}%`,
+			`--image: url(${url}); --icon-clip: ${ICON_CLIPS[shape(n.type)]}`
+		].join('; ');
 	}
 
 	function toggle(id: string) {
@@ -247,7 +250,7 @@
 	}
 </script>
 
-<div class="talent-tree" style="--chosen: {tree.colors.chosen};">
+<div class="talent-tree" style="--chosen: {tree.colors.chosen}; --icon-share: {ICON_SHARE};">
 	<div class="toolbar">
 		<span class={['points', { full: spent === tree.points }]}>
 			<strong>{spent}</strong> / {tree.points} points
@@ -275,15 +278,6 @@
 			>
 				<img src={image} alt="" draggable="false" />
 				<svg viewBox="0 0 {tree.width} {tree.height}" aria-hidden="true">
-					
-					<!-- Black out the screenshot's nodes: the tiles above draw them, dimmed or lit. -->
-					{#each tree.nodes as n (n.id)}
-						{#if shape(n.type) === 'square'}
-							<rect x={n.x - n.size * 0.52} y={n.y - n.size * 0.52} width={n.size * 1.04} height={n.size * 1.04} />
-						{:else}
-							<circle cx={n.x} cy={n.y} r={n.size * (reach(n) + 0.03)} />
-						{/if}
-					{/each}
 					{#each links as l (l.key)}
 						{#if l.state === 'chosen'}
 							<!-- As in game: a pale core in blue edges. -->
@@ -304,7 +298,6 @@
 				{#each tree.nodes as n (n.id)}
 					{@const status = statuses.get(n.id)!}
 					{@const name = n.talent ? (tree.talents[n.talent]?.name ?? n.talent) : 'Start'}
-					{@const t = tile(n)}
 					<button
 						type="button"
 						class={[
@@ -319,7 +312,7 @@
 								faded: matches && !matches.has(n.id)
 							}
 						]}
-						style={t.box}
+						style={tile(n)}
 						aria-label={name}
 						aria-pressed={n.type === 'start' ? undefined : status.kind === 'chosen'}
 						aria-disabled={status.kind === 'locked'}
@@ -328,8 +321,8 @@
 						onpointerleave={() => hovered === n.id && (hovered = null)}
 						onfocus={() => (focused = n.id)}
 					>
-						<span class="tile" style={t.image}></span>
-						<span class="icon" style={t.image}></span>
+						<span class="tile"></span>
+						<span class="icon"></span>
 					</button>
 				{/each}
 				<svg class="marks" viewBox="0 0 {tree.width} {tree.height}" aria-hidden="true">
@@ -513,9 +506,6 @@
 		height: 100%;
 		pointer-events: none;
 	}
-	svg :is(circle, rect) {
-		fill: #000;
-	}
 	line {
 		stroke-linecap: round;
 	}
@@ -550,10 +540,7 @@
 		stroke-width: 6;
 	}
 
-	/*
-	 * Tiles are cut from a black image: lightening lets the black around each
-	 * frame show the lines beneath.
-	 */
+	/* Lightening lets the black inside each frame show the lines beneath. */
 	.node {
 		position: absolute;
 		mix-blend-mode: lighten;
@@ -562,37 +549,18 @@
 		background: none;
 		cursor: pointer;
 	}
-	/* The icon is the image again, cut to the icon inside the frame, so it can light up alone. */
+	/* The node's image, and its icon again over it, so the icon can light up alone. */
 	.tile,
 	.icon {
 		position: absolute;
 		inset: 0;
-		background-repeat: no-repeat;
+		background: var(--image) center / 100% no-repeat;
 		transition: filter 120ms;
 	}
-	.node.round .tile {
-		clip-path: circle(47%);
-	}
-	.node.hex .tile {
-		clip-path: polygon(26% 4%, 74% 4%, 98% 50%, 74% 96%, 26% 96%, 2% 50%);
-	}
-	.node.square .tile {
-		clip-path: inset(5%);
-	}
-	.node.diamond .tile {
-		clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%);
-	}
-	.node.round .icon {
-		clip-path: circle(25%);
-	}
-	.node.hex .icon {
-		clip-path: polygon(36% 24%, 64% 24%, 78% 50%, 64% 76%, 36% 76%, 22% 50%);
-	}
-	.node.square .icon {
-		clip-path: inset(23%);
-	}
-	.node.diamond .icon {
-		clip-path: polygon(50% 24%, 76% 50%, 50% 76%, 24% 50%);
+	.icon {
+		inset: calc((1 - var(--icon-share)) * 50%);
+		background-size: calc(100% / var(--icon-share));
+		clip-path: var(--icon-clip);
 	}
 	/* In game, icons sit dark until chosen, then light up pale. */
 	.node .icon {

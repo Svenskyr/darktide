@@ -12,12 +12,17 @@
 // how it was captured (render_scale: pixels per layout unit). The layout is
 // laid over the screenshot by fitting the horizontal offset to the node art,
 // as captures at a render scale below 2 aren't centred exactly. Each image is
-// cropped to its tree and scaled to IMAGE_SCALE pixels per unit.
+// cropped to its tree and scaled to IMAGE_SCALE pixels per unit. Each node is
+// cut out into an image of its own, <archetype>/<id>.webp, and blacked out of the
+// tree image, <archetype>.webp. One image per node rather than a sprite sheet:
+// Firefox decodes an image at the size it's drawn, and decoded a whole sheet
+// again for every node, as each is drawn at a slightly different size.
 //
 // Names and descriptions come from REFERENCES/talent_dump_en.json.
 
 import { $ } from 'bun';
 import sharp from 'sharp';
+import { frameOutline, nodeReach, nodeShape, tileSize, type Outline } from '../src/lib/talent-tree-shapes.ts';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const source = `${root}REFERENCES/Darktide-Source-Code`;
@@ -135,7 +140,47 @@ function fitOffset(gray: Uint8Array, width: number, height: number, centres: { x
 	return best;
 }
 
+const svg = (w: number, h: number, body: string) =>
+	`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+
+/** An outline as an SVG shape, in a square of `side` pixels. */
+function outlineSvg(o: Outline, side: number) {
+	if ('circle' in o) return `<circle cx="${side / 2}" cy="${side / 2}" r="${o.circle * side}"/>`;
+	return `<polygon points="${o.polygon.map(([x, y]) => `${x * side},${y * side}`).join(' ')}"/>`;
+}
+
+/**
+ * Cuts each node's tile out of the tree image, transparent outside its frame,
+ * into <archetype>/<id>.webp. Returns each node's tile side in pixels.
+ */
+async function cutTiles(
+	archetype: string,
+	image: { data: Buffer; info: sharp.OutputInfo },
+	nodes: { id: string; type: string; size: number; x: number; y: number }[],
+	left: number,
+	top: number
+) {
+	const dir = `${imageDir}/${archetype}`;
+	await $`rm -rf ${dir}`;
+	await $`mkdir -p ${dir}`;
+	const sides = new Map<string, number>();
+	for (const n of nodes) {
+		const side = Math.round(tileSize(n.type, n.size) * IMAGE_SCALE);
+		const [cx, cy] = [(n.x - left) * IMAGE_SCALE, (n.y - top) * IMAGE_SCALE];
+		const mask = svg(side, side, outlineSvg(frameOutline(nodeShape(n.type)), side));
+		await sharp(image.data, { raw: image.info })
+			.extract({ left: Math.round(cx - side / 2), top: Math.round(cy - side / 2), width: side, height: side })
+			.composite([{ input: Buffer.from(mask), blend: 'dest-in' }])
+			.webp({ quality: 82, alphaQuality: 90, effort: 6 })
+			.toFile(`${dir}/${shortId(n.id)}.webp`);
+		sides.set(n.id, side);
+	}
+	return sides;
+}
+
 await $`mkdir -p ${imageDir}`;
+// Sprite sheets from before the images per node.
+await $`rm -f ${imageDir}/*-nodes.webp`.nothrow();
 
 const trees: Record<string, unknown> = {};
 for (const [archetype, tree] of Object.entries(raw.trees).sort(([a], [b]) => a.localeCompare(b))) {
@@ -165,9 +210,27 @@ for (const [archetype, tree] of Object.entries(raw.trees).sort(([a], [b]) => a.l
 		info.height,
 		tree.nodes.map((n) => ({ x: centre(n).x * s, y: centre(n).y * s, r: (size(n) / 2) * s * 0.6 }))
 	);
-	await sharp(shot)
+	const image = await sharp(shot)
 		.extract({ left: Math.round(left * s + dx), top: Math.round(top * s), width: Math.round(width * s), height: Math.round(height * s) })
 		.resize(Math.round(width * IMAGE_SCALE), Math.round(height * IMAGE_SCALE))
+		.ensureAlpha()
+		.raw()
+		.toBuffer({ resolveWithObject: true });
+	const tiles = await cutTiles(archetype, image, tree.nodes.map((n) => ({ id: n.id, type: n.type, size: size(n), ...centre(n) })), left, top);
+	// The tree without its nodes: their own images draw them.
+	const blackout = tree.nodes
+		.map((n) => {
+			const c = centre(n);
+			const [x, y] = [(c.x - left) * IMAGE_SCALE, (c.y - top) * IMAGE_SCALE];
+			const sz = size(n) * IMAGE_SCALE;
+			return nodeShape(n.type) === 'square'
+				? `<rect x="${x - sz * 0.52}" y="${y - sz * 0.52}" width="${sz * 1.04}" height="${sz * 1.04}"/>`
+				: `<circle cx="${x}" cy="${y}" r="${sz * (nodeReach(n.type) + 0.03)}"/>`;
+		})
+		.join('');
+	await sharp(image.data, { raw: image.info })
+		.composite([{ input: Buffer.from(svg(image.info.width, image.info.height, blackout)) }])
+		.removeAlpha()
 		.webp({ quality: 82, effort: 6 })
 		.toFile(`${imageDir}/${archetype}.webp`);
 
@@ -189,6 +252,8 @@ for (const [archetype, tree] of Object.entries(raw.trees).sort(([a], [b]) => a.l
 			x: +(c.x - left).toFixed(1),
 			y: +(c.y - top).toFixed(1),
 			size: size(n),
+			// The side of the node's image, in pixels.
+			tile: tiles.get(n.id)!,
 			// Links to nodes missing from the layout are left out, as the game does.
 			parents: list(n.parents)
 				.filter((p) => byId.has(p))
@@ -217,5 +282,7 @@ for (const [archetype, tree] of Object.entries(raw.trees).sort(([a], [b]) => a.l
 	console.log(`${archetype}: ${nodes.length} nodes, ${width}x${height} units, screenshot offset ${dx}px`);
 }
 
-await Bun.write(out, JSON.stringify({ source: version, trees }, null, '\t') + '\n');
+// Arrays of numbers (connectors) on one line each.
+const json = JSON.stringify({ source: version, trees }, null, '\t').replace(/\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]/g, (_, xs: string) => `[${xs.split(/,\s+/).join(', ')}]`);
+await Bun.write(out, json + '\n');
 console.log(`Wrote ${Object.keys(trees).length} trees from "${version}" to ${out}`);

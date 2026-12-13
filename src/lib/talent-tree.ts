@@ -17,6 +17,8 @@ export interface TreeNode {
 	x: number;
 	y: number;
 	size: number;
+	/** The side in pixels of the node's image (assets/talent-trees/<archetype>/<id>.webp), at imageScale. */
+	tile: number;
 	parents: string[];
 	/** Where lines to children leave from, from the centre. */
 	connector?: [number, number];
@@ -136,7 +138,7 @@ function ruleStatus(tree: Tree, picks: Picks, node: TreeNode): Extract<NodeStatu
 }
 
 /** The chosen nodes connected to the start through chosen nodes, the start included. */
-function connected(tree: Tree, picks: Picks): Set<string> {
+export function connected(tree: Tree, picks: Picks): Set<string> {
 	const reached = new Set([tree.start.id]);
 	const queue = [tree.start.id];
 	while (queue.length) {
