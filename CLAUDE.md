@@ -1,113 +1,29 @@
-Default to using Bun instead of Node.js.
+# Darktide site
 
-- Use `bun <file>` instead of `node <file>` or `ts-node <file>`
-- Use `bun test` instead of `jest` or `vitest`
-- Use `bun check` instead of `tsc --noEmit`
-- Use `bun build <file.html|file.ts|file.css>` instead of `webpack` or `esbuild`
-- Use `bun install` instead of `npm install` or `yarn install` or `pnpm install`
-- Use `bun run <script>` instead of `npm run <script>` or `yarn run <script>` or `pnpm run <script>`
-- Use `bunx <package> <command>` instead of `npx <package> <command>`
-- Bun automatically loads .env, so don't use dotenv.
+SvelteKit 5 (runes forced on, remote functions enabled) + Vite, deployed to Cloudflare Workers. Bun is the package manager, test runner and script runner. Not `Bun.serve()`: the app is served by Vite in dev and by the Cloudflare adapter in production. See README.md for how the app is put together.
 
-## APIs
+## Commands
 
-- `Bun.serve()` supports WebSockets, HTTPS, and routes. Don't use `express`.
-- `bun:sqlite` for SQLite. Don't use `better-sqlite3`.
-- `Bun.redis` for Redis. Don't use `ioredis`.
-- `Bun.sql` for Postgres. Don't use `pg` or `postgres.js`.
-- `WebSocket` is built-in. Don't use `ws`.
-- Prefer `Bun.file` over `node:fs`'s readFile/writeFile
-- Bun.$`ls` instead of execa.
+- `bun install`, `bun run <script>`, `bunx <pkg>` (not npm/npx)
+- `bun run dev`: dev server on port 5173 (needs `.dev.vars`, see README)
+- `bun test`: unit tests in `src/lib` (`*.test.ts`, `bun:test`)
+- `bun run check`: svelte-check type check
+- To run the app, take screenshots or drive the calculator, use the `run-darktide` skill (headless only)
 
-## Testing
+## Map
 
-Use `bun test` to run tests.
+Pages (`src/routes`):
+- `(site)/`: mission board · `(site)/armoury`: store offers (needs Fatshark sign-in) · `(site)/calculator`: damage calculator
+- `admin/board`, `api/admin/*`: server board account · `api/missions`: board API · `import`: sign-in bookmarklet target
 
-```ts#index.test.ts
-import { test, expect } from "bun:test";
+`src/lib`:
+- Damage calculator engine: `damage.ts`, `damage/` (calculate, power-level, stats, settings), `breakpoints.ts`, `buffs.ts`, `debuffs.ts`, `enemies.ts`, `weapon-attacks.ts`, `weapon-stats.ts`
+- Calculator state and builds: `calculator-state.ts`, `calculator-profiles.ts`, `build-code.ts`, `talent-tree.ts`, `talent-tree-shapes.ts`, `archetypes.ts`
+- UI: `components/calculator/*` (calculator), `components/ui/*` (shadcn-svelte, see the `shadcn-svelte` skill), other `components/*.svelte`
+- Armoury and board: `armoury*.ts`, `mission-filters.ts`, `fatshark.ts` (Fatshark API), `session.svelte.ts`, `idb.ts`
+- `data/*.json`: generated game data. Don't edit by hand.
 
-test("hello world", () => {
-  expect(1).toBe(1);
-});
-```
-
-## Type checking
-
-Use `bun check` to type check the project. It reads `tsconfig.json` and reports the same errors as `tsc`.
-
-- `bun check src/index.ts` checks one file and what it imports
-- `bun --check src/index.ts`, `bun test --check` and `bun build --check` type check first, and do nothing else if there is an error
-
-## Frontend
-
-Use HTML imports with `Bun.serve()`. Don't use `vite`. HTML imports fully support React, CSS, Tailwind.
-
-Server:
-
-```ts#index.ts
-import index from "./index.html"
-
-Bun.serve({
-  routes: {
-    "/": index,
-    "/api/users/:id": {
-      GET: (req) => {
-        return new Response(JSON.stringify({ id: req.params.id }));
-      },
-    },
-  },
-  // optional websocket support
-  websocket: {
-    open: (ws) => {
-      ws.send("Hello, world!");
-    },
-    message: (ws, message) => {
-      ws.send(message);
-    },
-    close: (ws) => {
-      // handle close
-    }
-  },
-  development: {
-    hmr: true,
-    console: true,
-  }
-})
-```
-
-HTML files can import .tsx, .jsx or .js files directly and Bun's bundler will transpile & bundle automatically. `<link>` tags can point to stylesheets and Bun's CSS bundler will bundle.
-
-```html#index.html
-<html>
-  <body>
-    <h1>Hello, world!</h1>
-    <script type="module" src="./frontend.tsx"></script>
-  </body>
-</html>
-```
-
-With the following `frontend.tsx`:
-
-```tsx#frontend.tsx
-import React from "react";
-import { createRoot } from "react-dom/client";
-
-// import .css files directly and it works
-import './index.css';
-
-const root = createRoot(document.body);
-
-export default function Frontend() {
-  return <h1>Hello, world!</h1>;
-}
-
-root.render(<Frontend />);
-```
-
-Then, run index.ts
-
-```sh
-bun --hot ./index.ts
-```
-
-For more information, read the Bun API docs in `node_modules/bun-types/docs/**.mdx`.
+Other:
+- `scripts/*.ts` + `*.lua`: regenerate `src/lib/data/*.json` from `REFERENCES/Darktide-Source-Code` (`bun scripts/<name>.ts`, needs LuaJIT on PATH). `*-fixture.lua` produce the `*.fixture.json` test fixtures.
+- `workers/board`: separate Worker with the `MissionBoard` Durable Object (`bun run dev:board`, `bun run deploy:board`)
+- `REFERENCES/`: game source checkout, talent text dump, talent tree screenshots. Read-only reference material.
