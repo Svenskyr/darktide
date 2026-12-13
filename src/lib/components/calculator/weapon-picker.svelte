@@ -8,6 +8,7 @@
 		withWeapon,
 		type CalculatorState
 	} from '#lib/calculator-state.js';
+	import SearchSelect, { type SearchOption } from '#lib/components/search-select.svelte';
 	import { Slider } from '#lib/components/ui/slider/index.js';
 	import { STAT_CAP, statName, weaponFamily, weaponMark, weaponStatIds } from '#lib/weapon-stats.js';
 
@@ -19,10 +20,13 @@
 	const MARKS = CALCULATOR_MARKS.map((m) => ({ mark: m, family: weaponFamily(m), version: weaponMark(m), slot: weaponSlot(m) })).sort(
 		(a, b) => a.family.localeCompare(b.family) || a.mark.localeCompare(b.mark)
 	);
-	const GROUPS = [
-		{ slot: 'melee', label: 'Melee', marks: MARKS.filter((m) => m.slot === 'melee') },
-		{ slot: 'ranged', label: 'Ranged', marks: MARKS.filter((m) => m.slot === 'ranged') }
-	];
+	const WEAPONS: SearchOption[] = ['melee', 'ranged'].flatMap((slot) =>
+		MARKS.filter((m) => m.slot === slot).map((m) => ({
+			value: m.mark,
+			label: `${m.family}${m.version ? ` (${m.version})` : ''}`,
+			group: slot === 'melee' ? 'Melee' : 'Ranged'
+		}))
+	);
 
 	const statIds = $derived(weaponStatIds(calc.weapon) ?? []);
 	const perks = $derived(slotPerks(weaponSlot(calc.weapon)));
@@ -31,8 +35,14 @@
 	);
 
 	/** Perks and blessings not already taken in another slot. */
-	const freePerks = (i: number) => perks.filter(([id]) => !calc.perks.some((p, j) => j !== i && p.id === id));
-	const freeBlessings = (i: number) => blessings.filter(([id]) => !calc.blessings.some((b, j) => j !== i && b.id === id));
+	const freePerks = (i: number): SearchOption[] =>
+		perks
+			.filter(([id]) => !calc.perks.some((p, j) => j !== i && p.id === id))
+			.map(([id, p]) => ({ value: id, label: p.name }));
+	const freeBlessings = (i: number): SearchOption[] =>
+		blessings
+			.filter(([id]) => !calc.blessings.some((b, j) => j !== i && b.id === id))
+			.map(([id]) => ({ value: id, label: `${blessingName(id)}${BLESSINGS[id].nameGuessed ? '*' : ''}` }));
 
 	function setPerk(i: number, id: string) {
 		const next = [...calc.perks];
@@ -59,19 +69,12 @@
 </script>
 
 <div class="weapon">
-	<select
-		aria-label="Weapon"
+	<SearchSelect
+		label="Weapon"
 		value={calc.weapon}
-		onchange={(e) => (calc = withWeapon(calc, e.currentTarget.value))}
-	>
-		{#each GROUPS as group (group.slot)}
-			<optgroup label={group.label}>
-				{#each group.marks as m (m.mark)}
-					<option value={m.mark}>{m.family}{m.version ? ` (${m.version})` : ''}</option>
-				{/each}
-			</optgroup>
-		{/each}
-	</select>
+		options={WEAPONS}
+		onchange={(v) => (calc = withWeapon(calc, v))}
+	/>
 
 	<div class="stats">
 		{#each statIds as id (id)}
@@ -93,12 +96,13 @@
 			{@const perk = calc.perks[i]}
 			{#if i <= calc.perks.length}
 				<div class="pick">
-					<select aria-label="Perk {i + 1}" value={perk?.id ?? ''} onchange={(e) => setPerk(i, e.currentTarget.value)}>
-						<option value="">None</option>
-						{#each freePerks(i) as [id, p] (id)}
-							<option value={id}>{p.name}</option>
-						{/each}
-					</select>
+					<SearchSelect
+						label="Perk {i + 1}"
+						value={perk?.id ?? ''}
+						options={freePerks(i)}
+						none="None"
+						onchange={(v) => setPerk(i, v)}
+					/>
 					{#if perk}
 						<select
 							aria-label="Perk {i + 1} tier"
@@ -124,16 +128,13 @@
 			{@const blessing = calc.blessings[i]}
 			{#if i <= calc.blessings.length}
 				<div class="pick">
-					<select
-						aria-label="Blessing {i + 1}"
+					<SearchSelect
+						label="Blessing {i + 1}"
 						value={blessing?.id ?? ''}
-						onchange={(e) => setBlessing(i, e.currentTarget.value)}
-					>
-						<option value="">None</option>
-						{#each freeBlessings(i) as [id] (id)}
-							<option value={id}>{blessingName(id)}{BLESSINGS[id].nameGuessed ? '*' : ''}</option>
-						{/each}
-					</select>
+						options={freeBlessings(i)}
+						none="None"
+						onchange={(v) => setBlessing(i, v)}
+					/>
 					{#if blessing}
 						<select
 							aria-label="Blessing {i + 1} rank"
@@ -192,8 +193,11 @@
 		grid-template-columns: 1fr auto;
 		gap: 0.375rem;
 	}
-	.pick select:only-child {
+	.pick > :only-child {
 		grid-column: 1 / -1;
+	}
+	.pick {
+		min-width: 0;
 	}
 	.muted {
 		color: var(--muted-foreground);
