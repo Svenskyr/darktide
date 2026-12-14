@@ -12,7 +12,8 @@
 	import { HIGH_POWER, curioBlessingEffect, curioPowerLevel, isTopCurio } from '#lib/curios.js';
 	import { itemName } from '#lib/item-names.js';
 	import { formatAgo, formatDuration } from '#lib/missions.js';
-	import { DUMP_MAX, STAT_CAP, statSpread, weaponFamily } from '#lib/weapon-stats.js';
+	import { comparedValues, loadStatBreakdown, statBreakdown, type StatBreakdownData } from '#lib/stat-breakdown.js';
+	import { DUMP_MAX, STAT_CAP, statSpread, weaponFamily, type StatSpread } from '#lib/weapon-stats.js';
 	import ArmouryFilters from '#lib/components/armoury-filters.svelte';
 	import CharacterTabs from '#lib/components/character-tabs.svelte';
 	import SignInDialog from '#lib/components/sign-in-dialog.svelte';
@@ -20,6 +21,7 @@
 	import * as Alert from '#lib/components/ui/alert/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import * as HoverCard from '#lib/components/ui/hover-card/index.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Empty from '#lib/components/ui/empty/index.js';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
@@ -39,6 +41,16 @@
 	let characterId = $state<string | undefined>();
 	let filters = $state(loadFilters());
 	let showHidden = $state(false);
+
+	// What each stat does, loaded the first time a stat is hovered.
+	let breakdown = $state.raw<StatBreakdownData | null>(null);
+	let breakdownError = $state(false);
+	function loadBreakdown() {
+		if (breakdown) return;
+		loadStatBreakdown()
+			.then((data) => (breakdown = data))
+			.catch(() => (breakdownError = true));
+	}
 
 	$effect(() => saveFilters($state.snapshot(filters)));
 
@@ -224,15 +236,58 @@
 {#snippet statList(o: Offer)}
 	<ul class="stats">
 		{#each statSpread(o.stats) as s (s.id)}
-			<li
-				class={{ full: s.max === STAT_CAP, dump: s.max === DUMP_MAX }}
-				title={s.max < STAT_CAP ? `Upgrades to ${s.max} at most` : undefined}
-			>
-				<span class="stat-name">{s.name}</span>
-				<span class="stat-value"><span class="muted">{s.current}/</span>{s.max}</span>
+			<li class={{ full: s.max === STAT_CAP, dump: s.max === DUMP_MAX }}>
+				<HoverCard.Root openDelay={300} closeDelay={100} onOpenChange={(open) => open && loadBreakdown()}>
+					<HoverCard.Trigger>
+						{#snippet child({ props })}
+							<button {...props} type="button" class="stat">
+								<span class="stat-name">{s.name}</span>
+								<span class="stat-value"><span class="muted">{s.current}/</span>{s.max}</span>
+							</button>
+						{/snippet}
+					</HoverCard.Trigger>
+					<HoverCard.Content>{@render statDetails(o, s)}</HoverCard.Content>
+				</HoverCard.Root>
 			</li>
 		{/each}
 	</ul>
+{/snippet}
+
+{#snippet statDetails(o: Offer, s: StatSpread)}
+	<div class="breakdown">
+		<p class="breakdown-title">
+			{s.name}
+			<span class="muted">upgrades to {s.max}</span>
+		</p>
+		{#if breakdown}
+			{@const compared = comparedValues(s.max)}
+			{@const rows = statBreakdown(breakdown, o.template, s.id, compared)}
+			{#if rows.length}
+				<table>
+					<thead>
+						<tr>
+							<th></th>
+							{#each compared as v (v)}<th data-align="end">At {v}</th>{/each}
+						</tr>
+					</thead>
+					<tbody>
+						{#each rows as row, j (j)}
+							<tr>
+								<th scope="row">{row.label}</th>
+								{#each row.compared as value, k (k)}<td data-align="end">{value}</td>{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			{:else}
+				<p class="muted">The game lists no effects for this stat.</p>
+			{/if}
+		{:else if breakdownError}
+			<p class="muted">Couldn't load what this stat does.</p>
+		{:else}
+			<p class="muted">Loading…</p>
+		{/if}
+	</div>
 {/snippet}
 
 <main class={['container', 'main', { 'with-sidebar': armoury?.characters.length }]}>
@@ -515,9 +570,62 @@
 		list-style: none;
 		font-size: 0.8125rem;
 	}
-	.stats li {
+	.stat {
 		display: flex;
 		flex-direction: column;
+		align-items: flex-start;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: default;
+	}
+	.stat:hover,
+	.stat:focus-visible {
+		background: var(--accent);
+		outline: none;
+	}
+	.breakdown {
+		font-size: 0.8125rem;
+	}
+	.breakdown-title {
+		margin: 0 0 0.5rem;
+		font-weight: 600;
+	}
+	.breakdown-title .muted {
+		margin-inline-start: 0.25rem;
+		font-weight: 400;
+	}
+	.breakdown p {
+		margin: 0;
+	}
+	.breakdown table {
+		border-collapse: collapse;
+		font-variant-numeric: tabular-nums;
+	}
+	.breakdown th,
+	.breakdown td {
+		padding: 0.125rem 0 0.125rem 1rem;
+		white-space: nowrap;
+	}
+	.breakdown :is(th, td):first-child {
+		padding-inline-start: 0;
+	}
+	.breakdown thead th {
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+	.breakdown tbody th {
+		font-weight: 400;
+		text-align: start;
+	}
+	.breakdown [data-align='end'] {
+		text-align: end;
 	}
 	.stat-name {
 		color: var(--muted-foreground);

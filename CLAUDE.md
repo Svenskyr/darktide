@@ -20,7 +20,7 @@ Pages (`src/routes`):
 - Damage calculator engine: `damage.ts`, `damage/` (calculate, power-level, stats, settings), `breakpoints.ts`, `buffs.ts`, `debuffs.ts`, `enemies.ts`, `weapon-attacks.ts`, `weapon-stats.ts`
 - Calculator state and builds: `calculator-state.ts`, `calculator-profiles.ts`, `build-code.ts`, `talent-tree.ts`, `talent-tree-shapes.ts`, `archetypes.ts`
 - UI: `components/calculator/*` (calculator), `components/ui/*` (shadcn-svelte, see the `shadcn-svelte` skill), other `components/*.svelte`
-- Armoury and board: `armoury*.ts`, `mission-filters.ts`, `fatshark.ts` (Fatshark API), `session.svelte.ts`, `idb.ts`
+- Armoury and board: `armoury*.ts`, `stat-breakdown.ts` (what each weapon stat does, for the stat hover cards), `mission-filters.ts`, `fatshark.ts` (Fatshark API), `session.svelte.ts`, `idb.ts`
 - `data/*.json`: generated game data. Don't edit by hand.
 
 Other:

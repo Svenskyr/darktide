@@ -230,6 +230,15 @@ end
 math.clamp01 = function(v)
 	return math.clamp(v, 0, 1)
 end
+-- As foundation/utilities/math.lua.
+math.sign = function(x)
+	if x > 0 then
+		return 1
+	elseif x < 0 then
+		return -1
+	end
+	return 0
+end
 setmetatable(math, {
 	__index = function()
 		return stub
