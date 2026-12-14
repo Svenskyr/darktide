@@ -323,7 +323,7 @@ export const WEAPONS = {
 			saw_p1_m1_mobility_stat: 'Mobility',
 			saw_p1_m1_finesse_stat: 'Finesse',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	autogun_p2_m1: {
@@ -377,7 +377,7 @@ export const WEAPONS = {
 			ogryn_club_p2_m1_defence_stat: 'Defences',
 			ogryn_club_p2_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
 	},
 	ogryn_club_p2_m2: {
 		family: 'Bully Club',
@@ -390,7 +390,7 @@ export const WEAPONS = {
 			ogryn_club_p2_m2_defence_stat: 'Defences',
 			ogryn_club_p2_m2_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
 	},
 	ogryn_club_p2_m3: {
 		family: 'Bully Club',
@@ -403,7 +403,7 @@ export const WEAPONS = {
 			ogryn_club_p2_m3_defence_stat: 'Defences',
 			ogryn_club_p2_m3_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
 	},
 
 	ogryn_combatblade_p1_m1: {
@@ -417,7 +417,7 @@ export const WEAPONS = {
 			ogryn_combatblade_p1_m1_first_target_stat: 'First Target',
 			ogryn_combatblade_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 	ogryn_combatblade_p1_m2: {
 		family: 'Cleaver',
@@ -430,7 +430,7 @@ export const WEAPONS = {
 			ogryn_combatblade_p1_m1_first_target_stat: 'First Target',
 			ogryn_combatblade_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 	ogryn_combatblade_p1_m3: {
 		family: 'Cleaver',
@@ -443,7 +443,7 @@ export const WEAPONS = {
 			ogryn_combatblade_p1_m1_first_target_stat: 'First Target',
 			ogryn_combatblade_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	combataxe_p1_m1: {
@@ -564,7 +564,7 @@ export const WEAPONS = {
 			crossbow_p1_m1_reload_speed_stat: 'Reload Speed',
 			crossbow_p1_m1_control_stat: 'Collateral',
 		},
-		recommended: []
+    recommended: [{ 'Collateral': 60, 'Mobility': 60 }]
 	},
 
 	crowbar_p1_m1: {
@@ -578,7 +578,7 @@ export const WEAPONS = {
 			crowbar_p1_m1_first_target_stat: 'First Target',
 			crowbar_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
 	},
 
 	powermaul_2h_p1_m1: {
@@ -632,7 +632,7 @@ export const WEAPONS = {
 			dual_autopistols_p1_control_stat: 'Collateral',
 			dual_autopistols_p1_ammo_stat: 'Ammo',
 		},
-		recommended: []
+		recommended: [{ 'Ammo': 60, 'Mobility': 60 }]
 	},
 
 	dual_stubpistols_p1_m1: {
@@ -646,7 +646,7 @@ export const WEAPONS = {
 			dual_stubpistols_p1_piercing_stat: 'Penetration',
 			dual_stubpistols_p1_crit_stat: 'Critical Bonus',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	combatsword_p3_m1: {
@@ -660,7 +660,7 @@ export const WEAPONS = {
 			combatsword_p3_m1_cleave_damage_stat: 'Cleave Damage',
 			combatsword_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60, 'Cleave Damage': 60 }]
 	},
 	combatsword_p3_m2: {
 		family: 'Duelling Sword',
@@ -673,7 +673,7 @@ export const WEAPONS = {
 			combatsword_p3_m2_cleave_damage_stat: 'Cleave Damage',
 			combatsword_p3_m2_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60, 'Cleave Damage': 60 }]
 	},
 	combatsword_p3_m3: {
 		family: 'Duelling Sword',
@@ -686,7 +686,7 @@ export const WEAPONS = {
 			combatsword_p3_m3_defence_stat: 'Defences',
 			combatsword_p3_m3_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
 	},
 
 	shotgun_p4_m1: {
@@ -700,7 +700,7 @@ export const WEAPONS = {
 			shotgun_p4_m1_ammo_stat: 'Ammo',
 			shotgun_p4_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Stability': 60 }]
+		recommended: [{ 'Mobility': 60 }]
 	},
 	shotgun_p4_m2: {
 		family: 'Exterminator Shotgun',
@@ -755,7 +755,7 @@ export const WEAPONS = {
 			flamer_pistol_p1_m1_damage_stat: 'Damage',
 			flamer_pistol_p1_m1_size_of_flame_stat: 'Cloud Radius',
 		},
-		recommended: []
+		recommended: [{'Damage': 60, 'Mobility': 60 }]
 	},
 
 	autogun_p3_m1: {
@@ -769,7 +769,7 @@ export const WEAPONS = {
 			autogun_p3_m1_power_stat: 'Stopping Power',
 			autogun_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 	autogun_p3_m2: {
 		family: 'Vigilant Autogun',
@@ -782,7 +782,7 @@ export const WEAPONS = {
 			autogun_p3_m1_power_stat: 'Stopping Power',
 			autogun_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+    recommended: [{ 'Mobility': 60 }]
 	},
 	autogun_p3_m3: {
 		family: 'Vigilant Autogun',
@@ -795,7 +795,7 @@ export const WEAPONS = {
 			autogun_p3_m1_power_stat: 'Stopping Power',
 			autogun_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+    recommended: [{ 'Mobility': 60 }]
 	},
 
 	chainsword_2h_p1_m1: {
@@ -822,7 +822,7 @@ export const WEAPONS = {
 			chainsword_2h_sawing_stat: 'Shredder',
 			chainsword_2h_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Cleave Targets': 60 }]
+		recommended: [{ 'Cleave Targets': 60, 'Mobility': 60 }]
 	},
 
 	laspistol_p1_m1: {
@@ -836,7 +836,7 @@ export const WEAPONS = {
 			laspistol_power_stat: 'Stopping Power',
 			laspistol_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Stability': 60 }]
+		recommended: [{ 'Stability': 60, 'Mobility': 60 }]
 	},
 	laspistol_p1_m3: {
 		family: 'Heavy Laspistol',
@@ -849,7 +849,7 @@ export const WEAPONS = {
 			laspistol_power_stat: 'Stopping Power',
 			laspistol_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Stability': 60 }]
+		recommended: [{ 'Stability': 60, 'Mobility': 60 }]
 	},
 
 	ogryn_heavystubber_p2_m1: {
@@ -903,7 +903,7 @@ export const WEAPONS = {
 			combatsword_p2_m1_cleave_targets_stat: 'Cleave Targets',
 			combatsword_p2_m1_defence_stat: 'Defences',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 	combatsword_p2_m2: {
 		family: 'Heavy Sword',
@@ -916,7 +916,7 @@ export const WEAPONS = {
 			combatsword_p2_m2_cleave_targets_stat: 'Cleave Targets',
 			combatsword_p2_m2_defence_stat: 'Defences',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 	combatsword_p2_m3: {
 		family: 'Heavy Sword',
@@ -929,7 +929,7 @@ export const WEAPONS = {
 			combatsword_p2_m3_cleave_targets_stat: 'Cleave Targets',
 			combatsword_p2_m3_defence_stat: 'Defences',
 		},
-		recommended: []
+    recommended: [{ 'Defences': 60 }]
 	},
 
 	lasgun_p2_m1: {
@@ -996,7 +996,7 @@ export const WEAPONS = {
 			autogun_p1_m1_power_stat: 'Stopping Power',
 			autogun_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Ammo': 60 }]
+		recommended: [{ 'Ammo': 60, 'Mobility': 60 }]
 	},
 	autogun_p1_m3: {
 		family: 'Infantry Autogun',
@@ -1009,7 +1009,7 @@ export const WEAPONS = {
 			autogun_p1_m1_power_stat: 'Stopping Power',
 			autogun_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Ammo': 60 }]
+		recommended: [{ 'Ammo': 60, 'Mobility': 60 }]
 	},
 
 	lasgun_p1_m1: {
@@ -1076,7 +1076,7 @@ export const WEAPONS = {
 			ogryn_thumper_p1_m2_mobility_stat: 'Mobility',
 			ogryn_thumper_p1_m2_explosion_antiarmor_stat: 'Penetration (Blast)',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 	ogryn_thumper_p1_m3: {
 		family: 'Thugshot',
@@ -1103,7 +1103,7 @@ export const WEAPONS = {
 			ogryn_club_p1_m1_first_target_stat: 'First Target',
 			ogryn_club_p1_m1_defence_stat: 'Defences',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 	ogryn_club_p1_m2: {
 		family: 'Latrine Shovel',
@@ -1116,7 +1116,7 @@ export const WEAPONS = {
 			ogryn_club_p1_m2_first_target_stat: 'First Target',
 			ogryn_club_p1_m2_defence_stat: 'Defences',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 	ogryn_club_p1_m3: {
 		family: 'Latrine Shovel',
@@ -1129,7 +1129,7 @@ export const WEAPONS = {
 			ogryn_club_p1_m3_first_target_stat: 'First Target',
 			ogryn_club_p1_m3_defence_stat: 'Defences',
 		},
-		recommended: []
+    recommended: [{ 'Defences': 60 }]
 	},
 
 	maul_2h_p1_m1: {
@@ -1143,7 +1143,7 @@ export const WEAPONS = {
 			maul_2h_p1_m1_capacity_stat: 'Capacity',
 			maul_2h_p1_m1_defence_stat: 'Defences',
 		},
-		recommended: []
+    recommended: [{ 'Defences': 60, 'Capacity': 60 }]
 	},
 
 	powersword_p3_m1: {
@@ -1157,7 +1157,7 @@ export const WEAPONS = {
 			powersword_p3_m1_finesse_stat: 'Finesse',
 			powersword_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Power Output': 60 }]
+		recommended: [{ 'Power Output': 60, 'Mobility': 60 }]
 	},
 
 	meltagun_p1_m1: {
@@ -1171,7 +1171,7 @@ export const WEAPONS = {
 			meltagun_p1_m1_reload_speed_stat: 'Reload Speed',
 			meltagun_p1_m1_control_stat: 'Collateral',
 		},
-		recommended: []
+		recommended: [{ 'Collateral': 60 , 'Mobility': 60 }]
 	},
 
 	// This doesn't seem to be a thing.
@@ -1198,7 +1198,7 @@ export const WEAPONS = {
 			needlepistol_p1_power_stat: 'Stopping Power',
 			needlepistol_p1_ammo_stat: 'Ammo',
 		},
-		recommended: []
+		recommended: [{ 'Damage': 60 }]
 	},
 	needlepistol_p1_m2: {
 		family: 'Needle Pistol',
@@ -1211,7 +1211,7 @@ export const WEAPONS = {
 			needlepistol_p1_power_stat: 'Stopping Power',
 			needlepistol_p1_ammo_stat: 'Ammo',
 		},
-		recommended: []
+		recommended: [{ 'Damage': 60 }]
 	},
 	// This definitely isn't a thing.
 	needlepistol_p1_m3: {
@@ -1223,7 +1223,7 @@ export const WEAPONS = {
 			laspistol_power_stat: 'Stopping Power',
 			laspistol_ammo_stat: 'Ammo',
 		},
-		recommended: []
+		recommended: [{ 'Damage': 60 }]
 	},
 
 	combatsword_p4_m1: {
@@ -1237,7 +1237,7 @@ export const WEAPONS = {
 			combatsword_p4_m1_first_target_stat: 'First Target',
 			combatsword_p4_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 	// Not currently a thing.
 	combatsword_p4_m2: {
@@ -1249,7 +1249,7 @@ export const WEAPONS = {
 			combatsword_p1_m1_cleave_targets_stat: 'Cleave Targets',
 			combatsword_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	combatsword_shield_p1_m1: {
@@ -1263,7 +1263,7 @@ export const WEAPONS = {
 			combatsword_shield_p1_m1_defence_stat: 'Defences',
 			combatsword_shield_p1_m1_first_target_stat: 'First Target',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 	combatsword_shield_p1_m2: {
 		family: 'Novitiate Blade and Shield',
@@ -1276,7 +1276,7 @@ export const WEAPONS = {
 			combatsword_shield_p1_m2_defence_stat: 'Defences',
 			combatsword_shield_p1_m2_first_target_stat: 'First Target',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 
 	ogryn_hammer_2h_p1_m1: {
@@ -1290,7 +1290,7 @@ export const WEAPONS = {
 			ogryn_hammer_2h_p1_m1_first_target_stat: 'First Target',
 			ogryn_hammer_2h_p1_m1_control_stat: 'Crowd Control',
 		},
-		recommended: []
+		recommended: [{ 'Defences': 60 }]
 	},
 
 	transonic_sword_transonic_knife_p1_m1: {
@@ -1318,7 +1318,7 @@ export const WEAPONS = {
 			chainsword_2h_sawing_stat: 'Shredder',
 			chainsword_2h_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	phosphor_pistol_p1_m1: {
@@ -1440,7 +1440,7 @@ export const WEAPONS = {
 			powersword_2h_p1_m1_finesse_stat: 'Finesse',
 			powersword_2h_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Heat Management': 60, 'Mobility': 60 }]
 	},
 	powersword_2h_p1_m2: {
 		family: 'Relic Blade',
@@ -1453,7 +1453,7 @@ export const WEAPONS = {
 			powersword_2h_p1_m2_finesse_stat: 'Finesse',
 			powersword_2h_p1_m2_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Heat Management': 60, 'Mobility': 60 }]
 	},
 
 	ogryn_powermaul_p1_m1: {
@@ -1531,7 +1531,7 @@ export const WEAPONS = {
 			flamer_p1_m1_damage_stat: 'Damage',
 			flamer_p1_m1_size_of_flame_stat: 'Cloud Radius',
 		},
-		recommended: [{ 'Damage': 60 }]
+		recommended: [{ 'Damage': 60, 'Mobility': 60 }]
 	},
 
 	forcestaff_p2_m1: {
@@ -1559,7 +1559,7 @@ export const WEAPONS = {
 			stubrevolver_armor_piercing_stat: 'Penetration',
 			stubrevolver_crit_stat: 'Critical Bonus',
 		},
-		recommended: [{ 'Reload Speed': 60 }]
+		recommended: [{ 'Mobility': 60 }]
 	},
 	stubrevolver_p1_m2: {
 		family: 'Quickdraw Stub Revolver',
@@ -1572,7 +1572,7 @@ export const WEAPONS = {
 			stubrevolver_armor_piercing_stat: 'Penetration',
 			stubrevolver_crit_stat: 'Critical Bonus',
 		},
-		recommended: [{ 'Reload Speed': 60 }]
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	lasgun_p3_m1: {
@@ -1708,7 +1708,7 @@ export const WEAPONS = {
 			dual_shivs_p1_m1_first_target_stat: 'First Target',
 			dual_shivs_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 	dual_shivs_p1_m2: {
 		family: 'Shivs',
@@ -1721,7 +1721,7 @@ export const WEAPONS = {
 			dual_shivs_p1_m1_first_target_stat: 'First Target',
 			dual_shivs_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: []
+    recommended: [{ 'Mobility': 60 }]
 	},
 
 	powermaul_p1_m1: {
@@ -1762,7 +1762,7 @@ export const WEAPONS = {
 			powermaul_shield_p1_m1_defence_stat: 'Defences',
 			powermaul_shield_p1_m1_power_output_stat: 'Power Output',
 		},
-		recommended: [{ 'Power Output': 60 }]
+		recommended: [{ 'Power Output': 60, 'Defences': 60 }]
 	},
 	powermaul_shield_p1_m2: {
 		family: 'Shock Maul and Suppression Shield',
@@ -1775,7 +1775,7 @@ export const WEAPONS = {
 			powermaul_shield_p1_m1_defence_stat: 'Defences',
 			powermaul_shield_p1_m1_power_output_stat: 'Power Output',
 		},
-		recommended: [{ 'Power Output': 60 }]
+		recommended: [{ 'Power Output': 60, 'Defences': 60 }]
 	},
 
 	// Not sure what this is. shotgun_p4 is exterminator.
@@ -1802,7 +1802,7 @@ export const WEAPONS = {
 			autopistol_p1_m1_control_stat: 'Collateral',
 			autopistol_p1_m1_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Collateral': 60 }]
+		recommended: [{ 'Collateral': 60, 'Mobility': 60 }]
 	},
 
 	bolter_p1_m1: {
