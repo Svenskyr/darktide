@@ -35,6 +35,7 @@
 	import AlertCircleIcon from '@lucide/svelte/icons/circle-alert';
 	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 	import ScrollTextIcon from '@lucide/svelte/icons/scroll-text';
+	import ServerOffIcon from '@lucide/svelte/icons/server-off';
 	import type { BoardSnapshot, RefreshResult } from '../../../workers/board/src/index.js';
 	import type { PageProps } from './$types';
 
@@ -42,6 +43,8 @@
 
 	// Server-rendered board, replaced after each refresh.
 	let board = $derived<BoardSnapshot | null>(data.board);
+	/** The board Worker couldn't be reached on the last load or poll. */
+	let unavailable = $derived(data.boardUnavailable);
 	let refreshing = $state(false);
 	let notice = $state<{ kind: 'info' | 'error'; text: string } | null>(null);
 	let now = $state(Date.now());
@@ -75,9 +78,14 @@
 	async function reloadBoard() {
 		try {
 			const res = await fetch('/api/missions');
-			if (res.ok) board = (await res.json()) as BoardSnapshot;
+			if (res.ok) {
+				board = (await res.json()) as BoardSnapshot;
+				unavailable = false;
+			} else {
+				unavailable = true;
+			}
 		} catch {
-			// Keep the board we have; the next poll tries again.
+			// Probably offline rather than the board being down: keep the board we have; the next poll tries again.
 		}
 	}
 
@@ -123,8 +131,13 @@
 				notice = { kind: 'error', text: 'Your Fatshark session has ended. Sign in again to refresh the board.' };
 				return;
 			}
+			if (res.status === 503) {
+				unavailable = true;
+				return;
+			}
 			const result = (await res.json()) as RefreshResult;
 			board = result.board;
+			unavailable = false;
 			notice = describe(result, res.status);
 		} catch (e) {
 			notice = { kind: 'error', text: `Refresh failed: ${e instanceof Error ? e.message : String(e)}` };
@@ -167,6 +180,16 @@
 {/snippet}
 
 <main class="container main">
+	{#if unavailable && board}
+		<Alert.Root variant="destructive">
+			<ServerOffIcon />
+			<Alert.Title>Mission board unavailable</Alert.Title>
+			<Alert.Description>
+				The mission board service can't be reached right now, so these missions may be out of date. This page
+				tries again every minute.
+			</Alert.Description>
+		</Alert.Root>
+	{/if}
 	{#if notice}
 		<Alert.Root variant={notice.kind === 'error' ? 'destructive' : 'default'}>
 			<AlertCircleIcon />
@@ -186,7 +209,7 @@
 				<Card.Title>Mission board</Card.Title>
 				<Card.Description>
 					{#if !board}
-						The mission board couldn't be loaded.
+						{unavailable ? 'The mission board service is unavailable.' : "The mission board couldn't be loaded."}
 					{:else}
 						{activeCount} active, {missions.length - activeCount} expired
 						{#if shown.length < missions.length}({shown.length} shown){/if} ·
@@ -208,7 +231,17 @@
 			</Card.Header>
 
 			<Card.Content>
-				{#if missions.length === 0}
+				{#if !board && unavailable}
+					<Empty.Root>
+						<Empty.Header>
+							<Empty.Media><ServerOffIcon /></Empty.Media>
+							<Empty.Title>Mission board unavailable</Empty.Title>
+							<Empty.Description>
+								The board service can't be reached right now. This page tries again every minute.
+							</Empty.Description>
+						</Empty.Header>
+					</Empty.Root>
+				{:else if missions.length === 0}
 					<Empty.Root>
 						<Empty.Header>
 							<Empty.Media><ScrollTextIcon /></Empty.Media>

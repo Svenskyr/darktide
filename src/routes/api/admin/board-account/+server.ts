@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import { env } from 'cloudflare:workers';
-import { missionBoard } from '#lib/server/board.js';
+import { withBoard } from '#lib/server/board.js';
 import type { RequestHandler } from './$types';
 
 // Manages the Fatshark account the shared board uses to fetch missions on its
@@ -31,7 +31,7 @@ const NO_STORE = { 'cache-control': 'no-store' };
 
 export const GET: RequestHandler = async ({ request }) => {
 	await requireAdmin(request);
-	return json({ account: await missionBoard().accountStatus() }, { headers: NO_STORE });
+	return json({ account: await withBoard((b) => b.accountStatus()) }, { headers: NO_STORE });
 };
 
 export const PUT: RequestHandler = async ({ request }) => {
@@ -39,7 +39,8 @@ export const PUT: RequestHandler = async ({ request }) => {
 	const body = (await request.json().catch(() => null)) as { refreshToken?: unknown } | null;
 	if (typeof body?.refreshToken !== 'string' || !body.refreshToken) error(400, 'Expected { refreshToken }');
 
-	const result = await missionBoard().seed(body.refreshToken);
+	const refreshToken = body.refreshToken;
+	const result = await withBoard((b) => b.seed(refreshToken));
 	if (result.status === 'rejected') {
 		return json(result, { status: result.httpStatus === 401 || result.httpStatus === 403 ? 400 : 502 });
 	}
@@ -48,6 +49,6 @@ export const PUT: RequestHandler = async ({ request }) => {
 
 export const DELETE: RequestHandler = async ({ request }) => {
 	await requireAdmin(request);
-	await missionBoard().forgetAccount();
+	await withBoard((b) => b.forgetAccount());
 	return new Response(null, { status: 204 });
 };

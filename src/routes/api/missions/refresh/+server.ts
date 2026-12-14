@@ -1,5 +1,5 @@
 import { error, json } from '@sveltejs/kit';
-import { missionBoard } from '#lib/server/board.js';
+import { withBoard } from '#lib/server/board.js';
 import type { RequestHandler } from './$types';
 
 // A logged-in client sends its Fatshark access token here. If the shared board
@@ -10,7 +10,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	const match = /^Bearer (\S+)$/.exec(request.headers.get('authorization') ?? '');
 	if (!match) error(401, 'Missing bearer token');
 
-	const result = await missionBoard().refresh(match[1]);
+	const result = await withBoard((b) => b.refresh(match[1]));
 	if (result.status === 'rejected') {
 		// Pass on 401/403 so the client knows its token needs refreshing.
 		const status = result.httpStatus === 401 || result.httpStatus === 403 ? result.httpStatus : 502;
