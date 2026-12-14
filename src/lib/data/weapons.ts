@@ -27,7 +27,7 @@ export interface Weapon {
 	recommended: Record<string, number>[];
 }
 
-export const WEAPONS = {
+export const WEAPONS: Record<string, Weapon> = {
 	combatsword_p1_m1: {
 		family: "\"Devil's Claw\" Sword",
 		manufacturer: 'Catachan',
@@ -377,7 +377,7 @@ export const WEAPONS = {
 			ogryn_club_p2_m1_defence_stat: 'Defences',
 			ogryn_club_p2_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
+		recommended: [{ 'Defences': 60 }, { 'Mobility': 60 }]
 	},
 	ogryn_club_p2_m2: {
 		family: 'Bully Club',
@@ -390,7 +390,7 @@ export const WEAPONS = {
 			ogryn_club_p2_m2_defence_stat: 'Defences',
 			ogryn_club_p2_m2_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
+		recommended: [{ 'Defences': 60 }, { 'Mobility': 60 }]
 	},
 	ogryn_club_p2_m3: {
 		family: 'Bully Club',
@@ -403,7 +403,7 @@ export const WEAPONS = {
 			ogryn_club_p2_m3_defence_stat: 'Defences',
 			ogryn_club_p2_m3_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
+		recommended: [{ 'Defences': 60 }, { 'Mobility': 60 }]
 	},
 
 	ogryn_combatblade_p1_m1: {
@@ -564,7 +564,7 @@ export const WEAPONS = {
 			crossbow_p1_m1_reload_speed_stat: 'Reload Speed',
 			crossbow_p1_m1_control_stat: 'Collateral',
 		},
-    recommended: [{ 'Collateral': 60, 'Mobility': 60 }]
+    recommended: [{ 'Collateral': 60 }, { 'Mobility': 60 }]
 	},
 
 	crowbar_p1_m1: {
@@ -578,7 +578,7 @@ export const WEAPONS = {
 			crowbar_p1_m1_first_target_stat: 'First Target',
 			crowbar_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
+		recommended: [{ 'Defences': 60 }, { 'Mobility': 60 }]
 	},
 
 	powermaul_2h_p1_m1: {
@@ -632,7 +632,7 @@ export const WEAPONS = {
 			dual_autopistols_p1_control_stat: 'Collateral',
 			dual_autopistols_p1_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Ammo': 60, 'Mobility': 60 }]
+		recommended: [{ 'Ammo': 60 }, { 'Mobility': 60 }]
 	},
 
 	dual_stubpistols_p1_m1: {
@@ -660,7 +660,7 @@ export const WEAPONS = {
 			combatsword_p3_m1_cleave_damage_stat: 'Cleave Damage',
 			combatsword_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Mobility': 60, 'Cleave Damage': 60 }]
+		recommended: [{ 'Mobility': 60 }, { 'Cleave Damage': 60 }]
 	},
 	combatsword_p3_m2: {
 		family: 'Duelling Sword',
@@ -673,7 +673,7 @@ export const WEAPONS = {
 			combatsword_p3_m2_cleave_damage_stat: 'Cleave Damage',
 			combatsword_p3_m2_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Mobility': 60, 'Cleave Damage': 60 }]
+		recommended: [{ 'Mobility': 60 }, { 'Cleave Damage': 60 }]
 	},
 	combatsword_p3_m3: {
 		family: 'Duelling Sword',
@@ -686,7 +686,7 @@ export const WEAPONS = {
 			combatsword_p3_m3_defence_stat: 'Defences',
 			combatsword_p3_m3_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Defences': 60, 'Mobility': 60 }]
+		recommended: [{ 'Defences': 60 }, { 'Mobility': 60 }]
 	},
 
 	shotgun_p4_m1: {
@@ -755,7 +755,7 @@ export const WEAPONS = {
 			flamer_pistol_p1_m1_damage_stat: 'Damage',
 			flamer_pistol_p1_m1_size_of_flame_stat: 'Cloud Radius',
 		},
-		recommended: [{'Damage': 60, 'Mobility': 60 }]
+		recommended: [{ 'Damage': 60 }, { 'Mobility': 60 }]
 	},
 
 	autogun_p3_m1: {
@@ -822,7 +822,7 @@ export const WEAPONS = {
 			chainsword_2h_sawing_stat: 'Shredder',
 			chainsword_2h_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Cleave Targets': 60, 'Mobility': 60 }]
+		recommended: [{ 'Cleave Targets': 60 }, { 'Mobility': 60 }]
 	},
 
 	laspistol_p1_m1: {
@@ -836,7 +836,7 @@ export const WEAPONS = {
 			laspistol_power_stat: 'Stopping Power',
 			laspistol_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Stability': 60, 'Mobility': 60 }]
+		recommended: [{ 'Stability': 60 }, { 'Mobility': 60 }]
 	},
 	laspistol_p1_m3: {
 		family: 'Heavy Laspistol',
@@ -849,7 +849,7 @@ export const WEAPONS = {
 			laspistol_power_stat: 'Stopping Power',
 			laspistol_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Stability': 60, 'Mobility': 60 }]
+		recommended: [{ 'Stability': 60 }, { 'Mobility': 60 }]
 	},
 
 	ogryn_heavystubber_p2_m1: {
@@ -996,7 +996,7 @@ export const WEAPONS = {
 			autogun_p1_m1_power_stat: 'Stopping Power',
 			autogun_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Ammo': 60, 'Mobility': 60 }]
+		recommended: [{ 'Ammo': 60 }, { 'Mobility': 60 }]
 	},
 	autogun_p1_m3: {
 		family: 'Infantry Autogun',
@@ -1009,7 +1009,7 @@ export const WEAPONS = {
 			autogun_p1_m1_power_stat: 'Stopping Power',
 			autogun_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Ammo': 60, 'Mobility': 60 }]
+		recommended: [{ 'Ammo': 60 }, { 'Mobility': 60 }]
 	},
 
 	lasgun_p1_m1: {
@@ -1143,7 +1143,7 @@ export const WEAPONS = {
 			maul_2h_p1_m1_capacity_stat: 'Capacity',
 			maul_2h_p1_m1_defence_stat: 'Defences',
 		},
-    recommended: [{ 'Defences': 60, 'Capacity': 60 }]
+    recommended: [{ 'Defences': 60 }, { 'Capacity': 60 }]
 	},
 
 	powersword_p3_m1: {
@@ -1157,7 +1157,7 @@ export const WEAPONS = {
 			powersword_p3_m1_finesse_stat: 'Finesse',
 			powersword_p3_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Power Output': 60, 'Mobility': 60 }]
+		recommended: [{ 'Power Output': 60 }, { 'Mobility': 60 }]
 	},
 
 	meltagun_p1_m1: {
@@ -1171,7 +1171,7 @@ export const WEAPONS = {
 			meltagun_p1_m1_reload_speed_stat: 'Reload Speed',
 			meltagun_p1_m1_control_stat: 'Collateral',
 		},
-		recommended: [{ 'Collateral': 60 , 'Mobility': 60 }]
+		recommended: [{ 'Collateral': 60 }, { 'Mobility': 60 }]
 	},
 
 	// This doesn't seem to be a thing.
@@ -1440,7 +1440,7 @@ export const WEAPONS = {
 			powersword_2h_p1_m1_finesse_stat: 'Finesse',
 			powersword_2h_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Heat Management': 60, 'Mobility': 60 }]
+		recommended: [{ 'Heat Management': 60 }, { 'Mobility': 60 }]
 	},
 	powersword_2h_p1_m2: {
 		family: 'Relic Blade',
@@ -1453,7 +1453,7 @@ export const WEAPONS = {
 			powersword_2h_p1_m2_finesse_stat: 'Finesse',
 			powersword_2h_p1_m2_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Heat Management': 60, 'Mobility': 60 }]
+		recommended: [{ 'Heat Management': 60 }, { 'Mobility': 60 }]
 	},
 
 	ogryn_powermaul_p1_m1: {
@@ -1531,7 +1531,7 @@ export const WEAPONS = {
 			flamer_p1_m1_damage_stat: 'Damage',
 			flamer_p1_m1_size_of_flame_stat: 'Cloud Radius',
 		},
-		recommended: [{ 'Damage': 60, 'Mobility': 60 }]
+		recommended: [{ 'Damage': 60 }, { 'Mobility': 60 }]
 	},
 
 	forcestaff_p2_m1: {
@@ -1762,7 +1762,7 @@ export const WEAPONS = {
 			powermaul_shield_p1_m1_defence_stat: 'Defences',
 			powermaul_shield_p1_m1_power_output_stat: 'Power Output',
 		},
-		recommended: [{ 'Power Output': 60, 'Defences': 60 }]
+		recommended: [{ 'Power Output': 60 }, { 'Defences': 60 }]
 	},
 	powermaul_shield_p1_m2: {
 		family: 'Shock Maul and Suppression Shield',
@@ -1775,7 +1775,7 @@ export const WEAPONS = {
 			powermaul_shield_p1_m1_defence_stat: 'Defences',
 			powermaul_shield_p1_m1_power_output_stat: 'Power Output',
 		},
-		recommended: [{ 'Power Output': 60, 'Defences': 60 }]
+		recommended: [{ 'Power Output': 60 }, { 'Defences': 60 }]
 	},
 
 	// Not sure what this is. shotgun_p4 is exterminator.
@@ -1788,7 +1788,7 @@ export const WEAPONS = {
 			shotgun_p4_m2_ammo_stat: 'Ammo',
 			shotgun_p4_m2_mobility_stat: 'Mobility',
 		},
-		recommended: []
+		recommended: [{ 'Mobility': 60 }]
 	},
 
 	autopistol_p1_m1: {
@@ -1802,7 +1802,7 @@ export const WEAPONS = {
 			autopistol_p1_m1_control_stat: 'Collateral',
 			autopistol_p1_m1_ammo_stat: 'Ammo',
 		},
-		recommended: [{ 'Collateral': 60, 'Mobility': 60 }]
+		recommended: [{ 'Collateral': 60 }, { 'Mobility': 60 }]
 	},
 
 	bolter_p1_m1: {
@@ -2020,4 +2020,4 @@ export const WEAPONS = {
 		},
 		recommended: []
 	},
-} satisfies Record<string, Weapon>;
+};
