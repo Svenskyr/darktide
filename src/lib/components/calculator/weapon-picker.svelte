@@ -4,63 +4,72 @@
 		CALCULATOR_MARKS,
 		MAX_BLESSINGS,
 		MAX_PERKS,
+		SLOT_NAMES,
 		weaponSlot,
-		withWeapon,
-		type CalculatorState
+		withMark,
+		type WeaponLoadout,
+		type WeaponSlot
 	} from '#lib/calculator-state.js';
 	import SearchSelect, { type SearchOption } from '#lib/components/search-select.svelte';
 	import { Slider } from '#lib/components/ui/slider/index.js';
 	import { canEquip } from '#lib/weapon-classes.js';
 	import { STAT_CAP, statName, weaponFamily, weaponMark, weaponStatIds } from '#lib/weapon-stats.js';
 
-	let { calc = $bindable() }: { calc: CalculatorState } = $props();
+	let {
+		weapon = $bindable(),
+		slot,
+		archetype
+	}: {
+		weapon: WeaponLoadout;
+		slot: WeaponSlot;
+		/** The class, for which weapons are offered. */
+		archetype: string;
+	} = $props();
 
 	const RANKS = ['I', 'II', 'III', 'IV'];
 
-	// Grouped by slot, then by name without the mark, as the armoury lists them.
+	// By name without the mark and then mark, as the armoury lists them.
 	const MARKS = CALCULATOR_MARKS.map((m) => ({ mark: m, family: weaponFamily(m), version: weaponMark(m), slot: weaponSlot(m) })).sort(
 		(a, b) => a.family.localeCompare(b.family) || a.mark.localeCompare(b.mark)
 	);
-	const WEAPONS: SearchOption[] = ['melee', 'ranged'].flatMap((slot) =>
-		MARKS.filter((m) => m.slot === slot).map((m) => ({
+
+	// The slot's weapons the class can equip, and the chosen one even if it
+	// can't: a shared or saved build can hold another class's weapon.
+	const weapons = $derived<SearchOption[]>(
+		MARKS.filter((m) => m.slot === slot && (canEquip(archetype, m.mark) || m.mark === weapon.weapon)).map((m) => ({
 			value: m.mark,
-			label: `${m.family}${m.version ? ` (${m.version})` : ''}`,
-			group: slot === 'melee' ? 'Melee' : 'Ranged'
+			label: `${m.family}${m.version ? ` (${m.version})` : ''}`
 		}))
 	);
 
-	// The class's weapons, and the chosen one even if it isn't: a shared or
-	// saved build can hold another class's weapon.
-	const weapons = $derived(WEAPONS.filter((w) => canEquip(calc.archetype, w.value) || w.value === calc.weapon));
-
-	const statIds = $derived(weaponStatIds(calc.weapon) ?? []);
-	const perks = $derived(slotPerks(weaponSlot(calc.weapon)));
+	const statIds = $derived(weaponStatIds(weapon.weapon) ?? []);
+	const perks = $derived(slotPerks(slot));
 	const blessings = $derived(
-		markBlessings(calc.weapon).sort(([a], [b]) => blessingName(a).localeCompare(blessingName(b)))
+		markBlessings(weapon.weapon).sort(([a], [b]) => blessingName(a).localeCompare(blessingName(b)))
 	);
 
 	/** Perks and blessings not already taken in another slot. */
 	const freePerks = (i: number): SearchOption[] =>
 		perks
-			.filter(([id]) => !calc.perks.some((p, j) => j !== i && p.id === id))
+			.filter(([id]) => !weapon.perks.some((p, j) => j !== i && p.id === id))
 			.map(([id, p]) => ({ value: id, label: p.name }));
 	const freeBlessings = (i: number): SearchOption[] =>
 		blessings
-			.filter(([id]) => !calc.blessings.some((b, j) => j !== i && b.id === id))
+			.filter(([id]) => !weapon.blessings.some((b, j) => j !== i && b.id === id))
 			.map(([id]) => ({ value: id, label: `${blessingName(id)}${BLESSINGS[id].nameGuessed ? '*' : ''}` }));
 
 	function setPerk(i: number, id: string) {
-		const next = [...calc.perks];
+		const next = [...weapon.perks];
 		if (id) next[i] = { id, tier: next[i]?.tier ?? 4 };
 		else next.splice(i, 1);
-		calc.perks = next.filter(Boolean);
+		weapon.perks = next.filter(Boolean);
 	}
 
 	function setBlessing(i: number, id: string) {
-		const next = [...calc.blessings];
+		const next = [...weapon.blessings];
 		if (id) next[i] = { id, rank: next[i]?.rank ?? 4 };
 		else next.splice(i, 1);
-		calc.blessings = next.filter(Boolean);
+		weapon.blessings = next.filter(Boolean);
 	}
 
 	/** A blessing's values at a rank, from what its description quotes: "+4% damage, 5 stacks". */
@@ -75,34 +84,34 @@
 
 <div class="weapon">
 	<SearchSelect
-		label="Weapon"
-		value={calc.weapon}
+		label="{SLOT_NAMES[slot]} weapon"
+		value={weapon.weapon}
 		options={weapons}
-		onchange={(v) => (calc = withWeapon(calc, v))}
+		onchange={(v) => (weapon = withMark(weapon, v))}
 	/>
 
 	<div class="stats">
 		{#each statIds as id (id)}
 			<span class="stat-name">{statName(id)}</span>
 			<Slider
-				aria-label={statName(id)}
+				aria-label="{SLOT_NAMES[slot]} {statName(id)}"
 				min={0}
 				max={STAT_CAP}
 				step={1}
-				bind:value={() => [calc.stats[id] ?? STAT_CAP], (v) => (calc.stats[id] = v[0])}
+				bind:value={() => [weapon.stats[id] ?? STAT_CAP], (v) => (weapon.stats[id] = v[0])}
 			/>
-			<span class="value">{calc.stats[id] ?? STAT_CAP}%</span>
+			<span class="value">{weapon.stats[id] ?? STAT_CAP}%</span>
 		{/each}
 	</div>
 
 	<fieldset>
 		<legend>Perks</legend>
 		{#each Array.from({ length: MAX_PERKS }, (_, i) => i) as i (i)}
-			{@const perk = calc.perks[i]}
-			{#if i <= calc.perks.length}
+			{@const perk = weapon.perks[i]}
+			{#if i <= weapon.perks.length}
 				<div class="pick">
 					<SearchSelect
-						label="Perk {i + 1}"
+						label="{SLOT_NAMES[slot]} perk {i + 1}"
 						value={perk?.id ?? ''}
 						options={freePerks(i)}
 						none="None"
@@ -110,9 +119,9 @@
 					/>
 					{#if perk}
 						<select
-							aria-label="Perk {i + 1} tier"
+							aria-label="{SLOT_NAMES[slot]} perk {i + 1} tier"
 							value={perk.tier}
-							onchange={(e) => (calc.perks[i].tier = Number(e.currentTarget.value))}
+							onchange={(e) => (weapon.perks[i].tier = Number(e.currentTarget.value))}
 						>
 							{#each PERKS[perk.id].tiers as tier, t (t)}
 								<option value={t + 1}>{tier.value}</option>
@@ -130,11 +139,11 @@
 			<p class="muted">No damage blessings for this weapon.</p>
 		{/if}
 		{#each Array.from({ length: blessings.length ? MAX_BLESSINGS : 0 }, (_, i) => i) as i (i)}
-			{@const blessing = calc.blessings[i]}
-			{#if i <= calc.blessings.length}
+			{@const blessing = weapon.blessings[i]}
+			{#if i <= weapon.blessings.length}
 				<div class="pick">
 					<SearchSelect
-						label="Blessing {i + 1}"
+						label="{SLOT_NAMES[slot]} blessing {i + 1}"
 						value={blessing?.id ?? ''}
 						options={freeBlessings(i)}
 						none="None"
@@ -142,9 +151,9 @@
 					/>
 					{#if blessing}
 						<select
-							aria-label="Blessing {i + 1} rank"
+							aria-label="{SLOT_NAMES[slot]} blessing {i + 1} rank"
 							value={blessing.rank}
-							onchange={(e) => (calc.blessings[i].rank = Number(e.currentTarget.value))}
+							onchange={(e) => (weapon.blessings[i].rank = Number(e.currentTarget.value))}
 						>
 							{#each RANKS as r, n (r)}
 								<option value={n + 1}>{r}</option>

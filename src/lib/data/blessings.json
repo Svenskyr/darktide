@@ -216,8 +216,7 @@
 		"combatsword_p4": {
 			"name": "Novitiate Blade",
 			"marks": [
-				"combatsword_p4_m1",
-				"combatsword_p4_m2"
+				"combatsword_p4_m1"
 			]
 		},
 		"combatsword_shield_p1": {
@@ -359,8 +358,7 @@
 			"name": "Needle Pistol",
 			"marks": [
 				"needlepistol_p1_m1",
-				"needlepistol_p1_m2",
-				"needlepistol_p1_m3"
+				"needlepistol_p1_m2"
 			]
 		},
 		"ogryn_club_p1": {
@@ -427,7 +425,6 @@
 			"name": "Power Maul",
 			"marks": [
 				"ogryn_powermaul_p1_m1",
-				"ogryn_powermaul_p1_m2",
 				"ogryn_powermaul_p1_m3"
 			]
 		},
@@ -453,9 +450,8 @@
 			]
 		},
 		"ogryn_thumper_p2": {
-			"name": "Missile Launcher",
+			"name": "Rumbler",
 			"marks": [
-				"missile_launcher",
 				"ogryn_thumper_p1_m2"
 			]
 		},
@@ -560,10 +556,7 @@
 			]
 		},
 		"shotgun_p3": {
-			"name": "Shotgun",
-			"marks": [
-				"shotgun_p3_m1"
-			]
+			"marks": []
 		},
 		"shotgun_p4": {
 			"name": "Exterminator Shotgun",

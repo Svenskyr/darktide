@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { openMaxRange, ruleId, type CurioRule, type Filters, type SpreadRule } from '#lib/armoury-filters.js';
 	import { CURIO_BLESSINGS, curioBlessing, formatCurioAmount } from '#lib/curios.js';
+	import { WEAPONS as PLAYER_WEAPONS } from '#lib/data/weapons.js';
 	import { RECOMMENDED_SPREADS } from '#lib/recommended-spreads.js';
 	import {
 		DUMP_MAX,
 		STAT_CAP,
 		STAT_NAMES_SORTED,
-		WEAPON_TEMPLATES,
 		statName,
 		weaponFamily,
 		weaponMark,
@@ -20,8 +20,9 @@
 	let { filters = $bindable() }: { filters: Filters } = $props();
 
 	// Grouped by name without the mark, as the armoury lists them, then marks in
-	// template order. Bots' weapons are left out: the armoury never sells them.
-	const WEAPONS = WEAPON_TEMPLATES.filter((t) => !t.startsWith('high_bot'))
+	// template order. Only those in data/weapons.ts: the armoury never sells bots'
+	// weapons or unimplemented ones.
+	const WEAPONS = Object.keys(PLAYER_WEAPONS)
 		.map((t) => ({ template: t, family: weaponFamily(t), mark: weaponMark(t) }))
 		.sort((a, b) => a.family.localeCompare(b.family) || a.template.localeCompare(b.template));
 	const hasRecommendations = Object.values(RECOMMENDED_SPREADS).some((s) => s.length > 0);

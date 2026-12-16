@@ -11,8 +11,5 @@ export const weaponPattern = (mark: string) => mark.replace(/_m\d+$/, '');
 /** The weapon patterns a class can equip, in the order it unlocks them. */
 export const classPatterns = (archetype: string): string[] => classes[archetype] ?? [];
 
-/**
- * Whether a class can equip a mark. No class can equip ability weapons, such
- * as the missile launcher.
- */
+/** Whether a class can equip a mark. */
 export const canEquip = (archetype: string, mark: string) => classPatterns(archetype).includes(weaponPattern(mark));

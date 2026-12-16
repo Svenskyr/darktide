@@ -1,11 +1,12 @@
-// Saved builds: loadouts (class, talents, weapon) kept by name in
+// Saved builds: loadouts (class, talents, weapons) kept by name in
 // localStorage, and their build codes. A profile is plain JSON, sanitized on
 // load like a shared URL, so one saved before a game patch still loads, less
-// whatever the patch took out.
+// whatever the patch took out. One saved when builds had a single weapon gets
+// its class's first weapon in the other slot.
 
 import { activeBuffs } from './buffs.js';
 import { decodeBuild, encodeBuild, type CodedBuild, type Loadout } from './build-code.js';
-import { buildSelection, sanitizeSetup, type CalculatorState, type Setup } from './calculator-state.js';
+import { sanitizeBase, sanitizeWeapons, setupTalents, type CalculatorState, type WeaponLoadout } from './calculator-state.js';
 
 export interface Profile extends Loadout {
 	id: string;
@@ -17,21 +18,28 @@ export interface Profile extends Loadout {
 const STORAGE_KEY = 'calculator-profiles';
 const STORAGE_VERSION = 1;
 
-/** The loadout part of a setup, copied. */
+const weaponOf = (w: WeaponLoadout): WeaponLoadout => ({
+	weapon: w.weapon,
+	stats: w.stats,
+	perks: w.perks,
+	blessings: w.blessings
+});
+
+/** The loadout part of a state, copied. */
 export const loadoutOf = (s: Loadout): Loadout =>
 	JSON.parse(
 		JSON.stringify({
 			archetype: s.archetype,
 			tree: s.tree,
-			weapon: s.weapon,
-			stats: s.stats,
-			perks: s.perks,
-			blessings: s.blessings
+			weapons: { melee: weaponOf(s.weapons.melee), ranged: weaponOf(s.weapons.ranged) }
 		})
 	);
 
-/** A loadout from untrusted input, sanitized as a setup is. */
-export const sanitizeLoadout = (raw: unknown): Loadout => loadoutOf(sanitizeSetup(raw));
+/** A loadout from untrusted input, sanitized as a state is. */
+export function sanitizeLoadout(raw: unknown): Loadout {
+	const { archetype, tree } = sanitizeBase(raw);
+	return { archetype, tree, weapons: sanitizeWeapons(raw, archetype) };
+}
 
 /**
  * The state with a loadout put in place; target and the chain are kept, and so
@@ -40,21 +48,31 @@ export const sanitizeLoadout = (raw: unknown): Loadout => loadoutOf(sanitizeSetu
 export const withLoadout = (state: CalculatorState, loadout: CodedBuild): CalculatorState => ({
 	...state,
 	...sanitizeLoadout(loadout),
-	buffs: loadout.buffs ? sanitizeSetup(loadout).buffs : state.buffs
+	buffs: loadout.buffs ? sanitizeBase(loadout).buffs : state.buffs
 });
 
-/** Whether a setup's loadout is the same as a profile's. */
+/** Whether a state's loadout is the same as a profile's. */
 export const sameLoadout = (a: Loadout, b: Loadout) => JSON.stringify(loadoutOf(a)) === JSON.stringify(loadoutOf(b));
 
-/** A setup's code: its loadout and the buffs it has on. */
-export const buildCode = (s: Setup) => encodeBuild({ ...loadoutOf(s), buffs: activeBuffs(buildSelection(s)) });
+/** A state's code: its loadout and the buffs it has on, with either weapon. */
+export function buildCode(s: CalculatorState): string {
+	const { melee, ranged } = s.weapons;
+	const buffs = activeBuffs({
+		archetype: s.archetype,
+		talents: setupTalents(s),
+		perks: [...melee.perks, ...ranged.perks],
+		blessings: [...melee.blessings, ...ranged.blessings],
+		buffs: s.buffs
+	});
+	return encodeBuild({ ...loadoutOf(s), buffs });
+}
 
 /** A sanitized build from a code, or null for one that isn't a code. */
 export function loadoutFromCode(code: string): CodedBuild | null {
 	const raw = decodeBuild(code);
 	if (!raw) return null;
 	const loadout = sanitizeLoadout(raw);
-	return raw.buffs ? { ...loadout, buffs: sanitizeSetup(raw).buffs } : loadout;
+	return raw.buffs ? { ...loadout, buffs: sanitizeBase(raw).buffs } : loadout;
 }
 
 export function loadProfiles(storage: Pick<Storage, 'getItem'> = localStorage): Profile[] {

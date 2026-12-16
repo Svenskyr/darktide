@@ -8,7 +8,7 @@
 		buildSelection,
 		hitScenario,
 		pruneSetups,
-		setupOf,
+		withSetup,
 		type CalculatorState,
 		type Setup
 	} from '#lib/calculator-state.js';
@@ -25,14 +25,14 @@
 		groups
 	}: {
 		calc: CalculatorState;
-		/** The current weapon's attacks, to add from. */
+		/** The shown weapon's attacks, to add from. */
 		attacks: WeaponAttack[];
 		groups: ReturnType<typeof enemyGroups>;
 	} = $props();
 
 	const attackKey = (a: { action: string; special?: boolean }) => a.action + (a.special ? ':special' : '');
 
-	// The hit to add: the current weapon's attack, zone and crit.
+	// The hit to add: the shown weapon's attack, zone and crit.
 	let addKey = $state('');
 	let addZone = $state<HitZoneChoice>('head');
 	let addCrit = $state(false);
@@ -97,7 +97,7 @@
 	const remove = (i: number) => (calc = pruneSetups({ ...calc, chain: calc.chain.filter((_, j) => j !== i) }));
 	const clear = () => (calc = { ...calc, chain: [], setups: [] });
 	/** Puts a hit's setup back in the editor, to change it and add more hits. */
-	const load = (i: number) => (calc = { ...calc, ...setupOf(calc.setups[i]) });
+	const load = (i: number) => (calc = withSetup(calc, calc.setups[i]));
 
 	const pct = (v: number) => `${Math.round(v * 100)}%`;
 	const num = (v: number, d = 1) => Number(v.toFixed(d)).toString();

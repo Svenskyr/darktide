@@ -13,7 +13,7 @@ test('classes equip their own weapons, in every mark', () => {
 	expect(canEquip('zealot', 'forcestaff_p1_m1')).toBe(false);
 });
 
-test('some class can equip every weapon but ability weapons and unused templates', () => {
+test('some class can equip every weapon', () => {
 	const none = CALCULATOR_MARKS.filter((m) => !TREE_ARCHETYPES.some((a) => canEquip(a, m)));
-	expect(none.sort()).toEqual(['cryptic_transonic_claw', 'missile_launcher', 'transonic_knife_p1_m1', 'transonic_sword_p1_m1']);
+	expect(none).toEqual([]);
 });

@@ -18,7 +18,6 @@ test('every mark has its spreads, with all of its stats in order', () => {
 
 test('dumps are the full splits', () => {
 	expect(recommendedDump('combataxe_p1_m2')).toBe('Cleave Targets');
-	expect(recommendedDump('shotgun_p3_m1')).toBeUndefined(); // no recommendation
 	expect(recommendedDump('plasmagun_p1_m1')).toBeUndefined(); // a custom spread
 	expect(recommendedSpread('plasmagun_p1_m1')!.map((s) => [s.name, s.max])).toEqual([
 		['Damage', 80],
@@ -45,8 +44,6 @@ test('matching a weapon against its recommended spread', () => {
 test('a Mobility dump is always recommended', () => {
 	const weapon = (template: string, ...values: number[]) =>
 		statSpread(weaponStatIds(template)!.map((id, i) => ({ id, value: values[i] / 100 })));
-	// No recommendation of its own; Mobility is its last stat.
-	expect(matchesRecommendedSpread('shotgun_p3_m1', weapon('shotgun_p3_m1', 80, 80, 80, 80, 60))).toBe(true);
 	// Recommends dumping Cleave Targets, but Mobility will do too.
 	const axe = 'combataxe_p1_m2';
 	const names = weaponStatIds(axe)!.map(statName);

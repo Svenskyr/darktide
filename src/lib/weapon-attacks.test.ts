@@ -40,17 +40,10 @@ test('every mark has attacks, and the stats page’s attacks lead', () => {
 	}
 });
 
-/** Melee marks without separate light and heavy attacks. */
-const NO_LIGHT_HEAVY = new Set([
-	// A combat ability (registered under combat_abilities): one sticky attack
-	// and stabs, not a light and heavy chain.
-	'cryptic_transonic_claw'
-]);
-
 test('melee marks have light and heavy attacks', () => {
 	for (const mark of marks) {
 		const w = weaponAttacks(mark)!;
-		if (w.ranged || NO_LIGHT_HEAVY.has(mark)) continue;
+		if (w.ranged) continue;
 		const groups = new Set(w.attacks.map((a) => a.group));
 		expect(groups.has('primary') && groups.has('secondary'), mark).toBe(true);
 	}

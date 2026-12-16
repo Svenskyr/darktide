@@ -1,7 +1,8 @@
-// The damage calculator's state: the build (class, talents, weapon, stats,
-// perks, blessings, buff toggles) and the scenario (difficulty, target
-// status, distance). It lives in the URL so a build can be shared, as a
-// base64url JSON blob in ?b=.
+// The damage calculator's state: the build (class, talents, a melee and a
+// ranged weapon with their stats, perks and blessings, buff toggles), which
+// weapon the results are for, and the scenario (difficulty, target status,
+// distance). It lives in the URL so a build can be shared, as a base64url JSON
+// blob in ?b=. URLs from when a build had one weapon still load.
 
 import type { BuffState, BuildSelection } from './buffs.js';
 import type { TargetState } from './damage.js';
@@ -28,25 +29,38 @@ export interface TargetStatus {
 	brittleness: number;
 }
 
-/**
- * Everything a hit depends on but the attack: the build and the target's
- * state. A chain hit keeps the setup it was added with.
- */
-export interface Setup {
-	archetype: string;
-	/** Chosen talent tree nodes (see talent-tree.ts), in the order chosen. */
-	tree: string[];
+/** The weapon slots: melee is the game's primary, ranged its secondary. */
+export const WEAPON_SLOTS = ['melee', 'ranged'] as const;
+export type WeaponSlot = (typeof WEAPON_SLOTS)[number];
+export const SLOT_NAMES: Record<WeaponSlot, string> = { melee: 'Primary', ranged: 'Secondary' };
+
+/** A weapon as equipped. */
+export interface WeaponLoadout {
 	/** Weapon mark, such as combatsword_p1_m1. */
 	weapon: string;
 	/** Stat id to the percentage the game shows, 0-80. */
 	stats: Record<string, number>;
 	perks: { id: string; tier: number }[];
 	blessings: { id: string; rank: number }[];
+}
+
+/** What a hit depends on besides the weapon. */
+interface SetupBase {
+	archetype: string;
+	/** Chosen talent tree nodes (see talent-tree.ts), in the order chosen. */
+	tree: string[];
 	buffs: Record<string, BuffState>;
 	/** Metres, for ranged dropoff. */
 	distance: number;
 	target: TargetStatus;
 }
+
+/**
+ * Everything a hit depends on but the attack: the build, with the one weapon
+ * in hand, and the target's state. A chain hit keeps the setup it was added
+ * with.
+ */
+export interface Setup extends SetupBase, WeaponLoadout {}
 
 /** One hit of the chain: an attack of its setup's weapon, where it lands, and whether it crits. */
 export interface ChainEntry {
@@ -61,7 +75,10 @@ export interface ChainEntry {
 
 export const MAX_CHAIN = 30;
 
-export interface CalculatorState extends Setup {
+export interface CalculatorState extends SetupBase {
+	weapons: Record<WeaponSlot, WeaponLoadout>;
+	/** The weapon the results are for. */
+	shown: WeaponSlot;
 	difficulty: DifficultyName;
 	crit: boolean;
 	/** Show pushes, push follow-ups and alternate chains too. */
@@ -74,11 +91,25 @@ export interface CalculatorState extends Setup {
 const SETUP_KEYS = ['archetype', 'tree', 'weapon', 'stats', 'perks', 'blessings', 'buffs', 'distance', 'target'] as const;
 
 /**
- * The setup part of a state, copied. Through JSON, which also unwraps
- * Svelte's state proxies (structuredClone can't clone them).
+ * The setup a state's results are for, with its shown weapon, copied. Through
+ * JSON, which also unwraps Svelte's state proxies (structuredClone can't clone
+ * them).
  */
-export const setupOf = (state: Setup): Setup =>
-	JSON.parse(JSON.stringify(Object.fromEntries(SETUP_KEYS.map((k) => [k, state[k]]))));
+export function setupOf(state: CalculatorState): Setup {
+	const setup: Setup = { ...state, ...state.weapons[state.shown] };
+	return JSON.parse(JSON.stringify(Object.fromEntries(SETUP_KEYS.map((k) => [k, setup[k]]))));
+}
+
+/**
+ * The state with a setup put back in place: its weapon goes in its slot and is
+ * shown. The other slot's weapon stays, unless the setup's class can't equip it.
+ */
+export function withSetup(state: CalculatorState, setup: Setup): CalculatorState {
+	const { weapon, stats, perks, blessings, ...base }: Setup = JSON.parse(JSON.stringify(setup));
+	const shown = weaponSlot(weapon);
+	const next = base.archetype === state.archetype ? state : withArchetype(state, base.archetype);
+	return { ...next, ...base, weapons: { ...next.weapons, [shown]: { weapon, stats, perks, blessings } }, shown };
+}
 
 /**
  * Adds a hit to the chain with the current setup, reusing an identical setup
@@ -112,15 +143,23 @@ export const CALCULATOR_MARKS = ATTACK_MARKS.filter((m) => !m.startsWith('high_b
 export const defaultStats = (mark: string): Record<string, number> =>
 	Object.fromEntries((weaponStatIds(mark) ?? []).map((id) => [id, STAT_CAP]));
 
+/** A weapon with its stats at the cap and no perks or blessings. */
+const freshWeapon = (mark: string): WeaponLoadout => ({ weapon: mark, stats: defaultStats(mark), perks: [], blessings: [] });
+
+/** The first mark a class unlocks in a slot. */
+const firstMark = (archetype: string, slot: WeaponSlot): string =>
+	classPatterns(archetype)
+		.flatMap((p) => CALCULATOR_MARKS.filter((m) => weaponPattern(m) === p))
+		.find((m) => weaponSlot(m) === slot) ?? CALCULATOR_MARKS.find((m) => weaponSlot(m) === slot)!;
+
 export function defaultState(): CalculatorState {
-	const weapon = CALCULATOR_MARKS.includes('combatsword_p1_m1') ? 'combatsword_p1_m1' : CALCULATOR_MARKS[0];
+	const fresh = (mark: string, slot: WeaponSlot) =>
+		freshWeapon(CALCULATOR_MARKS.includes(mark) ? mark : firstMark('veteran', slot));
 	return {
 		archetype: 'veteran',
 		tree: [],
-		weapon,
-		stats: defaultStats(weapon),
-		perks: [],
-		blessings: [],
+		weapons: { melee: fresh('combatsword_p1_m1', 'melee'), ranged: fresh('lasgun_p1_m1', 'ranged') },
+		shown: 'melee',
 		buffs: {},
 		difficulty: 'damnation',
 		crit: false,
@@ -132,41 +171,39 @@ export function defaultState(): CalculatorState {
 	};
 }
 
-/** The weapon's slot, for which perks it can roll. */
-export const weaponSlot = (mark: string): 'melee' | 'ranged' => (weaponAttacks(mark)?.ranged ? 'ranged' : 'melee');
+/** The slot a weapon goes in, which also says which perks it can roll. */
+export const weaponSlot = (mark: string): WeaponSlot => (weaponAttacks(mark)?.ranged ? 'ranged' : 'melee');
 
 /**
- * Switches weapon: stats reset to the cap, and perks and blessings the new
- * weapon can't roll are dropped.
+ * Another mark in a weapon's place: stats reset to the cap, and perks and
+ * blessings the new weapon can't roll are dropped.
  */
-export function withWeapon(state: CalculatorState, mark: string): CalculatorState {
+export function withMark(weapon: WeaponLoadout, mark: string): WeaponLoadout {
 	const perks = new Set(slotPerks(weaponSlot(mark)).map(([id]) => id));
 	const blessings = new Set(markBlessings(mark).map(([id]) => id));
 	return {
-		...state,
 		weapon: mark,
 		stats: defaultStats(mark),
-		perks: state.perks.filter((p) => perks.has(p.id)),
-		blessings: state.blessings.filter((b) => blessings.has(b.id))
+		perks: weapon.perks.filter((p) => perks.has(p.id)),
+		blessings: weapon.blessings.filter((b) => blessings.has(b.id))
 	};
 }
 
 /**
  * Switches class: the talents start unchosen, as another class has another
- * tree. A weapon the new class can't equip is swapped for the first one it
+ * tree. Weapons the new class can't equip are swapped for the first one it
  * unlocks in the same slot.
  */
 export function withArchetype(state: CalculatorState, archetype: string): CalculatorState {
-	const next = { ...state, archetype, tree: [] };
-	if (canEquip(archetype, state.weapon)) return next;
-	const slot = weaponSlot(state.weapon);
-	const marks = classPatterns(archetype).flatMap((p) => CALCULATOR_MARKS.filter((m) => weaponPattern(m) === p));
-	const weapon = marks.find((m) => weaponSlot(m) === slot);
-	return weapon ? withWeapon(next, weapon) : next;
+	const fit = (slot: WeaponSlot) => {
+		const w = state.weapons[slot];
+		return canEquip(archetype, w.weapon) ? w : withMark(w, firstMark(archetype, slot));
+	};
+	return { ...state, archetype, tree: [], weapons: { melee: fit('melee'), ranged: fit('ranged') } };
 }
 
 /** The talents a setup's tree gives, with how many nodes give each. */
-export function setupTalents(state: Setup): Record<string, number> {
+export function setupTalents(state: Pick<Setup, 'archetype' | 'tree'>): Record<string, number> {
 	const tree = talentTree(state.archetype);
 	return tree ? treeTalents(tree, sanitizePicks(tree, state.tree)) : {};
 }
@@ -186,24 +223,14 @@ const clampInt = (v: unknown, lo: number, hi: number, fallback: number) =>
 const obj = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 const arr = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : []);
 
-/** A setup from untrusted input: unknown ids dropped, numbers clamped, the rest defaulted. */
-export function sanitizeSetup(raw: unknown): Setup {
-	const d = defaultState();
-	const r = obj(raw) as Partial<Record<keyof Setup, unknown>>;
-	const weapon = typeof r.weapon === 'string' && CALCULATOR_MARKS.includes(r.weapon) ? r.weapon : d.weapon;
-	const statIds = weaponStatIds(weapon) ?? [];
+/** A weapon from untrusted input, for a mark already checked. */
+function sanitizeWeapon(r: Record<string, unknown>, weapon: string): WeaponLoadout {
 	const rawStats = obj(r.stats);
 	const perkIds = new Set(slotPerks(weaponSlot(weapon)).map(([id]) => id));
 	const blessingIds = new Set(markBlessings(weapon).map(([id]) => id));
-	const target = obj(r.target);
-	const archetype = typeof r.archetype === 'string' && TREE_ARCHETYPES.includes(r.archetype) ? r.archetype : d.archetype;
-	const tree = talentTree(archetype)!;
 	return {
-		archetype,
-		// Nodes the tree's rules allow.
-		tree: encodePicks(sanitizePicks(tree, Array.isArray(r.tree) ? r.tree.filter((e) => typeof e === 'string') : []), tree),
 		weapon,
-		stats: Object.fromEntries(statIds.map((id) => [id, clampInt(rawStats[id], 0, STAT_CAP, STAT_CAP)])),
+		stats: Object.fromEntries((weaponStatIds(weapon) ?? []).map((id) => [id, clampInt(rawStats[id], 0, STAT_CAP, STAT_CAP)])),
 		perks: arr(r.perks)
 			.filter((p) => typeof p?.id === 'string' && perkIds.has(p.id) && p.id in PERKS)
 			.slice(0, MAX_PERKS)
@@ -211,7 +238,43 @@ export function sanitizeSetup(raw: unknown): Setup {
 		blessings: arr(r.blessings)
 			.filter((b) => typeof b?.id === 'string' && blessingIds.has(b.id) && b.id in BLESSINGS)
 			.slice(0, MAX_BLESSINGS)
-			.map((b) => ({ id: b.id as string, rank: clampInt(b.rank, 1, 4, 4) })),
+			.map((b) => ({ id: b.id as string, rank: clampInt(b.rank, 1, 4, 4) }))
+	};
+}
+
+const knownMark = (v: unknown): v is string => typeof v === 'string' && CALCULATOR_MARKS.includes(v);
+
+/** The slot of the one weapon a build from before builds had two holds, if it is such a build. */
+const legacySlot = (r: Record<string, unknown>): WeaponSlot | undefined =>
+	!r.weapons && knownMark(r.weapon) ? weaponSlot(r.weapon) : undefined;
+
+/**
+ * Both weapons from untrusted input. A slot with no weapon that fits it, such
+ * as the other slot of a one-weapon build, gets the class's first.
+ */
+export function sanitizeWeapons(raw: unknown, archetype: string): Record<WeaponSlot, WeaponLoadout> {
+	const r = obj(raw);
+	const legacy = legacySlot(r);
+	const weapon = (slot: WeaponSlot) => {
+		const w = legacy === slot ? r : obj(obj(r.weapons)[slot]);
+		return knownMark(w.weapon) && weaponSlot(w.weapon) === slot
+			? sanitizeWeapon(w, w.weapon)
+			: freshWeapon(firstMark(archetype, slot));
+	};
+	return { melee: weapon('melee'), ranged: weapon('ranged') };
+}
+
+/** The part of a setup besides the weapon, from untrusted input. */
+export function sanitizeBase(raw: unknown): SetupBase {
+	const r = obj(raw);
+	const target = obj(r.target);
+	const archetype =
+		typeof r.archetype === 'string' && TREE_ARCHETYPES.includes(r.archetype) ? r.archetype : defaultState().archetype;
+	const tree = talentTree(archetype)!;
+	return {
+		archetype,
+		// Nodes the tree's rules allow.
+		tree: encodePicks(sanitizePicks(tree, Array.isArray(r.tree) ? r.tree.filter((e) => typeof e === 'string') : []), tree),
 		buffs: Object.fromEntries(
 			Object.entries(obj(r.buffs)).map(([key, s]) => {
 				const b = obj(s);
@@ -231,6 +294,15 @@ export function sanitizeSetup(raw: unknown): Setup {
 			brittleness: clampInt(target.brittleness, 0, 16, 0)
 		}
 	};
+}
+
+/** A chain hit's setup from untrusted input: unknown ids dropped, numbers clamped, the rest defaulted. */
+export function sanitizeSetup(raw: unknown): Setup {
+	const r = obj(raw);
+	const { archetype, tree, ...rest } = sanitizeBase(r);
+	const weapon = sanitizeWeapon(r, knownMark(r.weapon) ? r.weapon : defaultState().weapons.melee.weapon);
+	// In SETUP_KEYS order, as addToChain compares setups as JSON.
+	return { archetype, tree, ...weapon, ...rest };
 }
 
 /** A state from untrusted input (a shared URL): unknown ids dropped, numbers clamped, the rest defaulted. */
@@ -253,8 +325,11 @@ export function sanitizeState(raw: unknown): CalculatorState {
 			if (e.special === true) entry.special = true;
 			return entry;
 		});
+	const base = sanitizeBase(r);
 	return pruneSetups({
-		...sanitizeSetup(r),
+		...base,
+		weapons: sanitizeWeapons(r, base.archetype),
+		shown: WEAPON_SLOTS.find((s) => s === r.shown) ?? legacySlot(r) ?? d.shown,
 		difficulty: DIFFICULTIES.some((x) => x.name === r.difficulty) ? (r.difficulty as DifficultyName) : d.difficulty,
 		crit: r.crit === true,
 		otherAttacks: r.otherAttacks === true,

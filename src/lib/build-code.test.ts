@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { BLESSINGS, PERKS, TALENT_ARCHETYPES, archetypeTalents, buildOptions, markBlessings } from './buffs.js';
-import { REGISTRY, WIDTHS, decodeBuild, encodeBuild, type CodeRegistry, type CodedBuild, type Loadout } from './build-code.js';
-import { CALCULATOR_MARKS, defaultState } from './calculator-state.js';
+import { REGISTRY, WIDTHS, decodeBuild, encodeBuild, type CodeRegistry, type Loadout } from './build-code.js';
+import { CALCULATOR_MARKS, defaultState, withMark } from './calculator-state.js';
 import { buildCode, loadoutFromCode, loadoutOf, loadProfiles, saveProfile, saveProfiles, withLoadout } from './calculator-profiles.js';
 import { TREE_ARCHETYPES, talentTree } from './talent-tree.js';
 import { weaponStatIds } from './weapon-stats.js';
@@ -14,24 +14,35 @@ const sample = (): Loadout => {
 	return {
 		archetype: 'veteran',
 		tree: ['ba8679cd', 'f607f1a6', 'f0744989'],
-		weapon: 'combatsword_p1_m1',
-		stats: {
-			combatsword_p1_m1_dps_stat: 80,
-			combatsword_p1_m1_cleave_damage_stat: 60,
-			combatsword_p1_m1_finesse_stat: 75,
-			combatsword_p1_m1_cleave_targets_stat: 0,
-			combatsword_p1_m1_mobility_stat: 80
-		},
-		perks: [{ id: 'weapon_trait_increase_damage', tier: 3 }],
-		blessings: [{ id: blessing, rank: 4 }]
+		weapons: {
+			melee: {
+				weapon: 'combatsword_p1_m1',
+				stats: {
+					combatsword_p1_m1_dps_stat: 80,
+					combatsword_p1_m1_cleave_damage_stat: 60,
+					combatsword_p1_m1_finesse_stat: 75,
+					combatsword_p1_m1_cleave_targets_stat: 0,
+					combatsword_p1_m1_mobility_stat: 80
+				},
+				perks: [{ id: 'weapon_trait_increase_damage', tier: 3 }],
+				blessings: [{ id: blessing, rank: 4 }]
+			},
+			ranged: {
+				...defaultState().weapons.ranged,
+				perks: [{ id: 'weapon_trait_ranged_increase_damage', tier: 2 }]
+			}
+		}
 	};
 };
 
-/** sample()'s code as version 1 wrote it, before codes held buffs. */
+/** sample()'s code as version 1 wrote it, before codes held buffs or a ranged weapon. */
 const V1_CODE = 'AWTAAAAAQAKAAAAAAQloPJYCggUjHg';
 
+/** A Lasgun with a tier 3 damage perk, as version 2 wrote it, before codes held both weapons. */
+const V2_CODE = 'AmTAAAAAAACAAAAAAg0ZgAA';
+
 /** Tree order is the registry's after a round trip: compare as sets. */
-const normal = (l: CodedBuild) => ({ ...l, tree: [...l.tree].sort() });
+const normal = <T extends { tree: string[] }>(l: T) => ({ ...l, tree: [...l.tree].sort() });
 
 describe('registry', () => {
 	test('holds everything the calculator offers', () => {
@@ -69,7 +80,7 @@ describe('build codes', () => {
 		const l = sample();
 		const code = encodeBuild(l);
 		expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
-		expect(code.length).toBeLessThan(50);
+		expect(code.length).toBeLessThan(60);
 		expect(normal(decodeBuild(code)!)).toEqual(normal({ ...l, buffs: {} }));
 	});
 
@@ -83,7 +94,9 @@ describe('build codes', () => {
 
 	test('stats all at the cap take one bit', () => {
 		const d = loadoutOf(defaultState());
-		expect(encodeBuild(d).length).toBeLessThan(encodeBuild({ ...d, stats: { ...d.stats, combatsword_p1_m1_dps_stat: 79 } }).length);
+		const lower = loadoutOf(d);
+		lower.weapons.melee.stats.combatsword_p1_m1_dps_stat = 79;
+		expect(encodeBuild(d).length).toBeLessThan(encodeBuild(lower).length);
 		expect(decodeBuild(encodeBuild(d))).toEqual({ ...d, buffs: {} });
 	});
 
@@ -91,14 +104,17 @@ describe('build codes', () => {
 		const id = 'weapon_trait_bespoke_bolter_p1_targets_receive_rending_debuff';
 		const state = withLoadout(defaultState(), {
 			...loadoutOf(defaultState()),
-			weapon: 'bolter_p1_m1',
-			stats: {},
-			blessings: [{ id, rank: 4 }]
+			weapons: {
+				melee: defaultState().weapons.melee,
+				ranged: { weapon: 'bolter_p1_m1', stats: {}, perks: [], blessings: [{ id, rank: 4 }] }
+			}
 		});
-		const key = buildOptions({ blessings: state.blessings }).options.find((o) => o.buff === 'rending_debuff')!.key;
+		const key = buildOptions({ blessings: state.weapons.ranged.blessings }).options.find((o) => o.buff === 'rending_debuff')!.key;
 		const at = (buffs: typeof state.buffs) => buildCode({ ...state, buffs });
 		const load = (code: string, onto = defaultState()) => withLoadout(onto, loadoutFromCode(code)!).buffs;
 
+		// The melee weapon is shown; the ranged one's buffs are in the code all the same.
+		expect(state.shown).toBe('melee');
 		const full = at({ [key]: { active: true, stacks: 16 } });
 		expect(load(full)).toEqual({ [key]: { active: true } });
 		expect(full.length - at({}).length).toBeLessThanOrEqual(2);
@@ -113,9 +129,23 @@ describe('build codes', () => {
 
 	test('a version 1 code still loads, and leaves the buffs as they are', () => {
 		const l = loadoutFromCode(V1_CODE)!;
-		expect(normal(l)).toEqual(normal(sample()));
+		const { archetype, tree, weapons } = sample();
+		expect(normal(l)).toEqual(
+			normal({ archetype, tree, weapons: { melee: weapons.melee, ranged: withMark(defaultState().weapons.ranged, 'autogun_p1_m1') } })
+		);
 		const buffs = { 'talent:x': { active: true } };
 		expect(withLoadout({ ...defaultState(), buffs }, l).buffs).toEqual(buffs);
+	});
+
+	test('a version 2 code still loads, its weapon in its slot', () => {
+		const l = loadoutFromCode(V2_CODE)!;
+		expect(l.tree).toEqual(['ba8679cd']);
+		expect(l.weapons.ranged).toEqual({
+			...defaultState().weapons.ranged,
+			perks: [{ id: 'weapon_trait_ranged_increase_damage', tier: 3 }]
+		});
+		expect(l.weapons.melee.weapon).toBe('combataxe_p1_m1');
+		expect(l.buffs).toEqual({});
 	});
 
 	test("Dauntless's slot choices survive", () => {
@@ -133,17 +163,20 @@ describe('build codes', () => {
 			nodes: { ...REGISTRY.nodes, veteran: REGISTRY.nodes.veteran.slice(0, 40) },
 			perks: REGISTRY.perks.slice(0, 10)
 		};
-		const l = { ...sample(), perks: [{ id: REGISTRY.perks[2], tier: 2 }] };
+		const l = sample();
+		l.weapons.melee.perks = [{ id: REGISTRY.perks[2], tier: 2 }];
+		l.weapons.ranged.perks = [];
 		l.tree = l.tree.filter((id) => old.nodes.veteran.includes(id));
 		const code = encodeBuild(l, old);
 		expect(normal(decodeBuild(code, REGISTRY)!)).toEqual(normal({ ...l, buffs: {} }));
 	});
 
 	test('decoding sanitizes: orphans load, what the weapon cannot roll goes', () => {
-		const l = { ...sample(), tree: ['f607f1a6'], perks: [{ id: 'weapon_trait_ranged_increase_damage', tier: 4 }] };
+		const l = { ...sample(), tree: ['f607f1a6'] };
+		l.weapons.melee.perks = [{ id: 'weapon_trait_ranged_increase_damage', tier: 4 }];
 		const back = loadoutFromCode(encodeBuild(l))!;
 		expect(back.tree).toEqual(['f607f1a6']);
-		expect(back.perks).toEqual([]);
+		expect(back.weapons.melee.perks).toEqual([]);
 	});
 });
 
@@ -156,15 +189,25 @@ describe('profiles', () => {
 	test('save, overwrite by name, and load', () => {
 		const store = memory();
 		let profiles = saveProfile([], ' Sword ', sample(), 1);
-		profiles = saveProfile(profiles, 'Lasgun', { ...loadoutOf(defaultState()), weapon: 'lasgun_p1_m1', stats: {} }, 2);
-		profiles = saveProfile(profiles, 'Sword', { ...sample(), perks: [] }, 3);
+		profiles = saveProfile(profiles, 'Lasgun', loadoutOf(defaultState()), 2);
+		profiles = saveProfile(profiles, 'Sword', { ...sample(), tree: [] }, 3);
 		saveProfiles(profiles, store);
 		const back = loadProfiles(store);
 		expect(back.map((p) => p.name)).toEqual(['Sword', 'Lasgun']);
-		expect(back[0].perks).toEqual([]);
+		expect(back[0].tree).toEqual([]);
+		expect(back[0].weapons).toEqual(sample().weapons);
 		expect(back[0].updated).toBe(3);
+	});
+
+	test('a profile saved with one weapon still loads', () => {
+		const store = memory();
+		const old = { id: 'a', name: 'Lasgun', updated: 1, archetype: 'veteran', tree: [], weapon: 'lasgun_p1_m1', stats: {}, perks: [], blessings: [] };
+		store.setItem('calculator-profiles', JSON.stringify({ v: 1, profiles: [old] }));
+		const [p] = loadProfiles(store);
+		expect(p.id).toBe('a');
 		// Stats a profile lacks load at the cap.
-		expect(Object.values(back[1].stats).every((v) => v === 80)).toBe(true);
+		expect(p.weapons.ranged).toEqual(defaultState().weapons.ranged);
+		expect(p.weapons.melee.weapon).toBe('combataxe_p1_m1');
 	});
 
 	test('unreadable storage loads nothing', () => {

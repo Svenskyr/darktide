@@ -6,8 +6,20 @@ import { DUMP_MAX, STAT_CAP, WEAPON_TEMPLATES, statName, weaponFamily, weaponMar
 
 const weapons: [string, Weapon][] = Object.entries(WEAPONS);
 
-test('every player weapon is listed, and nothing else', () => {
-	const players = WEAPON_TEMPLATES.filter((t) => !t.startsWith('high_bot'));
+/** Marks in the game's scripts that players can't get, commented out in data/weapons.ts. */
+const UNIMPLEMENTED = new Set([
+	'combatsword_p4_m2',
+	'cryptic_transonic_claw',
+	'missile_launcher',
+	'needlepistol_p1_m3',
+	'ogryn_powermaul_p1_m2',
+	'shotgun_p3_m1',
+	'transonic_knife_p1_m1',
+	'transonic_sword_p1_m1'
+]);
+
+test('every implemented player weapon is listed, and nothing else', () => {
+	const players = WEAPON_TEMPLATES.filter((t) => !t.startsWith('high_bot') && !UNIMPLEMENTED.has(t));
 	expect(Object.keys(WEAPONS).sort()).toEqual(players.sort());
 });
 
@@ -47,6 +59,5 @@ test('names are trimmed', () => {
 test('families and marks', () => {
 	expect(weaponFamily('lasgun_p1_m1')).toBe('Infantry Lasgun');
 	expect(weaponMark('lasgun_p1_m1')).toBe('Kantrael Mk VII');
-	expect(weaponMark('ogryn_powermaul_p1_m2')).toBeUndefined(); // known by its family alone
 	expect(weaponFamily('high_bot_lasgun_killshot')).toBe('Infantry Lasgun'); // from the game data
 });

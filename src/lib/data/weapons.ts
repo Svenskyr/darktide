@@ -609,17 +609,17 @@ export const WEAPONS: Record<string, Weapon> = {
 	},
 
 	// This doesn't seem to be a thing.
-	cryptic_transonic_claw: {
-		family: 'Cryptic Transonic Claw',
-		stats: {
-			combatknife_p1_m1_dps_stat: 'Damage',
-			combatknife_p1_m1_armor_pierce_stat: 'Penetration',
-			combatknife_p1_m1_finesse_stat: 'Finesse',
-			combatknife_p1_m1_first_target_stat: 'First Target',
-			combatknife_p1_m1_mobility_stat: 'Mobility',
-		},
-		recommended: []
-	},
+	// cryptic_transonic_claw: {
+	// 	family: 'Cryptic Transonic Claw',
+	// 	stats: {
+	// 		combatknife_p1_m1_dps_stat: 'Damage',
+	// 		combatknife_p1_m1_armor_pierce_stat: 'Penetration',
+	// 		combatknife_p1_m1_finesse_stat: 'Finesse',
+	// 		combatknife_p1_m1_first_target_stat: 'First Target',
+	// 		combatknife_p1_m1_mobility_stat: 'Mobility',
+	// 	},
+	// 	recommended: []
+	// },
 
 	dual_autopistols_p1_m1: {
 		family: 'Dual Autopistols',
@@ -1175,17 +1175,17 @@ export const WEAPONS: Record<string, Weapon> = {
 	},
 
 	// This doesn't seem to be a thing.
-	missile_launcher: {
-		family: 'Missile Launcher',
-		stats: {
-			ogryn_thumper_p1_m2_ammo_stat: 'Ammo',
-			ogryn_thumper_p1_m2_explosion_damage_stat: 'Blast Damage',
-			ogryn_thumper_p1_m2_explosion_size_stat: 'Blast Radius',
-			ogryn_thumper_p1_m2_mobility_stat: 'Mobility',
-			ogryn_thumper_p1_m2_explosion_antiarmor_stat: 'Penetration (Blast)',
-		},
-		recommended: []
-	},
+	// missile_launcher: {
+	// 	family: 'Missile Launcher',
+	// 	stats: {
+	// 		ogryn_thumper_p1_m2_ammo_stat: 'Ammo',
+	// 		ogryn_thumper_p1_m2_explosion_damage_stat: 'Blast Damage',
+	// 		ogryn_thumper_p1_m2_explosion_size_stat: 'Blast Radius',
+	// 		ogryn_thumper_p1_m2_mobility_stat: 'Mobility',
+	// 		ogryn_thumper_p1_m2_explosion_antiarmor_stat: 'Penetration (Blast)',
+	// 	},
+	// 	recommended: []
+	// },
 
 	needlepistol_p1_m1: {
 		family: 'Needle Pistol',
@@ -1214,17 +1214,17 @@ export const WEAPONS: Record<string, Weapon> = {
 		recommended: [{ 'Damage': 60 }]
 	},
 	// This definitely isn't a thing.
-	needlepistol_p1_m3: {
-		family: 'Needle Pistol',
-		stats: {
-			laspistol_dps_stat: 'Damage',
-			laspistol_mobility_stat: 'Mobility',
-			laspistol_stability_stat: 'Stability',
-			laspistol_power_stat: 'Stopping Power',
-			laspistol_ammo_stat: 'Ammo',
-		},
-		recommended: [{ 'Damage': 60 }]
-	},
+	// needlepistol_p1_m3: {
+	// 	family: 'Needle Pistol',
+	// 	stats: {
+	// 		laspistol_dps_stat: 'Damage',
+	// 		laspistol_mobility_stat: 'Mobility',
+	// 		laspistol_stability_stat: 'Stability',
+	// 		laspistol_power_stat: 'Stopping Power',
+	// 		laspistol_ammo_stat: 'Ammo',
+	// 	},
+	// 	recommended: [{ 'Damage': 60 }]
+	// },
 
 	combatsword_p4_m1: {
 		family: 'Novitiate Blade',
@@ -1263,7 +1263,7 @@ export const WEAPONS: Record<string, Weapon> = {
 			combatsword_shield_p1_m1_defence_stat: 'Defences',
 			combatsword_shield_p1_m1_first_target_stat: 'First Target',
 		},
-		recommended: [{ 'Cleave Efficiency': 60 }, { 'Defences': 60 }]
+		recommended: [{ 'Defences': 60 }]
 	},
 	combatsword_shield_p1_m2: {
 		family: 'Novitiate Blade and Shield',

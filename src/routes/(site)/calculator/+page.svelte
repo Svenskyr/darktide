@@ -5,15 +5,19 @@
 	import { weaponAttackList, type HitZoneChoice, type WeaponAttack } from '#lib/breakpoints.js';
 	import { resolveBuild } from '#lib/buffs.js';
 	import {
+		SLOT_NAMES,
 		STAGGER_LEVELS,
+		WEAPON_SLOTS,
 		addToChain,
 		buildSelection,
 		hitScenario,
 		decodeState,
 		defaultState,
 		encodeState,
+		setupOf,
 		withArchetype,
-		type StaggerLevel
+		type StaggerLevel,
+		type WeaponSlot
 	} from '#lib/calculator-state.js';
 	import BuildProfiles from '#lib/components/calculator/build-profiles.svelte';
 	import BreakpointTable from '#lib/components/calculator/breakpoint-table.svelte';
@@ -45,12 +49,14 @@
 		return () => clearTimeout(timer);
 	});
 
-	const build = $derived(resolveBuild(buildSelection(calc)));
-	const stats = $derived(Object.entries(calc.stats).map(([id, v]) => ({ id, value: v / 100 })));
-	const attacks = $derived(weaponAttackList(calc.weapon, stats, { other: calc.otherAttacks }));
+	// The build with the weapon the results are for.
+	const setup = $derived(setupOf(calc));
+	const build = $derived(resolveBuild(buildSelection(setup)));
+	const stats = $derived(Object.entries(setup.stats).map(([id, v]) => ({ id, value: v / 100 })));
+	const attacks = $derived(weaponAttackList(setup.weapon, stats, { other: calc.otherAttacks }));
 	const hasRanged = $derived(attacks.some((a) => a.attackType === 'ranged'));
 	// The breakpoint table zeroes distance for melee attacks itself.
-	const hitOptions = $derived({ difficulty: calc.difficulty, crit: calc.crit, ...hitScenario(calc, 'ranged') });
+	const hitOptions = $derived({ difficulty: calc.difficulty, crit: calc.crit, ...hitScenario(setup, 'ranged') });
 
 	// Which enemies both tables list.
 	let shownGroups = $state(DEFAULT_ENEMY_GROUPS);
@@ -70,7 +76,7 @@
 		setTimeout(() => (copied = false), 1500);
 	}
 
-	const statsAtCap = $derived(Object.values(calc.stats).every((v) => v === STAT_CAP));
+	const statsAtCap = $derived(Object.values(setup.stats).every((v) => v === STAT_CAP));
 </script>
 
 <svelte:head>
@@ -95,8 +101,13 @@
 		</section>
 
 		<section>
-			<h2>Weapon</h2>
-			<WeaponPicker bind:calc />
+			<h2>Weapons</h2>
+			{#each WEAPON_SLOTS as slot (slot)}
+				<div class="slot">
+					<h3>{SLOT_NAMES[slot]} <span class="muted">{slot}</span></h3>
+					<WeaponPicker {slot} archetype={calc.archetype} bind:weapon={calc.weapons[slot]} />
+				</div>
+			{/each}
 		</section>
 
 		<section>
@@ -161,8 +172,8 @@
 		<header class="results-head">
 			<div>
 				<h1>
-					{weaponFamily(calc.weapon)}
-					{#if weaponMark(calc.weapon)}<span class="mark">{weaponMark(calc.weapon)}</span>{/if}
+					{weaponFamily(setup.weapon)}
+					{#if weaponMark(setup.weapon)}<span class="mark">{weaponMark(setup.weapon)}</span>{/if}
 				</h1>
 				<p class="muted">
 					{archetypeName(calc.archetype)} · {calc.tree.length} talents ·
@@ -170,6 +181,16 @@
 				</p>
 			</div>
 			<div class="actions">
+				<!-- Not Primary and Secondary, which the tables call a ranged weapon's attacks. Clicking the weapon already shown gives '', which is ignored. -->
+				<ToggleGroup.Root
+					type="single"
+					aria-label="Weapon to show results for"
+					bind:value={() => calc.shown, (v) => v && (calc.shown = v as WeaponSlot)}
+				>
+					{#each WEAPON_SLOTS as slot (slot)}
+						<ToggleGroup.Item value={slot} title={weaponFamily(calc.weapons[slot].weapon)}>{slot === 'melee' ? 'Melee' : 'Ranged'}</ToggleGroup.Item>
+					{/each}
+				</ToggleGroup.Root>
 				<Button variant="outline" size="sm" onclick={copyLink}>{copied ? 'Copied' : 'Copy link'}</Button>
 				<Button variant="ghost" size="sm" onclick={() => (calc = defaultState())}>Reset</Button>
 			</div>
@@ -265,6 +286,24 @@
 		margin: 0;
 		font-size: 1rem;
 	}
+	h3 {
+		margin: 0;
+		font-size: 0.9375rem;
+	}
+	h3 .muted {
+		font-weight: 400;
+		text-transform: capitalize;
+	}
+	.slot {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.slot + .slot {
+		border-top: 1px solid var(--border);
+		margin-top: 0.25rem;
+		padding-top: 0.75rem;
+	}
 	.results {
 		display: flex;
 		flex-direction: column;
@@ -279,6 +318,9 @@
 	}
 	.actions {
 		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		align-items: center;
 		gap: 0.25rem;
 	}
 	.enemy-filter {

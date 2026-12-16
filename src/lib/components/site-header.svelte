@@ -12,7 +12,7 @@
 	const links = [
 		{ href: '/', label: 'Missions' },
 		{ href: '/armoury', label: 'Armoury' },
-		{ href: '/calculator', label: 'Calculator' }
+		{ href: '/calculator', label: 'Build Maker & Calculator' }
 	];
 </script>
 

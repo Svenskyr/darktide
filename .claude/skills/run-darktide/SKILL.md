@@ -78,7 +78,7 @@ Then **Read the PNG** to look at it. The run exits 1 if any command printed `ERR
 | `sleep <ms>`, `url`, `help` | |
 
 Useful calculator selectors: the class `<select aria-label=Class>`. `main > aside.build` holds the
-class, weapon, buffs and target sections. `main > .results` holds the damage profiles, breakpoints and hit chain, in that order.
+class, weapons (primary and secondary), buffs and target sections. The Melee/Ranged toggle in the results header picks the weapon the results are for. `main > .results` holds the damage profiles, breakpoints and hit chain, in that order.
 The build state is in the URL as `?b=<base64url JSON>`, so `eval JSON.parse(atob(new URL(location).searchParams.get('b').replace(/-/g,'+').replace(/_/g,'/')))`
 reads it, and `nav /calculator?b=...` loads a build. The URL updates on a 250 ms debounce, so `sleep 400` after a change before you read it.
 
