@@ -1,5 +1,6 @@
-// Build codes: a class, its talents and a weapon (stats, perks, blessings)
-// packed into a short base64url string to paste around, about 40 characters.
+// Build codes: a class, its talents, a weapon (stats, perks, blessings) and
+// the buffs switched on, packed into a short base64url string to paste around:
+// about 40 characters, plus 2 for each buff fully on and 4 for one partly on.
 //
 // Everything is written as a number into a list in build-code-registry.json,
 // which only ever grows (scripts/build-code-registry.ts), so a code keeps
@@ -7,7 +8,7 @@
 // it through the calculator's sanitizing, which drops what no longer exists.
 //
 // Layout, in bits, most significant first:
-//   version 8 (= 1)
+//   version 8 (= 2)
 //   class 4
 //   tree: node count n 8, then n bits, one per registry node: chosen or not
 //   choices: count 3, then each: registry node 8, choice 2
@@ -15,8 +16,13 @@
 //   stats: 1 if all at the cap, else 0, count 4, then each value 7, in the registry's order for the mark
 //   perks: count 2, then each: perk 8, tier - 1 2
 //   blessings: count 2, then each: blessing 10, rank - 1 2
+//   buffs on: count 5, then each: buff 11, then 1 if full, else 0, stacks 5
+//     (0: full), strength in percent 7
+//
+// Version 1 codes end before the buffs, and still load.
 
 import registryData from './data/build-code-registry.json';
+import type { BuffState } from './buffs.js';
 import { STAT_CAP } from './weapon-stats.js';
 
 export interface CodeRegistry {
@@ -28,6 +34,8 @@ export interface CodeRegistry {
 	stats: Record<string, string[]>;
 	perks: string[];
 	blessings: string[];
+	/** Keys of the buffs the user switches (BuffOption.key). */
+	buffs: string[];
 }
 
 /** What a code holds: the build part of the calculator's setup. */
@@ -41,9 +49,14 @@ export interface Loadout {
 	blessings: { id: string; rank: number }[];
 }
 
+/** A loadout with the buffs that are on, as activeBuffs gives them. Codes from before buffs were in them have none. */
+export interface CodedBuild extends Loadout {
+	buffs?: Record<string, BuffState>;
+}
+
 export const REGISTRY = registryData as CodeRegistry;
 
-const VERSION = 1;
+const VERSION = 2;
 
 /** Bits per field; the registry test checks every list fits. */
 export const WIDTHS = {
@@ -57,7 +70,11 @@ export const WIDTHS = {
 	count: 2,
 	perk: 8,
 	blessing: 10,
-	rank: 2
+	rank: 2,
+	buffCount: 5,
+	buff: 11,
+	stacks: 5,
+	lerp: 7
 } as const;
 
 class BitWriter {
@@ -102,10 +119,10 @@ function writeList<T>(w: BitWriter, width: number, items: T[], write: (out: BitW
 }
 
 /**
- * A loadout's code. Ids the registry doesn't know (run the registry script)
+ * A build's code. Ids the registry doesn't know (run the registry script)
  * are left out, as are an unknown class's talents.
  */
-export function encodeBuild(build: Loadout, registry: CodeRegistry = REGISTRY): string {
+export function encodeBuild(build: CodedBuild, registry: CodeRegistry = REGISTRY): string {
 	const w = new BitWriter();
 	w.write(VERSION, 8);
 	const archetype = Math.max(0, registry.archetypes.indexOf(build.archetype));
@@ -149,20 +166,34 @@ export function encodeBuild(build: Loadout, registry: CodeRegistry = REGISTRY): 
 		out.write(rank(b.rank), WIDTHS.rank);
 		return true;
 	});
+	const buffs = Object.entries(build.buffs ?? {}).filter(([, s]) => s.active);
+	writeList(w, WIDTHS.buffCount, buffs, (out, [key, s]) => {
+		const i = registry.buffs.indexOf(key);
+		if (i < 0) return false;
+		out.write(i, WIDTHS.buff);
+		const full = s.stacks === undefined && s.lerp === undefined;
+		out.write(full ? 1 : 0, 1);
+		if (!full) {
+			out.write(Math.min(s.stacks ?? 0, 2 ** WIDTHS.stacks - 1), WIDTHS.stacks);
+			out.write(Math.round((s.lerp ?? 1) * 100), WIDTHS.lerp);
+		}
+		return true;
+	});
 	return toBase64Url(w.bytes());
 }
 
 /**
- * The loadout a code holds, unsanitized, or null for anything that isn't a
+ * The build a code holds, unsanitized, or null for anything that isn't a
  * code. Indices past the registry's lists come back as empty ids, which
  * sanitizing drops.
  */
-export function decodeBuild(code: string, registry: CodeRegistry = REGISTRY): Loadout | null {
+export function decodeBuild(code: string, registry: CodeRegistry = REGISTRY): CodedBuild | null {
 	try {
 		const trimmed = code.trim();
 		if (!/^[A-Za-z0-9_-]+$/.test(trimmed)) return null;
 		const r = new BitReader(fromBase64Url(trimmed));
-		if (r.read(8) !== VERSION) return null;
+		const version = r.read(8);
+		if (version < 1 || version > VERSION) return null;
 		const archetype = registry.archetypes[r.read(WIDTHS.archetype)] ?? '';
 
 		const nodes = registry.nodes[archetype] ?? [];
@@ -193,7 +224,22 @@ export function decodeBuild(code: string, registry: CodeRegistry = REGISTRY): Lo
 		for (let n = r.read(WIDTHS.count); n > 0; n--)
 			blessings.push({ id: registry.blessings[r.read(WIDTHS.blessing)] ?? '', rank: r.read(WIDTHS.rank) + 1 });
 
-		return { archetype, tree, weapon, stats, perks, blessings };
+		const loadout = { archetype, tree, weapon, stats, perks, blessings };
+		if (version === 1) return loadout;
+
+		const buffs: Record<string, BuffState> = {};
+		for (let n = r.read(WIDTHS.buffCount); n > 0; n--) {
+			const key = registry.buffs[r.read(WIDTHS.buff)] ?? '';
+			const state: BuffState = { active: true };
+			if (!r.read(1)) {
+				const stacks = r.read(WIDTHS.stacks);
+				const lerp = r.read(WIDTHS.lerp);
+				if (stacks) state.stacks = stacks;
+				if (lerp < 100) state.lerp = lerp / 100;
+			}
+			if (key) buffs[key] = state;
+		}
+		return { ...loadout, buffs };
 	} catch {
 		return null;
 	}

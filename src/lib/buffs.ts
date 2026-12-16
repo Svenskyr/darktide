@@ -381,6 +381,11 @@ function talentOptions(talents: Readonly<Record<string, number>>): { options: Bu
 			const target = buff.name in DEBUFFS;
 			const existing = byBuff.get(key);
 			if (existing) {
+				// A talent that only raises max stacks (Maxed Out Chems) doesn't name the buff if another gives its stats.
+				if (!hasEffect(existing.values, existing.keywords, target)) {
+					existing.source = { kind: 'talent', id, name: talent.name };
+					existing.condition ??= conditionText(procEvents, undefined) ?? (buff.conditional ? 'conditional' : undefined);
+				}
 				existing.values = mergeValues(existing.values, { ...values, scaledStats });
 				existing.keywords = [...new Set([...existing.keywords, ...(keywords ?? [])])];
 				if (scaledStats) existing.values.scaledStats = [...new Set([...(existing.values.scaledStats ?? []), ...scaledStats])];
@@ -532,6 +537,24 @@ export function buildOptions(selection: BuildSelection): { options: BuffOption[]
 		options: [...t.options, ...blessingOptions(selection.blessings ?? []), ...perkOptions(selection.perks ?? [])],
 		points: t.points
 	};
+}
+
+/**
+ * The buff states a selection has on, for the buffs it reaches: states left
+ * over from other builds are dropped. Full stacks and strength are left to the
+ * defaults, so a buff fully on is { active: true }.
+ */
+export function activeBuffs(selection: BuildSelection): Record<string, BuffState> {
+	const out: Record<string, BuffState> = {};
+	for (const o of buildOptions(selection).options) {
+		const state = selection.buffs?.[o.key];
+		const stacks = activeStacks(o, state);
+		if (stacks <= 0) continue;
+		out[o.key] = { active: true };
+		if (stacks < o.maxStacks) out[o.key].stacks = stacks;
+		if (o.lerp && (state?.lerp ?? 1) < 1) out[o.key].lerp = state!.lerp;
+	}
+	return out;
 }
 
 /** Folds a selection's buffs into the attacker's and the target's stat tables. */

@@ -54,8 +54,55 @@ describe('talents', () => {
 			buildOptions({ talents: { zealot_fanatic_rage: 1, zealot_fanatic_rage_improved: 1 } }).options,
 			'zealot_fanatic_rage_buff'
 		);
-		expect(base.values.conditionalStats).toEqual({ critical_strike_chance: 0.1 });
+		expect(base.values.conditionalStats).toBeUndefined();
+		expect(improved.values.conditionalStats).toEqual({ critical_strike_chance: 0.1 });
 		expect(improved.values.stats).toEqual({ critical_strike_chance: 0.15 });
+	});
+
+	test("Rampage!'s heavy rending needs Channelled Aggression", () => {
+		const buffs = { 'talent:broker_punk_rage_stance': { active: true } };
+		const base = resolveBuild({ talents: { broker_ability_punk_rage: 1 }, buffs }).stats;
+		const sub = resolveBuild({ talents: { broker_ability_punk_rage: 1, broker_ability_punk_rage_sub_1: 1 }, buffs }).stats;
+		expect(base.melee_power_level_modifier).toBeCloseTo(1.35);
+		expect(base.melee_heavy_rending_multiplier).toBeUndefined();
+		expect(sub.melee_power_level_modifier).toBeCloseTo(1.35);
+		expect(sub.melee_heavy_rending_multiplier).toBeGreaterThan(0);
+	});
+
+	test('Maxed Out Chems raises Chemical Dependency to 4 stacks, in either order', () => {
+		const [enhanced, maxed] = ['broker_keystone_chemical_dependency_sub_1', 'broker_keystone_chemical_dependency_sub_3'];
+		const buff = 'broker_keystone_chemical_dependency_stack';
+		const at = (...ids: string[]) => option(buildOptions({ talents: Object.fromEntries(ids.map((id) => [id, 1])) }).options, buff);
+		expect(at(enhanced).maxStacks).toBe(3);
+		for (const o of [at(enhanced, maxed), at(maxed, enhanced)]) {
+			expect(o.maxStacks).toBe(4);
+			expect(o.source.name).toBe('Chem Enhanced');
+		}
+		// Without Chem Enhanced's crit chance the stacks change no damage.
+		expect(at(maxed)).toBeUndefined();
+	});
+
+	test('Toxin Mania stacks 3 times, to +15%', () => {
+		const talents = { broker_passive_damage_after_toxined_enemies: 1 };
+		const key = 'talent:broker_passive_damage_after_toxined_enemies';
+		const at = (stacks: number) => resolveBuild({ talents, buffs: { [key]: { stacks } } }).stats.damage;
+		expect(at(1)).toBeCloseTo(1.05);
+		expect(at(3)).toBeCloseTo(1.15);
+		expect(at(9)).toBeCloseTo(1.15);
+	});
+
+	test('stats the game works out as it runs go up to what their talents say', () => {
+		const at = (id: string, stat: string, buff = id, lerp = 1) =>
+			resolveBuild({ talents: { [id]: 1 }, buffs: { [`talent:${buff}`]: { active: true, lerp } } }).stats[stat];
+		// Hive City Brawler.
+		expect(at('broker_passive_dr_damage_tradeoff_on_stamina', 'melee_damage')).toBeCloseTo(1.2);
+		expect(at('broker_passive_dr_damage_tradeoff_on_stamina', 'melee_damage', undefined, 0.5)).toBeCloseTo(1.1);
+		// Unload: 2%, and 2% for each tenth of the magazine.
+		expect(at('broker_passive_damage_on_reload', 'ranged_damage', 'broker_passive_damage_on_reload_buff')).toBeCloseTo(1.22);
+		// Resolute.
+		expect(at('dauntless_passive_melee_faith_scaling', 'damage')).toBeCloseTo(1.15);
+		// Retribution Conduit: 10%, and 5% for each of 3 charges.
+		expect(at('cryptic_damage_vs_electrocuted_scaling_on_charge', 'damage_vs_electrocuted')).toBeCloseTo(1.25);
 	});
 
 	test('lerped stats follow the lerp slider', () => {

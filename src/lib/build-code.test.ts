@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { BLESSINGS, PERKS, markBlessings } from './buffs.js';
-import { REGISTRY, WIDTHS, decodeBuild, encodeBuild, type CodeRegistry, type Loadout } from './build-code.js';
+import { BLESSINGS, PERKS, TALENT_ARCHETYPES, archetypeTalents, buildOptions, markBlessings } from './buffs.js';
+import { REGISTRY, WIDTHS, decodeBuild, encodeBuild, type CodeRegistry, type CodedBuild, type Loadout } from './build-code.js';
 import { CALCULATOR_MARKS, defaultState } from './calculator-state.js';
-import { loadoutFromCode, loadoutOf, loadProfiles, saveProfile, saveProfiles } from './calculator-profiles.js';
+import { buildCode, loadoutFromCode, loadoutOf, loadProfiles, saveProfile, saveProfiles, withLoadout } from './calculator-profiles.js';
 import { TREE_ARCHETYPES, talentTree } from './talent-tree.js';
 import { weaponStatIds } from './weapon-stats.js';
 
@@ -27,8 +27,11 @@ const sample = (): Loadout => {
 	};
 };
 
+/** sample()'s code as version 1 wrote it, before codes held buffs. */
+const V1_CODE = 'AWTAAAAAQAKAAAAAAQloPJYCggUjHg';
+
 /** Tree order is the registry's after a round trip: compare as sets. */
-const normal = (l: Loadout) => ({ ...l, tree: [...l.tree].sort() });
+const normal = (l: CodedBuild) => ({ ...l, tree: [...l.tree].sort() });
 
 describe('registry', () => {
 	test('holds everything the calculator offers', () => {
@@ -40,6 +43,12 @@ describe('registry', () => {
 			const ids = talentTree(a)!.nodes.filter((n) => n.type !== 'start').map((n) => n.id);
 			expect(REGISTRY.nodes[a], `run bun scripts/build-code-registry.ts`).toEqual(expect.arrayContaining(ids));
 		}
+		const toggles = [
+			...TALENT_ARCHETYPES.map((a) => ({ talents: Object.fromEntries(archetypeTalents(a).map(([id]) => [id, 1])) })),
+			...Object.keys(BLESSINGS).map((id) => ({ blessings: [{ id, rank: 4 }] }))
+		].flatMap((s) => buildOptions(s).options.filter((o) => o.toggle));
+		expect(REGISTRY.buffs).toEqual(expect.arrayContaining(toggles.map((o) => o.key)));
+		for (const o of toggles) expect(o.maxStacks).toBeLessThan(2 ** WIDTHS.stacks);
 		for (const m of CALCULATOR_MARKS) expect(REGISTRY.stats[m]).toEqual(expect.arrayContaining(weaponStatIds(m)!));
 	});
 
@@ -51,6 +60,7 @@ describe('registry', () => {
 		for (const ids of Object.values(REGISTRY.stats)) fits(ids.length, WIDTHS.statCount);
 		fits(REGISTRY.perks.length, WIDTHS.perk);
 		fits(REGISTRY.blessings.length, WIDTHS.blessing);
+		fits(REGISTRY.buffs.length, WIDTHS.buff);
 	});
 });
 
@@ -60,7 +70,7 @@ describe('build codes', () => {
 		const code = encodeBuild(l);
 		expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
 		expect(code.length).toBeLessThan(50);
-		expect(normal(decodeBuild(code)!)).toEqual(normal(l));
+		expect(normal(decodeBuild(code)!)).toEqual(normal({ ...l, buffs: {} }));
 	});
 
 	test('a full thirty-point build stays short', () => {
@@ -74,12 +84,43 @@ describe('build codes', () => {
 	test('stats all at the cap take one bit', () => {
 		const d = loadoutOf(defaultState());
 		expect(encodeBuild(d).length).toBeLessThan(encodeBuild({ ...d, stats: { ...d.stats, combatsword_p1_m1_dps_stat: 79 } }).length);
-		expect(decodeBuild(encodeBuild(d))).toEqual(d);
+		expect(decodeBuild(encodeBuild(d))).toEqual({ ...d, buffs: {} });
+	});
+
+	test('a code switches on the buffs that were on, at most two to four characters each', () => {
+		const id = 'weapon_trait_bespoke_bolter_p1_targets_receive_rending_debuff';
+		const state = withLoadout(defaultState(), {
+			...loadoutOf(defaultState()),
+			weapon: 'bolter_p1_m1',
+			stats: {},
+			blessings: [{ id, rank: 4 }]
+		});
+		const key = buildOptions({ blessings: state.blessings }).options.find((o) => o.buff === 'rending_debuff')!.key;
+		const at = (buffs: typeof state.buffs) => buildCode({ ...state, buffs });
+		const load = (code: string, onto = defaultState()) => withLoadout(onto, loadoutFromCode(code)!).buffs;
+
+		const full = at({ [key]: { active: true, stacks: 16 } });
+		expect(load(full)).toEqual({ [key]: { active: true } });
+		expect(full.length - at({}).length).toBeLessThanOrEqual(2);
+		const partly = at({ [key]: { active: true, stacks: 5 } });
+		expect(load(partly)).toEqual({ [key]: { active: true, stacks: 5 } });
+		expect(partly.length - at({}).length).toBeLessThanOrEqual(4);
+
+		// States of buffs the build lacks or has off stay out, and loading replaces the states there.
+		expect(at({ [key]: { active: false, stacks: 0 }, 'talent:veteran_improved_tag_debuff': { active: true } })).toBe(at({}));
+		expect(load(at({}), { ...state, buffs: { [key]: { active: true } } })).toEqual({});
+	});
+
+	test('a version 1 code still loads, and leaves the buffs as they are', () => {
+		const l = loadoutFromCode(V1_CODE)!;
+		expect(normal(l)).toEqual(normal(sample()));
+		const buffs = { 'talent:x': { active: true } };
+		expect(withLoadout({ ...defaultState(), buffs }, l).buffs).toEqual(buffs);
 	});
 
 	test("Dauntless's slot choices survive", () => {
 		const l = { ...loadoutOf(defaultState()), archetype: 'dauntless', tree: [`${choiceNodes[0]}:1`, `${choiceNodes[1]}:0`] };
-		expect(normal(decodeBuild(encodeBuild(l))!)).toEqual(normal(l));
+		expect(normal(decodeBuild(encodeBuild(l))!)).toEqual(normal({ ...l, buffs: {} }));
 	});
 
 	test('garbage is not a code', () => {
@@ -95,7 +136,7 @@ describe('build codes', () => {
 		const l = { ...sample(), perks: [{ id: REGISTRY.perks[2], tier: 2 }] };
 		l.tree = l.tree.filter((id) => old.nodes.veteran.includes(id));
 		const code = encodeBuild(l, old);
-		expect(normal(decodeBuild(code, REGISTRY)!)).toEqual(normal(l));
+		expect(normal(decodeBuild(code, REGISTRY)!)).toEqual(normal({ ...l, buffs: {} }));
 	});
 
 	test('decoding sanitizes: orphans load, what the weapon cannot roll goes', () => {

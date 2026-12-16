@@ -59,8 +59,18 @@ interface RawTalent {
 	icon?: string;
 	format_values?: Record<string, FormatValue>;
 	special_rules: string[] | Record<string, never>;
-	// gate: set when the link ties the talent to part of the buff.
-	buffs: { name: string; via: string; gate?: Gate }[] | Record<string, never>;
+	buffs: RawLink[] | Record<string, never>;
+}
+
+interface RawLink {
+	name: string;
+	via: string;
+	/** Set when the link ties the talent to part of the buff. */
+	gate?: Gate;
+	/** The parts of the buff only other talents turn on. */
+	without?: Gate;
+	/** The talent raises the buff's max stacks to this. */
+	max_stacks?: number;
 }
 
 interface RawNode {
@@ -184,11 +194,17 @@ function gated(stats: Stats | undefined, gate: true | Record<string, true> | und
 	return gate === true ? stats : Object.fromEntries(Object.entries(stats).filter(([s]) => gate[s]));
 }
 
-function pickBuff(name: string, via: string, gate: Gate | undefined) {
+/** The stats less those `without` names. */
+function ungated(stats: Stats | undefined, without: true | Record<string, true> | undefined): Stats | undefined {
+	if (!without || !stats || Array.isArray(stats)) return stats;
+	return without === true ? undefined : Object.fromEntries(Object.entries(stats).filter(([s]) => !without[s]));
+}
+
+function pickBuff({ name, via, gate, without, max_stacks }: RawLink) {
 	const b = raw.buffs[name];
 	const fields: Record<string, Stats> = {};
 	for (const [field, key] of Object.entries(STAT_FIELDS) as [StatField, string][]) {
-		const stats = pickStats(gate ? gated(b[field], gate[field]) : b[field]);
+		const stats = pickStats(gate ? gated(b[field], gate[field]) : ungated(b[field], without?.[field]));
 		if (stats) fields[key] = stats;
 	}
 	const tiers = list(gate ? [] : (b.talent_overrides as never[]))
@@ -202,20 +218,23 @@ function pickBuff(name: string, via: string, gate: Gate | undefined) {
 		})
 		.filter((t) => Object.keys(t).length);
 	const multiplied = list(gate ? [] : b.stat_buff_multipliers).filter(
-		(s) => category(s) && category(s) !== 'enemyDamageTaken'
+		// Only stats kept above: a multiplier of a stat that isn't scales nothing.
+		(s) => Object.values(fields).some((stats) => s in stats) && category(s) !== 'enemyDamageTaken'
 	);
 	const keywords = (
 		gate
 			? gate.conditional_keywords
 				? list(b.conditional_keywords)
 				: []
-			: [...list(b.keywords), ...list(b.conditional_keywords), ...list(b.proc_keywords)]
+			: [...list(b.keywords), ...(without?.conditional_keywords ? [] : list(b.conditional_keywords)), ...list(b.proc_keywords)]
 	).filter((k) => DAMAGE_KEYWORDS.has(k));
 
 	const effect = EFFECT_BUFFS[name];
 	if (effect) return { name, via, keywords: [effect] };
 
-	if (!Object.keys(fields).length && !tiers.length && !multiplied.length && !keywords.length) return undefined;
+	// A talent that only raises the max stacks still changes the buff.
+	if (!Object.keys(fields).length && !tiers.length && !multiplied.length && !keywords.length)
+		return max_stacks === undefined ? undefined : { name, via, maxStacks: max_stacks };
 
 	for (const stats of [...Object.values(fields), ...tiers.flatMap((t) => Object.values(t))])
 		for (const stat of Object.keys(stats)) usedStats.add(stat);
@@ -230,7 +249,7 @@ function pickBuff(name: string, via: string, gate: Gate | undefined) {
 		// Stats a function scales at runtime (by stamina, stacks and so on).
 		scaledStats: multiplied.length ? multiplied.sort() : undefined,
 		keywords: keywords.length ? keywords.sort() : undefined,
-		maxStacks: b.max_stacks,
+		maxStacks: max_stacks ?? b.max_stacks,
 		duration: b.duration ?? b.active_duration,
 		cooldown: b.cooldown_duration,
 		procEvents: procEvents.length ? procEvents : undefined,
@@ -302,7 +321,7 @@ const counts: Record<string, number> = {};
 for (const [archetype, { nodes, talents: defs }] of Object.entries(raw.archetypes)) {
 	for (const [name, t] of Object.entries(defs)) {
 		const buffs = list(t.buffs)
-			.map((b) => pickBuff(b.name, b.via, WHOLE_BUFFS[name]?.includes(b.name) ? undefined : b.gate))
+			.map((b) => pickBuff(WHOLE_BUFFS[name]?.includes(b.name) ? { ...b, gate: undefined } : b))
 			.filter((b) => b !== undefined);
 		if (!buffs.length) continue;
 		const node = nodes.find((n) => n.talent === name)!;

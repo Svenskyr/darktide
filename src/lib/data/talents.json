@@ -688,20 +688,6 @@
 			},
 			"buffs": [
 				{
-					"name": "adamant_forceful_stacks",
-					"via": "adamant_forceful",
-					"conditionalStats": {
-						"ranged_attack_speed": 0.025
-					},
-					"maxStacks": 10,
-					"duration": 5,
-					"procEvents": [
-						"on_combat_ability",
-						"on_player_hit_received"
-					],
-					"conditional": true
-				},
-				{
 					"name": "adamant_forceful_offensive",
 					"via": "adamant_forceful_stacks",
 					"stats": {
@@ -797,20 +783,6 @@
 				"low_stacks": "0"
 			},
 			"buffs": [
-				{
-					"name": "adamant_forceful_stacks",
-					"via": "adamant_forceful_stagger",
-					"conditionalStats": {
-						"ranged_attack_speed": 0.025
-					},
-					"maxStacks": 10,
-					"duration": 5,
-					"procEvents": [
-						"on_combat_ability",
-						"on_player_hit_received"
-					],
-					"conditional": true
-				},
 				{
 					"name": "adamant_forceful_offensive",
 					"via": "adamant_forceful_stacks",
@@ -1593,36 +1565,6 @@
 			],
 			"buffs": [
 				{
-					"name": "broker_focus_stance",
-					"via": "talent",
-					"conditionalStats": {
-						"ranged_rending_multiplier": 0.15
-					},
-					"maxStacks": 1,
-					"duration": 10,
-					"procEvents": [
-						"on_hit",
-						"on_kill",
-						"on_minion_death"
-					],
-					"conditional": true
-				},
-				{
-					"name": "broker_focus_stance_improved",
-					"via": "talent",
-					"conditionalStats": {
-						"ranged_rending_multiplier": 0.15
-					},
-					"maxStacks": 1,
-					"duration": 10,
-					"procEvents": [
-						"on_hit",
-						"on_kill",
-						"on_minion_death"
-					],
-					"conditional": true
-				},
-				{
 					"name": "broker_focus_sub_2_damage",
 					"via": "broker_focus_stance",
 					"stats": {
@@ -1729,9 +1671,6 @@
 					"stats": {
 						"melee_attack_speed": 0.2,
 						"melee_power_level_modifier": 0.35
-					},
-					"conditionalStats": {
-						"melee_heavy_rending_multiplier": 0.25
 					},
 					"maxStacks": 1,
 					"duration": 10,
@@ -1909,60 +1848,14 @@
 			},
 			"buffs": [
 				{
-					"name": "broker_keystone_adrenaline_junkie_stack",
-					"via": "broker_keystone_adrenaline_junkie",
-					"stats": {
-						"critical_strike_chance": 0.1
-					},
-					"scaledStats": [
-						"critical_strike_chance"
-					],
-					"maxStacks": 30,
-					"duration": 2
-				},
-				{
 					"name": "broker_keystone_adrenaline_junkie_proc",
 					"via": "broker_keystone_adrenaline_junkie_stack",
 					"stats": {
 						"melee_attack_speed": 0.1,
 						"melee_damage": 0.25
 					},
-					"conditionalStats": {
-						"critical_strike_chance": 0.1
-					},
 					"maxStacks": 1,
 					"duration": 10
-				}
-			]
-		},
-		"broker_keystone_chemical_dependency": {
-			"archetype": "broker",
-			"node": "keystone",
-			"maxPoints": 1,
-			"name": "Chemical Dependency",
-			"description": "Using a Stimm grants you a Stack of Dependency for 90 seconds.\n\n• Stacks 3 times.\n• Stacks can be refreshed during active duration, and are dropped one by one.\n\nPer Stack gain:\n• +10% Ability Cooldown Reduction.",
-			"locKey": "loc_talent_broker_keystone_chemical_dependency",
-			"descKey": "loc_talent_broker_keystone_chemical_dependency_desc",
-			"formatValues": {
-				"cooldown_reduction": "+10%",
-				"dependency": {
-					"loc": "loc_term_glossary_chemical_dependency"
-				},
-				"duration": "90",
-				"max_stacks": "3"
-			},
-			"buffs": [
-				{
-					"name": "broker_keystone_chemical_dependency_stack",
-					"via": "broker_keystone_chemical_dependency",
-					"conditionalStats": {
-						"critical_strike_chance": 0.05
-					},
-					"scaledStats": [
-						"critical_strike_chance"
-					],
-					"maxStacks": 3,
-					"duration": 90
 				}
 			]
 		},
@@ -1996,6 +1889,36 @@
 					},
 					"maxStacks": 3,
 					"duration": 90
+				}
+			]
+		},
+		"broker_keystone_chemical_dependency_sub_3": {
+			"archetype": "broker",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"parent": {
+				"id": "broker_keystone_chemical_dependency",
+				"name": "Chemical Dependency"
+			},
+			"name": "Maxed Out Chems",
+			"description": "• Duration of Dependency Stacks reduced from 90 to 60 seconds.\n\n• Max Stacks are increased from 3 to 4.",
+			"locKey": "loc_talent_broker_keystone_chemical_dependency_sub_3",
+			"descKey": "loc_talent_broker_keystone_chemical_dependency_sub_3_desc",
+			"formatValues": {
+				"dependency": {
+					"loc": "loc_term_glossary_chemical_dependency"
+				},
+				"duration": "60",
+				"max_stacks": "4"
+			},
+			"specialRules": [
+				"broker_keystone_chemical_dependency_sub_3_duration"
+			],
+			"buffs": [
+				{
+					"name": "broker_keystone_chemical_dependency_stack",
+					"via": "description",
+					"maxStacks": 4
 				}
 			]
 		},
@@ -2130,7 +2053,7 @@
 					"conditionalStats": {
 						"damage": 0.05
 					},
-					"maxStacks": 1,
+					"maxStacks": 3,
 					"conditional": true
 				}
 			]
@@ -2154,7 +2077,13 @@
 					"name": "broker_passive_damage_on_reload_buff",
 					"via": "broker_passive_damage_on_reload",
 					"stats": {
-						"ranged_damage": 1
+						"ranged_damage": 0.02
+					},
+					"lerpedStats": {
+						"ranged_damage": {
+							"max": 0.2,
+							"min": 0
+						}
 					},
 					"maxStacks": 1,
 					"duration": 7,
@@ -2225,12 +2154,12 @@
 				{
 					"name": "broker_passive_dr_damage_tradeoff_on_stamina",
 					"via": "passive",
-					"stats": {
-						"melee_damage": 1
-					},
-					"scaledStats": [
-						"melee_damage"
-					]
+					"lerpedStats": {
+						"melee_damage": {
+							"max": 0.2,
+							"min": 0
+						}
+					}
 				}
 			]
 		},
@@ -2550,11 +2479,8 @@
 					"via": "talent",
 					"stats": {
 						"melee_damage": 0.3,
-						"melee_rending_multiplier": 1
+						"melee_rending_multiplier": 0.5
 					},
-					"scaledStats": [
-						"melee_rending_multiplier"
-					],
 					"maxStacks": 1,
 					"duration": 10,
 					"procEvents": [
@@ -2666,11 +2592,14 @@
 					"name": "cryptic_damage_vs_electrocuted_scaling_on_charge",
 					"via": "passive",
 					"stats": {
-						"damage_vs_electrocuted": 1
+						"damage_vs_electrocuted": 0.1
 					},
-					"scaledStats": [
-						"damage_vs_electrocuted"
-					]
+					"lerpedStats": {
+						"damage_vs_electrocuted": {
+							"max": 0.15,
+							"min": 0
+						}
+					}
 				}
 			]
 		},
@@ -2742,10 +2671,6 @@
 					"stats": {
 						"damage": 0.025
 					},
-					"conditionalStats": {
-						"critical_strike_chance": 0.015,
-						"melee_attack_speed": 0.015
-					},
 					"maxStacks": 6,
 					"conditional": true
 				}
@@ -2780,6 +2705,32 @@
 					},
 					"maxStacks": 6,
 					"conditional": true
+				}
+			]
+		},
+		"cryptic_dissector_max_stacks": {
+			"archetype": "cryptic",
+			"node": "keystone_modifier",
+			"maxPoints": 1,
+			"parent": {
+				"id": "cryptic_dissector",
+				"name": "Flensing Protocols"
+			},
+			"name": "Honed Dissector",
+			"description": "• Increase Max Stacks to 8.",
+			"locKey": "loc_talent_cryptic_dissector_max_stacks",
+			"descKey": "loc_talent_cryptic_dissector_max_stacks_desc",
+			"formatValues": {
+				"max_stacks": "8"
+			},
+			"specialRules": [
+				"cryptic_dissector_extra_max_stacks"
+			],
+			"buffs": [
+				{
+					"name": "cryptic_dissector_stack",
+					"via": "special_rule:cryptic_dissector_extra_max_stacks",
+					"maxStacks": 8
 				}
 			]
 		},
@@ -3127,39 +3078,6 @@
 						"ranged_damage_vs_monsters": 0.25,
 						"ranged_damage_vs_ogryn": 0.25
 					}
-				}
-			]
-		},
-		"cryptic_redline": {
-			"archetype": "cryptic",
-			"node": "keystone",
-			"maxPoints": 1,
-			"name": "Redline Capacitors",
-			"description": "Spending or gaining a Combat Ability charge grants you for 12 seconds:\n• +5% Capacitance generation and\n• +5% Toughness Damage Reduction.\n\n• Stacks 4 times.\n• Stacks decay one at a time.\n\n• +1 Max Ability Charges.",
-			"locKey": "loc_talent_cryptic_power_generation",
-			"descKey": "loc_talent_cryptic_redline_charge_stacking_clarified_desc",
-			"formatValues": {
-				"capacitance": "+5%",
-				"capacitance_keyword": {
-					"loc": "loc_talent_cryptic_power_keyword"
-				},
-				"duration": "12",
-				"max_charges": "+1",
-				"max_stacks": "4",
-				"tdr": "+5%"
-			},
-			"buffs": [
-				{
-					"name": "cryptic_redline",
-					"via": "passive",
-					"conditionalStats": {
-						"rending_multiplier": 0.15
-					},
-					"procEvents": [
-						"on_combat_ability_charge_consumed",
-						"on_combat_ability_charge_replenished"
-					],
-					"conditional": true
 				}
 			]
 		},
@@ -3557,39 +3475,6 @@
 				}
 			]
 		},
-		"dauntless_keystone_radiance": {
-			"archetype": "dauntless",
-			"node": "keystone",
-			"maxPoints": 1,
-			"name": "God Emperor's Beacon",
-			"description": "Performing Staggering Attacks or blocking an attack grants 1 stacks of Radiance. Radiance grants 1% Damage Resistance and 1.5% Faith Regeneration Speed for 8s, stacking up to 25 times.\n\nAt maximum stacks, spending 15 or more Faith consumes 25 stacks and causes you to Radiate, pushing nearby enemies and granting you 50% Impact and 50% Cleave for 8s.",
-			"locKey": "loc_dauntless_keystone_radiance_name",
-			"descKey": "loc_dauntless_keystone_radiance_alt_desc_02",
-			"icon": "content/ui/textures/icons/talents/dauntless/dauntless_keystone_radiance_base",
-			"formatValues": {
-				"cleave": "50%",
-				"damage_resistance": "1%",
-				"duration": "8",
-				"impact": "50%",
-				"impact_duration": "8",
-				"max_stacks": "25",
-				"resource_regen": "1.5%",
-				"resource_threshold": "15",
-				"stacks": "1",
-				"stacks_consumed": "25"
-			},
-			"buffs": [
-				{
-					"name": "dauntless_keystone_radiance_stack",
-					"via": "dauntless_keystone_radiance",
-					"conditionalStats": {
-						"damage_vs_burning": 0.005
-					},
-					"maxStacks": 26,
-					"conditional": true
-				}
-			]
-		},
 		"dauntless_keystone_radiance_attack_speed": {
 			"archetype": "dauntless",
 			"node": "keystone_modifier",
@@ -3947,12 +3832,12 @@
 				{
 					"name": "dauntless_passive_melee_faith_scaling",
 					"via": "passive",
-					"stats": {
-						"damage": 1
-					},
-					"scaledStats": [
-						"damage"
-					]
+					"lerpedStats": {
+						"damage": {
+							"max": 0.15,
+							"min": 0
+						}
+					}
 				}
 			]
 		},
@@ -5202,12 +5087,6 @@
 					},
 					"lerpedStats": {
 						"damage": {
-							"max": 0.3,
-							"min": 0
-						}
-					},
-					"conditionalLerpedStats": {
-						"finesse_modifier_bonus": {
 							"max": 0.3,
 							"min": 0
 						}
@@ -7271,9 +7150,6 @@
 					"via": "zealot_fanatic_rage",
 					"stats": {
 						"critical_strike_chance": 0.15
-					},
-					"conditionalStats": {
-						"critical_strike_chance": 0.1
 					},
 					"maxStacks": 1,
 					"duration": 8,

@@ -17,6 +17,9 @@
 --     ability actions add are tied to their talents);
 --   - its description quoting the buff's numbers (how talents that upgrade
 --     another buff through a special rule are tied to it).
+--
+-- A part of a buff that only a special rule turns on goes to the talents with
+-- that rule alone: Rampage!'s heavy rending is Channelled Aggression's.
 
 local root = assert(arg[1], "usage: luajit talents.lua <Darktide-Source-Code dir>")
 
@@ -47,12 +50,70 @@ end)
 -- buff_settings gets breed names from the breed files (see lib.lua).
 local BUFF_SETTINGS = lib.patch_buff_settings_breeds()
 
+local TalentSettings = require("scripts/settings/talent/talent_settings")
 local ArchetypeTalents = require("scripts/settings/ability/archetype_talents/archetype_talents")
 local BuffTemplates = require("scripts/settings/buff/buff_templates")
 
 local function is_table(v)
 	return type(v) == "table" and not is_stub(v)
 end
+
+-- Stats whose value a multiplier function works out as the game runs, so the
+-- template's own value is a placeholder (often 1, which would read as +100%).
+-- Read from each function: the stat is always worth base, and up to extra
+-- more. The calculator gets extra as a lerped stat, for its slider.
+local broker, cryptic, dauntless = TalentSettings.broker, TalentSettings.cryptic, TalentSettings.dauntless
+local on_reload = broker.broker_passive_damage_on_reload
+local on_charge = cryptic.cryptic_damage_vs_electrocuted_scaling_on_charge
+local RUNTIME_STATS = {
+	-- Hive City Brawler: by spent stamina.
+	broker_passive_dr_damage_tradeoff_on_stamina = {
+		melee_damage = { base = 0, extra = broker.broker_passive_dr_damage_tradeoff_on_stamina.damage_multiplier },
+	},
+	-- Unload: by the share of the magazine spent.
+	broker_passive_damage_on_reload_buff = {
+		ranged_damage = {
+			base = on_reload.base_damage,
+			extra = on_reload.damage_per_ammo_stage / on_reload.ammo_percentage_per_stage,
+		},
+	},
+	-- Retribution Conduit: by ability charges held, of the 3 every ability has
+	-- before talents that add more.
+	cryptic_damage_vs_electrocuted_scaling_on_charge = {
+		damage_vs_electrocuted = {
+			base = on_charge.base_damage_vs_electrocuted,
+			extra = on_charge.damage_per_charge * cryptic.discharge_ability.max_charges,
+		},
+	},
+	-- Chordclaw Strike: a constant.
+	cryptic_chordclaw = {
+		melee_rending_multiplier = { base = cryptic.chordclaw_ability.rending, extra = 0 },
+	},
+	-- Resolute: by current Faith.
+	dauntless_passive_melee_faith_scaling = {
+		damage = { base = 0, extra = dauntless.dauntless_passive_melee_faith_scaling.damage },
+	},
+}
+
+-- Buffs that count something themselves rather than stack: the most they count.
+local toxined = broker.broker_passive_damage_after_toxined_enemies
+local COUNTED_STACKS = {
+	-- Toxin Mania: toxined enemies nearby.
+	broker_passive_damage_after_toxined_enemies = math.floor(toxined.max_increase / toxined.damage_per_stack + 0.5),
+}
+
+-- Special rules that raise a buff's max stacks (add_max_stacks in its
+-- start_func), and what to.
+local dissector = cryptic.dissector
+local RULE_MAX_STACKS = {
+	-- Maxed Out Chems.
+	broker_keystone_chemical_dependency_sub_3_duration = {
+		broker_keystone_chemical_dependency_stack = broker.broker_keystone_chemical_dependency.sub_3_max_stacks,
+	},
+	cryptic_dissector_extra_max_stacks = {
+		cryptic_dissector_stack = dissector.max_stacks + dissector.extra_max_stacks,
+	},
+}
 
 -- Strings in a value for which match(s) is true: in tables (to max_depth), and
 -- in functions' constants, nested functions and upvalues. Large tables
@@ -263,6 +324,19 @@ local function rule_gates(template)
 			gate(function_source(template[func_field]), field)
 		end
 	end
+	-- Multipliers that are 0 without the rule.
+	if is_table(template.stat_buff_multipliers) then
+		for stat, f in pairs(template.stat_buff_multipliers) do
+			local src = type(f) == "function" and function_source(f) or ""
+			if src:find("and 1 or 0") or src:find("if not template_data%.[%w_]+ then%s+return 0") then
+				for _, field in ipairs({ "stat_buffs", "conditional_stat_buffs" }) do
+					if is_table(template[field]) and template[field][stat] ~= nil then
+						gate(src, field, stat)
+					end
+				end
+			end
+		end
+	end
 	if is_table(template.conditional_stat_buffs_funcs) then
 		for stat, f in pairs(template.conditional_stat_buffs_funcs) do
 			if type(f) == "function" then
@@ -315,7 +389,7 @@ local function plain(v)
 	return v
 end
 
-local function dump_buff(template)
+local function dump_buff(name, template)
 	local out = {}
 	for _, field in ipairs(STAT_FIELDS) do
 		if template[field] ~= nil and not is_stub(template[field]) then
@@ -327,9 +401,22 @@ local function dump_buff(template)
 			out[field] = true
 		end
 	end
-	if is_table(template.stat_buff_multipliers) then
-		out.stat_buff_multipliers = sorted_keys(template.stat_buff_multipliers)
+	local multiplied = {}
+	for _, stat in ipairs(is_table(template.stat_buff_multipliers) and sorted_keys(template.stat_buff_multipliers) or {}) do
+		if not (RUNTIME_STATS[name] and RUNTIME_STATS[name][stat]) then
+			multiplied[#multiplied + 1] = stat
+		end
 	end
+	out.stat_buff_multipliers = multiplied[1] and multiplied or nil
+	for stat, range in pairs(RUNTIME_STATS[name] or {}) do
+		assert(out.stat_buffs and out.stat_buffs[stat], name .. " no longer has " .. stat)
+		out.stat_buffs[stat] = range.base ~= 0 and range.base or nil
+		if range.extra ~= 0 then
+			out.lerped_stat_buffs = out.lerped_stat_buffs or {}
+			out.lerped_stat_buffs[stat] = { min = 0, max = range.extra }
+		end
+	end
+	out.max_stacks = COUNTED_STACKS[name] or out.max_stacks
 	return out
 end
 
@@ -552,10 +639,40 @@ local function talent_buffs(talent_name, talent)
 		end
 	end
 
+	local has_rule = {}
+	for _, rule in ipairs(special_rules(talent)) do
+		has_rule[rule] = true
+	end
+
 	local out = {}
 	for _, entry in ipairs(order) do
 		used_buffs[entry.name] = true
-		out[#out + 1] = { name = entry.name, via = entry.via, gate = entry.gate }
+		-- What only rules the talent lacks turn on is not its part, unless a
+		-- gate says which part is.
+		local without
+		if not entry.gate then
+			for rule, fields in pairs(rule_gates(BuffTemplates[entry.name]) or {}) do
+				if not has_rule[rule] then
+					without = without or {}
+					for field, stats in pairs(fields) do
+						if stats == true or without[field] == true then
+							without[field] = true
+						else
+							without[field] = without[field] or {}
+							for stat in pairs(stats) do
+								without[field][stat] = true
+							end
+						end
+					end
+				end
+			end
+		end
+		local max_stacks
+		for rule in pairs(has_rule) do
+			max_stacks = max_stacks or (RULE_MAX_STACKS[rule] or {})[entry.name]
+		end
+		out[#out + 1] =
+			{ name = entry.name, via = entry.via, gate = entry.gate, without = without, max_stacks = max_stacks }
 	end
 	return out
 end
@@ -605,7 +722,7 @@ end
 
 local buffs = {}
 for name in pairs(used_buffs) do
-	buffs[name] = dump_buff(BuffTemplates[name])
+	buffs[name] = dump_buff(name, BuffTemplates[name])
 end
 
 local BuffSettings = require(BUFF_SETTINGS)

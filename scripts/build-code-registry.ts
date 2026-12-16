@@ -1,6 +1,6 @@
 // Updates src/lib/data/build-code-registry.json: the lists build codes
 // (src/lib/build-code.ts) number classes, tree nodes, weapon marks, stats,
-// perks and blessings by. Run it after regenerating any of their data:
+// perks, blessings and buffs by. Run it after regenerating any of their data:
 //
 //   bun scripts/build-code-registry.ts
 //
@@ -8,7 +8,7 @@
 // from it stay, so every code made before still reads the same. Never edit
 // the file by hand to reorder or remove an entry.
 
-import { BLESSINGS, PERKS } from '../src/lib/buffs.js';
+import { BLESSINGS, PERKS, TALENTS, buildOptions } from '../src/lib/buffs.js';
 import { CALCULATOR_MARKS } from '../src/lib/calculator-state.js';
 import { TREE_ARCHETYPES, talentTree } from '../src/lib/talent-tree.js';
 import { weaponStatIds } from '../src/lib/weapon-stats.js';
@@ -39,6 +39,14 @@ function growEach(old: Record<string, string[]> | undefined, keys: Iterable<stri
 	return out;
 }
 
+/** Every buff the user can switch. Talents go in together, as modifiers can be what gives a buff its effect. */
+const toggles = [
+	...buildOptions({ talents: Object.fromEntries(Object.keys(TALENTS).map((id) => [id, 1])) }).options,
+	...Object.keys(BLESSINGS).flatMap((id) => buildOptions({ blessings: [{ id, rank: 4 }] }).options)
+]
+	.filter((o) => o.toggle)
+	.map((o) => o.key);
+
 const archetypes = grow(old.archetypes, TREE_ARCHETYPES);
 const marks = grow(old.marks, CALCULATOR_MARKS);
 const registry: CodeRegistry = {
@@ -51,7 +59,8 @@ const registry: CodeRegistry = {
 	marks,
 	stats: growEach(old.stats, CALCULATOR_MARKS, (m) => weaponStatIds(m) ?? []),
 	perks: grow(old.perks, Object.keys(PERKS)),
-	blessings: grow(old.blessings, Object.keys(BLESSINGS))
+	blessings: grow(old.blessings, Object.keys(BLESSINGS)),
+	buffs: grow(old.buffs, toggles)
 };
 
 await Bun.write(path, JSON.stringify(registry, null, '\t') + '\n');

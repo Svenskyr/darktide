@@ -3,8 +3,9 @@
 // load like a shared URL, so one saved before a game patch still loads, less
 // whatever the patch took out.
 
-import { decodeBuild, encodeBuild, type Loadout } from './build-code.js';
-import { sanitizeSetup, type CalculatorState } from './calculator-state.js';
+import { activeBuffs } from './buffs.js';
+import { decodeBuild, encodeBuild, type CodedBuild, type Loadout } from './build-code.js';
+import { buildSelection, sanitizeSetup, type CalculatorState, type Setup } from './calculator-state.js';
 
 export interface Profile extends Loadout {
 	id: string;
@@ -32,21 +33,28 @@ export const loadoutOf = (s: Loadout): Loadout =>
 /** A loadout from untrusted input, sanitized as a setup is. */
 export const sanitizeLoadout = (raw: unknown): Loadout => loadoutOf(sanitizeSetup(raw));
 
-/** The state with a loadout put in place; buffs, target and the chain are kept. */
-export const withLoadout = (state: CalculatorState, loadout: Loadout): CalculatorState => ({
+/**
+ * The state with a loadout put in place; target and the chain are kept, and so
+ * are the buffs unless the loadout has its own (a build code's).
+ */
+export const withLoadout = (state: CalculatorState, loadout: CodedBuild): CalculatorState => ({
 	...state,
-	...sanitizeLoadout(loadout)
+	...sanitizeLoadout(loadout),
+	buffs: loadout.buffs ? sanitizeSetup(loadout).buffs : state.buffs
 });
 
 /** Whether a setup's loadout is the same as a profile's. */
 export const sameLoadout = (a: Loadout, b: Loadout) => JSON.stringify(loadoutOf(a)) === JSON.stringify(loadoutOf(b));
 
-export const buildCode = (s: Loadout) => encodeBuild(s);
+/** A setup's code: its loadout and the buffs it has on. */
+export const buildCode = (s: Setup) => encodeBuild({ ...loadoutOf(s), buffs: activeBuffs(buildSelection(s)) });
 
-/** A sanitized loadout from a code, or null for one that isn't a code. */
-export function loadoutFromCode(code: string): Loadout | null {
+/** A sanitized build from a code, or null for one that isn't a code. */
+export function loadoutFromCode(code: string): CodedBuild | null {
 	const raw = decodeBuild(code);
-	return raw && sanitizeLoadout(raw);
+	if (!raw) return null;
+	const loadout = sanitizeLoadout(raw);
+	return raw.buffs ? { ...loadout, buffs: sanitizeSetup(raw).buffs } : loadout;
 }
 
 export function loadProfiles(storage: Pick<Storage, 'getItem'> = localStorage): Profile[] {

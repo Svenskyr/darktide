@@ -93,7 +93,7 @@
 	</form>
 
 	<div class="row">
-		<code class="code" title="Build code: class, talents and weapon">{code}</code>
+		<code class="code" title="Build code: class, talents, weapon and active buffs">{code}</code>
 		<Button variant="outline" size="sm" onclick={copyCode}>{copied ? 'Copied' : 'Copy code'}</Button>
 	</div>
 	<form class="row" onsubmit={(e) => (e.preventDefault(), importCode())}>
