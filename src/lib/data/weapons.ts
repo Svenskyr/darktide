@@ -1237,7 +1237,7 @@ export const WEAPONS: Record<string, Weapon> = {
 			combatsword_p4_m1_first_target_stat: 'First Target',
 			combatsword_p4_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Mobility': 60 }]
+		recommended: [{ 'Cleave Efficiency': 60 }, { 'Mobility': 60 }]
 	},
 	// Not currently a thing.
 	combatsword_p4_m2: {
@@ -1249,7 +1249,7 @@ export const WEAPONS: Record<string, Weapon> = {
 			combatsword_p1_m1_cleave_targets_stat: 'Cleave Targets',
 			combatsword_p1_m1_mobility_stat: 'Mobility',
 		},
-		recommended: [{ 'Mobility': 60 }]
+		recommended: [{ 'Cleave Efficiency': 60 }, { 'Mobility': 60 }]
 	},
 
 	combatsword_shield_p1_m1: {
@@ -1263,7 +1263,7 @@ export const WEAPONS: Record<string, Weapon> = {
 			combatsword_shield_p1_m1_defence_stat: 'Defences',
 			combatsword_shield_p1_m1_first_target_stat: 'First Target',
 		},
-		recommended: [{ 'Defences': 60 }]
+		recommended: [{ 'Cleave Efficiency': 60 }, { 'Defences': 60 }]
 	},
 	combatsword_shield_p1_m2: {
 		family: 'Novitiate Blade and Shield',
@@ -1276,7 +1276,7 @@ export const WEAPONS: Record<string, Weapon> = {
 			combatsword_shield_p1_m2_defence_stat: 'Defences',
 			combatsword_shield_p1_m2_first_target_stat: 'First Target',
 		},
-		recommended: [{ 'Defences': 60 }]
+		recommended: [{ 'Cleave Efficiency': 60 }, { 'Defences': 60 }]
 	},
 
 	ogryn_hammer_2h_p1_m1: {
