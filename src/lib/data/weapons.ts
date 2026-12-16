@@ -1240,17 +1240,17 @@ export const WEAPONS: Record<string, Weapon> = {
 		recommended: [{ 'Cleave Efficiency': 60 }, { 'Mobility': 60 }]
 	},
 	// Not currently a thing.
-	combatsword_p4_m2: {
-		family: 'Novitiate Blade',
-		stats: {
-			combatsword_p1_m1_dps_stat: 'Damage',
-			combatsword_p1_m1_cleave_damage_stat: 'Cleave Damage',
-			combatsword_p1_m1_finesse_stat: 'Finesse',
-			combatsword_p1_m1_cleave_targets_stat: 'Cleave Targets',
-			combatsword_p1_m1_mobility_stat: 'Mobility',
-		},
-		recommended: [{ 'Cleave Efficiency': 60 }, { 'Mobility': 60 }]
-	},
+	// combatsword_p4_m2: {
+	// 	family: 'Novitiate Blade',
+	// 	stats: {
+	// 		combatsword_p1_m1_dps_stat: 'Damage',
+	// 		combatsword_p1_m1_cleave_damage_stat: 'Cleave Damage',
+	// 		combatsword_p1_m1_finesse_stat: 'Finesse',
+	// 		combatsword_p1_m1_cleave_targets_stat: 'Cleave Targets',
+	// 		combatsword_p1_m1_mobility_stat: 'Mobility',
+	// 	},
+	// 	recommended: [{ 'Cleave Efficiency': 60 }, { 'Mobility': 60 }]
+	// },
 
 	combatsword_shield_p1_m1: {
 		family: 'Novitiate Blade and Shield',
@@ -1470,17 +1470,17 @@ export const WEAPONS: Record<string, Weapon> = {
 		recommended: [{ 'Defences': 60 }]
 	},
 	// Not a thing.
-	ogryn_powermaul_p1_m2: {
-		family: 'Power Maul',
-		stats: {
-			ogryn_powermaul_dps_stat: 'Damage',
-			ogryn_powermaul_armor_pierce_stat: 'Penetration',
-			ogryn_powermaul_control_stat: 'Crowd Control',
-			ogryn_powermaul_cleave_damage_stat: 'Cleave Damage',
-			ogryn_powermaul_defence_stat: 'Defences',
-		},
-		recommended: [{ 'Defences': 60 }]
-	},
+	// ogryn_powermaul_p1_m2: {
+	// 	family: 'Power Maul',
+	// 	stats: {
+	// 		ogryn_powermaul_dps_stat: 'Damage',
+	// 		ogryn_powermaul_armor_pierce_stat: 'Penetration',
+	// 		ogryn_powermaul_control_stat: 'Crowd Control',
+	// 		ogryn_powermaul_cleave_damage_stat: 'Cleave Damage',
+	// 		ogryn_powermaul_defence_stat: 'Defences',
+	// 	},
+	// 	recommended: [{ 'Defences': 60 }]
+	// },
 	ogryn_powermaul_p1_m3: {
 		family: 'Power Maul',
 		stats: {
@@ -1779,17 +1779,17 @@ export const WEAPONS: Record<string, Weapon> = {
 	},
 
 	// Not sure what this is. shotgun_p4 is exterminator.
-	shotgun_p3_m1: {
-		family: 'Shotgun',
-		stats: {
-			shotgun_p4_m2_dps_stat: 'Damage',
-			shotgun_p4_m2_power_stat: 'Stopping Power',
-			shotgun_p4_m2_stability_stat: 'Stability',
-			shotgun_p4_m2_ammo_stat: 'Ammo',
-			shotgun_p4_m2_mobility_stat: 'Mobility',
-		},
-		recommended: [{ 'Mobility': 60 }]
-	},
+	// shotgun_p3_m1: {
+	// 	family: 'Shotgun',
+	// 	stats: {
+	// 		shotgun_p4_m2_dps_stat: 'Damage',
+	// 		shotgun_p4_m2_power_stat: 'Stopping Power',
+	// 		shotgun_p4_m2_stability_stat: 'Stability',
+	// 		shotgun_p4_m2_ammo_stat: 'Ammo',
+	// 		shotgun_p4_m2_mobility_stat: 'Mobility',
+	// 	},
+	// 	recommended: [{ 'Mobility': 60 }]
+	// },
 
 	autopistol_p1_m1: {
 		family: 'Shredder Autopistol',
@@ -1928,30 +1928,30 @@ export const WEAPONS: Record<string, Weapon> = {
 	},
 
 	// Not a thing?
-	transonic_knife_p1_m1: {
-		family: 'Transonic Knife',
-		stats: {
-			combatknife_p1_m1_dps_stat: 'Damage',
-			combatknife_p1_m1_armor_pierce_stat: 'Penetration',
-			combatknife_p1_m1_finesse_stat: 'Finesse',
-			combatknife_p1_m1_first_target_stat: 'First Target',
-			combatknife_p1_m1_mobility_stat: 'Mobility',
-		},
-		recommended: []
-	},
+	// transonic_knife_p1_m1: {
+	// 	family: 'Transonic Knife',
+	// 	stats: {
+	// 		combatknife_p1_m1_dps_stat: 'Damage',
+	// 		combatknife_p1_m1_armor_pierce_stat: 'Penetration',
+	// 		combatknife_p1_m1_finesse_stat: 'Finesse',
+	// 		combatknife_p1_m1_first_target_stat: 'First Target',
+	// 		combatknife_p1_m1_mobility_stat: 'Mobility',
+	// 	},
+	// 	recommended: []
+	// },
 
 	// Not a thing?
-	transonic_sword_p1_m1: {
-		family: 'Transonic Sword',
-		stats: {
-			combatsword_p1_m1_dps_stat: 'Damage',
-			combatsword_p1_m1_cleave_damage_stat: 'Cleave Damage',
-			combatsword_p1_m1_finesse_stat: 'Finesse',
-			combatsword_p1_m1_cleave_targets_stat: 'Cleave Targets',
-			combatsword_p1_m1_mobility_stat: 'Mobility',
-		},
-		recommended: []
-	},
+	// transonic_sword_p1_m1: {
+	// 	family: 'Transonic Sword',
+	// 	stats: {
+	// 		combatsword_p1_m1_dps_stat: 'Damage',
+	// 		combatsword_p1_m1_cleave_damage_stat: 'Cleave Damage',
+	// 		combatsword_p1_m1_finesse_stat: 'Finesse',
+	// 		combatsword_p1_m1_cleave_targets_stat: 'Cleave Targets',
+	// 		combatsword_p1_m1_mobility_stat: 'Mobility',
+	// 	},
+	// 	recommended: []
+	// },
 
 	forcestaff_p1_m1: {
 		family: 'Voidblast Force Staff',

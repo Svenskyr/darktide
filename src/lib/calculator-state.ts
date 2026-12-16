@@ -8,6 +8,7 @@ import type { TargetState } from './damage.js';
 import { PERKS, BLESSINGS, markBlessings, slotPerks } from './buffs.js';
 import { DIFFICULTIES, type DifficultyName } from './enemies.js';
 import { ATTACK_MARKS, weaponAttacks } from './weapon-attacks.js';
+import { canEquip, classPatterns, weaponPattern } from './weapon-classes.js';
 import { STAT_CAP, weaponStatIds } from './weapon-stats.js';
 import { TREE_ARCHETYPES, encodePicks, sanitizePicks, talentTree, treeTalents } from './talent-tree.js';
 
@@ -148,6 +149,20 @@ export function withWeapon(state: CalculatorState, mark: string): CalculatorStat
 		perks: state.perks.filter((p) => perks.has(p.id)),
 		blessings: state.blessings.filter((b) => blessings.has(b.id))
 	};
+}
+
+/**
+ * Switches class: the talents start unchosen, as another class has another
+ * tree. A weapon the new class can't equip is swapped for the first one it
+ * unlocks in the same slot.
+ */
+export function withArchetype(state: CalculatorState, archetype: string): CalculatorState {
+	const next = { ...state, archetype, tree: [] };
+	if (canEquip(archetype, state.weapon)) return next;
+	const slot = weaponSlot(state.weapon);
+	const marks = classPatterns(archetype).flatMap((p) => CALCULATOR_MARKS.filter((m) => weaponPattern(m) === p));
+	const weapon = marks.find((m) => weaponSlot(m) === slot);
+	return weapon ? withWeapon(next, weapon) : next;
 }
 
 /** The talents a setup's tree gives, with how many nodes give each. */

@@ -10,6 +10,7 @@
 	} from '#lib/calculator-state.js';
 	import SearchSelect, { type SearchOption } from '#lib/components/search-select.svelte';
 	import { Slider } from '#lib/components/ui/slider/index.js';
+	import { canEquip } from '#lib/weapon-classes.js';
 	import { STAT_CAP, statName, weaponFamily, weaponMark, weaponStatIds } from '#lib/weapon-stats.js';
 
 	let { calc = $bindable() }: { calc: CalculatorState } = $props();
@@ -27,6 +28,10 @@
 			group: slot === 'melee' ? 'Melee' : 'Ranged'
 		}))
 	);
+
+	// The class's weapons, and the chosen one even if it isn't: a shared or
+	// saved build can hold another class's weapon.
+	const weapons = $derived(WEAPONS.filter((w) => canEquip(calc.archetype, w.value) || w.value === calc.weapon));
 
 	const statIds = $derived(weaponStatIds(calc.weapon) ?? []);
 	const perks = $derived(slotPerks(weaponSlot(calc.weapon)));
@@ -72,7 +77,7 @@
 	<SearchSelect
 		label="Weapon"
 		value={calc.weapon}
-		options={WEAPONS}
+		options={weapons}
 		onchange={(v) => (calc = withWeapon(calc, v))}
 	/>
 

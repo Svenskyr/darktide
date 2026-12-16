@@ -12,6 +12,7 @@
 		decodeState,
 		defaultState,
 		encodeState,
+		withArchetype,
 		type StaggerLevel
 	} from '#lib/calculator-state.js';
 	import BuildProfiles from '#lib/components/calculator/build-profiles.svelte';
@@ -43,12 +44,6 @@
 		}, 250);
 		return () => clearTimeout(timer);
 	});
-
-	// Another class has another tree: its nodes start unchosen.
-	function setArchetype(archetype: string) {
-		calc.archetype = archetype;
-		calc.tree = [];
-	}
 
 	const build = $derived(resolveBuild(buildSelection(calc)));
 	const stats = $derived(Object.entries(calc.stats).map(([id, v]) => ({ id, value: v / 100 })));
@@ -91,7 +86,7 @@
 
 		<section>
 			<h2>Class</h2>
-			<select aria-label="Class" value={calc.archetype} onchange={(e) => setArchetype(e.currentTarget.value)}>
+			<select aria-label="Class" value={calc.archetype} onchange={(e) => (calc = withArchetype(calc, e.currentTarget.value))}>
 				{#each TREE_ARCHETYPES as a (a)}
 					<option value={a}>{archetypeName(a)}</option>
 				{/each}

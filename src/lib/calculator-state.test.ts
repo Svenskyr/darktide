@@ -7,8 +7,10 @@ import {
 	encodeState,
 	pruneSetups,
 	sanitizeState,
+	withArchetype,
 	withWeapon
 } from './calculator-state.js';
+import { weaponStatIds } from './weapon-stats.js';
 
 test('weapon stats default to 80', () => {
 	const s = defaultState();
@@ -56,6 +58,18 @@ test('switching weapon drops perks it cannot roll', () => {
 	const s = { ...defaultState(), perks: [{ id: 'weapon_trait_increase_damage', tier: 4 }] };
 	expect(withWeapon(s, 'lasgun_p1_m1').perks).toEqual([]);
 	expect(Object.keys(withWeapon(s, 'lasgun_p1_m1').stats).every((id) => id.startsWith('lasgun_p1_m1'))).toBe(true);
+});
+
+test('switching class keeps a weapon both can equip', () => {
+	const s = { ...defaultState(), tree: ['ba8679cd'], stats: { ...defaultState().stats, combatsword_p1_m1_dps_stat: 60 } };
+	expect(withArchetype(s, 'zealot')).toEqual({ ...s, archetype: 'zealot', tree: [] });
+});
+
+test("switching class swaps a weapon it can't equip for one in the same slot", () => {
+	const melee = withArchetype(defaultState(), 'ogryn');
+	expect(melee.weapon).toStartWith('ogryn_club_p2_');
+	expect(Object.keys(melee.stats)).toEqual(weaponStatIds(melee.weapon)!);
+	expect(withArchetype(withWeapon(defaultState(), 'lasgun_p1_m1'), 'ogryn').weapon).toStartWith('ogryn_thumper_p1_');
 });
 
 test('chain hits keep the setup they were added with, each setup stored once', () => {
